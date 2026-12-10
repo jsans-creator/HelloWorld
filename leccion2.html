@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello World!! · Lesson 2 · Home sweet home</title>
+<!-- Tipografías opcionales: sin internet se usa la del sistema y todo lo demás funciona igual -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E293B;--sun:#FFD43B;--coral:#FF6B6B;--sky:#4CC9F0;--mint:#51CF66;--grape:#845EF7;--paper:#FFFDF7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito','Segoe UI',sans-serif;font-weight:700;color:var(--ink);background:var(--paper) radial-gradient(#CBD5E1 1.3px,transparent 1.3px);background-size:22px 22px;padding-bottom:50px;line-height:1.45}
+h1,h2,h3,h4,.fun,button{font-family:'Fredoka','Segoe UI',sans-serif}
+button{font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+svg{display:block;max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px}
+.btn{border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);background:#fff;padding:9px 15px;transition:.12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.sun{background:var(--sun)}.sky{background:#A5E4F8}.mint{background:#8CE99A}.coral{background:#FFC9C9}.grape{background:#D0BFFF}.dark{background:var(--ink);color:#fff}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;background:var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}.center{justify-content:center}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.hidden{display:none!important}
+.muted{color:#64748B;font-size:14px}
+
+header{background:linear-gradient(90deg,#FF922B,#FF6B6B 55%,#845EF7);border-bottom:4px solid var(--ink);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:52px;height:52px}
+.logo b{font:700 27px 'Fredoka','Segoe UI',sans-serif;color:#fff;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
+.stat{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:5px 11px;box-shadow:2px 2px 0 var(--ink);font-weight:900;font-size:14px}
+
+.hero{margin-top:18px;padding:0;overflow:hidden;position:relative}
+.hero svg{width:100%;height:auto}
+.hero-bar{padding:12px 18px;border-top:3px solid var(--ink);background:linear-gradient(90deg,#FFF3BF,#fff,#D0EBFF)}
+
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:9px;box-shadow:4px 4px 0 var(--ink)}
+nav .btn{flex:1 1 130px}
+nav .btn.on{background:var(--sun)}
+.view{animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+
+.panel{padding:0;overflow:hidden}
+.panel>svg{width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.line{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;cursor:pointer;border-radius:12px}
+.line:hover{background:#FFF9DB}
+.line.now{background:#FFEC99}
+.who{flex:0 0 auto;border:2px solid var(--ink);border-radius:99px;font-size:12px;padding:1px 9px;font-weight:900}
+.tr{display:block;color:#64748B;font-size:13px}
+
+.vcard{padding:8px;text-align:center;cursor:pointer;transition:.15s}
+.vcard:hover{transform:translateY(-4px) rotate(-.6deg)}
+.vcard svg{width:100%;height:150px;border-radius:12px;border:2px solid var(--ink);margin-bottom:6px}
+.vcard b{font:700 18px 'Fredoka','Segoe UI',sans-serif;display:block}
+
+.bar{flex:1;min-width:120px;height:16px;background:#E2E8F0;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mint);transition:width .3s}
+.flash{text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.flash h2{font-size:clamp(23px,4vw,36px);line-height:1.25}
+.answer{background:#FFF9DB;border:2.5px solid var(--ink);border-radius:16px;padding:14px;max-width:640px;width:100%;text-align:left}
+.fb{border:2px solid var(--ink);border-radius:12px;padding:9px 14px;background:#F8FAFC;max-width:640px}
+.mic.on{background:#EF4444;color:#fff;animation:ring 1.2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}100%{box-shadow:0 0 0 14px rgba(239,68,68,0)}}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:2px solid var(--ink);padding:6px 10px;text-align:left}
+th{background:#A5E4F8}
+.freq{display:grid;grid-template-columns:100px 1fr 50px;gap:8px;align-items:center;margin:5px 0}
+.opt{display:block;width:100%;text-align:left;margin-top:9px}
+.opt.ok{background:#8CE99A}.opt.ko{background:#FFA8A8}
+.gap{display:inline-block;min-width:110px;border-bottom:3px dashed var(--grape);text-align:center;color:var(--grape)}
+.notice{border:3px solid var(--ink);border-radius:12px;padding:16px;text-align:center;font-size:17px;min-height:110px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+textarea,input{width:100%;border:2.5px solid var(--ink);border-radius:12px;padding:10px;font:600 15px 'Nunito','Segoe UI',sans-serif}
+.words .btn{margin:4px}
+.cert{border:8px double #B8860B;border-radius:18px;background:#FFFBEA;padding:22px;text-align:center;margin-top:16px}
+#toast{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:11px 18px;font-weight:800;animation:pop .25s}
+.confetti{position:fixed;top:-16px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.langbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;opacity:.75}
+.langbtn svg{width:26px;height:18px;border:1.5px solid var(--ink);border-radius:3px}
+.langbtn.on{opacity:1;background:var(--sun)}
+.lnk{display:inline-block;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:10px;background:#fff;padding:4px 11px;font-weight:900;font-size:14px}
+.lnk.on{background:var(--sun)}
+.miss{display:grid;gap:8px}
+.miss div{border:2px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff;cursor:pointer}
+.miss s{color:#E03131}.miss b{color:#2B8A3E}
+/* personajes animados */
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}95%,97%{transform:scaleY(1)}}
+.mt{display:none}
+.talking .mr{display:none}
+.talking .mt{display:block;transform-box:fill-box;transform-origin:50% 30%;animation:chat .26s infinite alternate}
+@keyframes chat{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;left:0;top:0;width:100%}.cert .btn{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="logo"><span id="logo-globe"></span><div><b>Hello World!!</b><br><span class="pill" id="lpill"></span></div></div>
+  <div class="row" id="lessons"></div>
+  <div class="row">
+    <span class="stat">⭐ <span id="stars">0</span></span>
+    <span class="stat">🏆 <span id="mastered">0/12</span></span>
+    <span class="stat">⏱️ <span id="timer">00:00</span></span>
+    <span class="row" id="langs"></span>
+    <button class="btn coral" id="reset">🔄</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <section class="card hero" id="hero"></section>
+  <nav id="nav"></nav>
+  <main id="main" class="view"></main>
+</div>
+<div id="toast" class="hidden"></div>
+
+<script>
+"use strict";
+/* ============================================================== DIBUJO */
+const INK = "#1E293B";
+const P = (d, fill, extra = "") => `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const L = (d, w = 2.6, col = INK) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const E = (cx, cy, rx, ry, fill, sw = 2.6, extra = "") => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" ${extra}/>`;
+const F = (d, fill, op = 1) => `<path d="${d}" fill="${fill}" opacity="${op}"/>`;
+const R = (x, y, w, h, fill, rx = 0, sw = 2.6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`;
+
+const CAST = {
+  maya:    {name:"Maya", skin:"#F6C7A0", hair:"#6B2D14", style:"ponytail", shirt:"#FF6B6B", pants:"#3B5BDB", eye:"#2F9E44"},
+  leo:     {name:"Leo",  skin:"#C98B5E", hair:"#2B1B12", style:"curly", shirt:"#4CC9F0", pants:"#495057", eye:"#5C3A1E"},
+  mum:     {skin:"#F6C7A0", hair:"#8B3A1A", style:"long", shirt:"#845EF7", pants:"#845EF7", dress:true, eye:"#2F9E44"},
+  dad:     {skin:"#EDB98A", hair:"#3E2A1E", style:"short", shirt:"#51CF66", pants:"#364FC7", eye:"#5C3A1E", glasses:true},
+  sister:  {skin:"#F6C7A0", hair:"#E8A33D", style:"long", shirt:"#F783AC", pants:"#F783AC", dress:true, eye:"#1C7ED6"},
+  brother: {skin:"#EDB98A", hair:"#6B2D14", style:"spiky", shirt:"#FF922B", pants:"#495057", eye:"#2F9E44"},
+  grandma: {skin:"#F2C6A5", hair:"#CED4DA", style:"bun", shirt:"#20C997", pants:"#20C997", dress:true, glasses:true, eye:"#1C7ED6"},
+  grandpa: {skin:"#E9B48D", hair:"#CED4DA", style:"bald", shirt:"#A98467", pants:"#495057", beard:true, eye:"#5C3A1E"}
+};
+
+function mouth(mood) {
+  const open = (d, tongue) => P(d, "#7F1D1D") + F(tongue, "#FF8787");
+  const M = {
+    happy:     open("M46 83 Q60 85 74 83 Q70 97 60 97 Q50 97 46 83 Z", "M52 93 Q60 88 68 93 Q60 98 52 93Z"),
+    laugh:     open("M43 81 Q60 84 77 81 Q74 102 60 102 Q46 102 43 81 Z", "M49 96 Q60 88 71 96 Q60 103 49 96Z") + F("M46 83 Q60 86 74 83 L73 87 Q60 90 47 87Z", "#fff"),
+    sad:       L("M49 92 Q60 82 71 92", 3),
+    shy:       L("M52 87 Q60 91 68 86", 3),
+    angry:     L("M49 92 Q60 84 71 92", 3.4),
+    surprised: E(60, 89, 7, 9, "#7F1D1D"),
+    neutral:   L("M50 88 Q60 91 70 88", 3)
+  };
+  return `<g class="mr">${M[mood] || M.happy}</g><g class="mt">${E(60, 89, 9, 8, "#7F1D1D")}</g>`;
+}
+
+function eyes(c, mood) {
+  let s = "";
+  for (const x of [46, 74]) {
+    if (mood === "laugh") { s += L(`M${x-7} 66 Q${x} 56 ${x+7} 66`, 3.4); continue; }
+    const dy = mood === "shy" || mood === "sad" ? 2.5 : 0;
+    s += E(x, 64, 8, mood === "surprised" ? 10.5 : 9, "#fff", 2.2)
+       + `<circle cx="${x+1}" cy="${65+dy}" r="5.2" fill="${c.eye}"/><circle cx="${x+1}" cy="${65+dy}" r="2.8" fill="#111"/><circle cx="${x+3}" cy="${62.5+dy}" r="1.8" fill="#fff"/>`
+       + `<ellipse class="lid" cx="${x}" cy="64" rx="9.2" ry="10.4" fill="${c.skin}"/>`;
+  }
+  const brow = {angry:["M36 49 L54 56","M66 56 L84 49"], sad:["M37 55 Q44 49 54 49","M66 49 Q76 49 83 55"],
+                surprised:["M37 47 Q46 40 55 47","M65 47 Q74 40 83 47"]}[mood] || ["M37 52 Q46 47 55 51","M65 51 Q74 47 83 52"];
+  return s + L(brow[0], 3.4) + L(brow[1], 3.4);
+}
+
+function hairBack(c) {
+  const h = c.hair;
+  if (c.style === "long") return P("M22 54 Q6 112 20 140 Q40 150 60 138 Q80 150 100 140 Q114 112 98 54 Z", h);
+  if (c.style === "ponytail") return P("M88 30 Q124 30 116 70 Q112 92 122 112 Q96 108 96 78 Q96 56 84 46 Z", h) + L("M104 48 Q108 70 106 88", 2, "#ffffff55");
+  if (c.style === "bun") return E(60, 18, 18, 16, h) + L("M50 16 Q60 8 70 16", 2, "#94A3B8");
+  if (c.style === "curly") return [[24,48],[20,68],[96,48],[100,68],[34,30],[86,30]].map(p => E(p[0], p[1], 14, 14, h)).join("");
+  return "";
+}
+
+function hairFront(c) {
+  const h = c.hair;
+  switch (c.style) {
+    case "long":     return P("M22 68 Q14 20 60 20 Q106 20 98 68 Q92 42 74 32 Q58 52 30 48 Q24 56 22 68 Z", h) + L("M42 28 Q56 22 72 26", 3, "#ffffff55");
+    case "ponytail": return P("M23 62 Q18 20 60 21 Q102 20 97 62 Q92 40 78 34 Q56 50 34 42 Q26 48 23 62 Z", h) + E(92, 36, 6, 6, "#FFD43B", 2) + L("M40 29 Q54 23 68 26", 3, "#ffffff55");
+    case "short":    return P("M23 60 Q17 18 62 19 Q104 20 97 60 Q93 40 82 36 Q70 42 44 36 Q28 40 23 60 Z", h) + L("M42 27 Q56 22 72 26", 3, "#ffffff44");
+    case "spiky":    return P("M22 60 Q18 40 28 34 L22 22 L40 26 L42 10 L56 22 L68 8 L74 23 L92 16 L88 32 Q102 42 97 60 Q90 40 74 38 Q52 44 34 40 Q26 46 22 60 Z", h);
+    case "curly":    return [[34,36],[48,26],[64,24],[80,30],[90,42],[28,46]].map(p => E(p[0], p[1], 13, 12, h)).join("") + F("M32 40 Q50 22 84 34 Q70 40 56 38 Q42 42 32 40Z", h) + L("M52 22 Q58 18 64 22", 2.4, "#ffffff44");
+    case "bun":      return P("M23 58 Q20 22 60 22 Q100 22 97 58 Q88 34 60 34 Q32 34 23 58 Z", h);
+    case "bald":     return P("M24 52 Q14 58 20 80 Q26 74 27 66 Z", h) + P("M96 52 Q106 58 100 80 Q94 74 93 66 Z", h) + L("M44 32 Q56 25 70 29", 4, "#ffffff88");
+  }
+  return "";
+}
+
+/* Personaje de cuerpo entero, en una caja de 120 x 220 */
+function person(key, o = {}) {
+  const c = Object.assign({}, CAST[key], o);
+  const mood = c.mood || "happy", pose = c.pose || "down";
+  const arm = (d, hx, hy) => L(d, 17) + L(d, 12, c.shirt) + E(hx, hy, 8.5, 8.5, c.skin);
+  const left  = {down:["M42 116 Q25 134 25 156",25,160], up:["M42 116 Q16 108 14 80",14,76], hips:["M42 116 Q14 134 36 150",38,151]};
+  const right = {down:["M78 116 Q95 134 95 156",95,160], up:["M78 116 Q104 108 106 80",106,76], wave:["M78 116 Q106 118 108 84",109,79],
+                 point:["M78 116 Q100 128 116 112",119,110], hips:["M78 116 Q106 134 84 150",82,151]};
+  let s = `<ellipse cx="60" cy="214" rx="40" ry="6" fill="#0F172A" opacity=".16"/>` + hairBack(c);
+  s += R(44, 156, 14, 52, c.dress ? c.skin : c.pants, 6) + R(62, 156, 14, 52, c.dress ? c.skin : c.pants, 6);
+  s += P("M38 206 Q54 198 59 210 Q58 216 40 215 Q34 213 38 206Z", "#343A40") + P("M82 206 Q66 198 61 210 Q62 216 80 215 Q86 213 82 206Z", "#343A40");
+  s += c.dress ? P("M40 108 Q60 98 80 108 L96 180 Q60 192 24 180 Z", c.shirt) + F("M70 108 L80 108 L96 180 Q86 184 76 185 Z", "#000", .12)
+               : P("M38 110 Q60 97 82 110 L85 164 Q60 172 35 164 Z", c.shirt) + F("M70 106 Q80 108 82 110 L85 164 Q78 167 72 168 Z", "#000", .13);
+  s += F("M44 116 Q46 140 42 160 L48 161 Q50 136 50 114Z", "#fff", .25);
+  s += arm(...(left[pose] || left.down)) + arm(...(right[pose] || right.down));
+  s += R(52, 92, 16, 16, c.skin, 5) + F("M52 97 Q60 104 68 97 L68 100 Q60 108 52 100Z", "#000", .15);
+  s += E(23, 68, 7, 9, c.skin) + E(97, 68, 7, 9, c.skin);
+  s += E(60, 62, 37, 39, c.skin) + F("M92 44 Q104 80 76 97 Q96 78 88 46Z", "#000", .09);
+  if (c.beard) s += P("M26 70 Q24 112 60 114 Q96 112 94 70 Q86 82 74 80 Q60 74 46 80 Q34 82 26 70 Z", c.hair);
+  s += eyes(c, mood) + L("M57 72 Q58 78 65 76", 2.6);
+  s += `<ellipse cx="35" cy="78" rx="7" ry="4.5" fill="#FF6B6B" opacity="${mood === "shy" ? .65 : .32}"/><ellipse cx="85" cy="78" rx="7" ry="4.5" fill="#FF6B6B" opacity="${mood === "shy" ? .65 : .32}"/>`;
+  if (c.beard) s += F("M46 83 Q60 78 74 83 Q70 99 60 99 Q50 99 46 83Z", c.skin);
+  s += mouth(mood);
+  s += hairFront(c);
+  if (c.glasses) s += `<g fill="#ffffff22" stroke="${INK}" stroke-width="3"><circle cx="46" cy="64" r="12.5"/><circle cx="74" cy="64" r="12.5"/></g>` + L("M58 62 Q60 59 62 62", 3);
+  return s;
+}
+const at = (x, y, s, inner, who = "", flip = false) =>
+  `<g transform="translate(${x},${y}) scale(${flip ? -s : s},${s})"><g class="char ${who ? "who-" + who : ""}">${inner}</g></g>`;
+const portrait = (key, o, bg, box = "-2 2 124 134") => `<svg viewBox="${box}" style="background:${bg}">${person(key, o)}</svg>`;
+
+function dog(happy = true) {
+  return `<ellipse cx="62" cy="104" rx="46" ry="6" fill="#0F172A" opacity=".16"/>`
+    + P("M94 66 Q118 52 108 34 Q102 48 86 58Z", "#D9A066") + R(38, 78, 12, 26, "#D9A066", 6) + R(80, 78, 12, 26, "#D9A066", 6)
+    + E(66, 72, 34, 22, "#E8B878") + R(50, 80, 12, 24, "#E8B878", 6) + R(70, 80, 12, 24, "#E8B878", 6)
+    + E(38, 46, 28, 26, "#E8B878") + P("M18 28 Q0 34 6 62 Q18 58 22 44Z", "#9C6B3C") + P("M56 28 Q76 34 70 62 Q58 58 54 44Z", "#9C6B3C")
+    + E(38, 58, 17, 13, "#FFF1DC") + E(38, 50, 6, 4.5, "#212529")
+    + `<circle cx="28" cy="38" r="4" fill="#212529"/><circle cx="48" cy="38" r="4" fill="#212529"/><circle cx="29" cy="36.5" r="1.4" fill="#fff"/><circle cx="49" cy="36.5" r="1.4" fill="#fff"/>`
+    + L("M30 60 Q38 66 46 60", 2.4) + (happy ? P("M33 64 Q38 80 44 64Z", "#FF8787") : "") + R(24, 66, 28, 6, "#FA5252", 3, 2);
+}
+
+/* La mascota: el planeta que dice Hello */
+function globe(wave = true) {
+  return `<g>` + E(60, 62, 46, 46, "#4CC9F0", 3)
+    + P("M28 36 Q44 18 62 22 Q66 34 52 38 Q50 50 36 48 Q26 48 28 36Z", "#69DB7C") + P("M78 78 Q98 70 102 82 Q92 100 76 104 Q70 90 78 78Z", "#69DB7C")
+    + P("M20 74 Q32 70 36 82 Q36 92 30 92Z", "#69DB7C")
+    + F("M28 34 Q40 20 56 19 Q36 28 26 52Z", "#fff", .55)
+    + E(46, 62, 8, 10, "#fff", 2.4) + E(74, 62, 8, 10, "#fff", 2.4)
+    + `<circle cx="47" cy="64" r="4.6" fill="#111"/><circle cx="75" cy="64" r="4.6" fill="#111"/><circle cx="49" cy="61.5" r="1.7" fill="#fff"/><circle cx="77" cy="61.5" r="1.7" fill="#fff"/>`
+    + P("M46 78 Q60 82 74 78 Q70 94 60 94 Q50 94 46 78Z", "#7F1D1D") + F("M52 90 Q60 85 68 90 Q60 95 52 90Z", "#FF8787")
+    + L("M14 62 Q14 8 60 10 Q106 8 106 62", 7, "#495057") + R(6, 50, 15, 30, "#FF6B6B", 7) + R(99, 50, 15, 30, "#FF6B6B", 7)
+    + (wave ? L("M104 88 Q122 90 120 68", 9) + L("M104 88 Q122 90 120 68", 5, "#4CC9F0") + E(120, 64, 8, 8, "#fff") : "") + `</g>`;
+}
+
+/* ---------------------------------------------------------- escenarios 400 x 250 */
+const cloud = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})" fill="#fff"><circle cx="0" cy="8" r="12"/><circle cx="16" cy="2" r="16"/><circle cx="34" cy="9" r="11"/><rect x="0" y="8" width="34" height="12"/></g>`;
+const tree = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">${R(-6, 30, 12, 46, "#8D6346", 3)}${E(-17, 28, 21, 21, "#37B24D")}${E(17, 28, 21, 21, "#37B24D")}${E(0, 8, 26, 26, "#51CF66")}<circle cx="-8" cy="2" r="6" fill="#8CE99A"/></g>`;
+const SCENE = {
+  park: () => `<rect width="400" height="250" fill="#A5D8FF"/><circle cx="352" cy="42" r="24" fill="#FFD43B"/><circle cx="352" cy="42" r="34" fill="#FFD43B" opacity=".3"/>${cloud(40,28)}${cloud(220,46,.8)}
+    <path d="M0 170 Q90 118 200 168 T400 150 V250 H0Z" fill="#8CE99A"/>${tree(36,100,1.05)}${tree(372,116,.9)}
+    <path d="M0 202 Q200 180 400 206 V250 H0Z" fill="#69DB7C"/><path d="M130 250 Q180 205 232 200 L258 200 Q226 214 240 250Z" fill="#FFE8CC"/>`,
+  home: () => `<rect width="400" height="250" fill="#FFE8CC"/>${[...Array(9)].map((_,i)=>`<rect x="${i*46+10}" width="16" height="200" fill="#FFD8A8" opacity=".6"/>`).join("")}
+    ${R(24,34,86,72,"#A5D8FF",4)}<path d="M67 34 V106 M24 70 H110" stroke="${INK}" stroke-width="2.6"/>${R(296,40,74,56,"#fff",4)}<path d="M303 88 L320 66 L334 80 L346 62 L363 88Z" fill="#51CF66"/><circle cx="315" cy="54" r="6" fill="#FFD43B"/>
+    ${R(0,200,400,50,"#C68B59")}<ellipse cx="200" cy="226" rx="150" ry="18" fill="#E64980" opacity=".35"/>${R(120,142,160,62,"#74C0FC",18)}${R(110,170,180,38,"#4DABF7",14)}`,
+  room: () => `<rect width="400" height="250" fill="#D0BFFF"/>${R(22,36,92,10,"#8D6346",3)}${[0,1,2,3,4].map(i=>R(30+i*15,12,11,24,["#FF6B6B","#FFD43B","#51CF66","#4CC9F0","#fff"][i],2,2)).join("")}
+    ${R(288,30,84,104,"#FFF3BF",5)}<text x="330" y="66" text-anchor="middle" font-size="30">🎸</text><text x="330" y="112" text-anchor="middle" font-size="26">🎨</text>${R(0,198,400,52,"#9C6644")}
+    <path d="M0 224 H400 M80 198 V224 M220 198 V224 M150 224 V250 M320 224 V250" stroke="#7F5539" stroke-width="2"/>`,
+  street: () => `<rect width="400" height="250" fill="#FFC9C9"/><rect y="90" width="400" height="110" fill="#FFD8A8" opacity=".5"/><circle cx="200" cy="96" r="36" fill="#FF922B"/>
+    ${[[0,80,70,"#845EF7"],[66,112,60,"#4C6EF5"],[276,96,62,"#E64980"],[334,70,66,"#5F3DC4"]].map(([x,y,w,c])=>R(x,y,w,200-y,c,4)+[0,1,2].map(r=>[0,1].map(k=>`<rect x="${x+10+k*(w-32)}" y="${y+14+r*28}" width="12" height="15" fill="#FFF3BF"/>`).join("")).join("")).join("")}
+    ${R(-4,200,408,56,"#868E96")}<path d="M10 228 H390" stroke="#fff" stroke-width="5" stroke-dasharray="26 18"/>`
+};
+const bubble = (x, y, w, text, tail) => `<g>${R(x, y, w, 30, "#fff", 14)}<path d="M${tail} ${y+28} l4 15 l12 -15" fill="#fff" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><rect x="${tail-2}" y="${y+24}" width="22" height="4.5" fill="#fff"/><text x="${x+w/2}" y="${y+20.5}" text-anchor="middle" font-family="Fredoka,Segoe UI,sans-serif" font-size="14.5" font-weight="700" fill="${INK}">${text}</text></g>`;
+const svg = inner => `<svg viewBox="0 0 400 250">${inner}</svg>`;
+
+const FLAG = {
+  ca: `<svg viewBox="0 0 27 18"><rect width="27" height="18" fill="#FCDD09"/>${[2,6,10,14].map(y => `<rect y="${y}" width="27" height="2" fill="#DA121A"/>`).join("")}</svg>`,
+  es: `<svg viewBox="0 0 27 18"><rect width="27" height="18" fill="#AA151B"/><rect y="4.5" width="27" height="9" fill="#F1BF00"/></svg>`
+};
+/* paginas del curso */
+const PAGES = [["index","1"],["leccion2","2"],["leccion3","3"],["leccion4","4"],["leccion5","5"],["leccion6","6"],["repaso1",["Repàs 1","Repaso 1"]],["simulacro1",["Simulacre 1","Simulacro 1"]]];
+const switcher = (cur, word, lang) => `<b style="color:#fff">${word}</b>` + PAGES.map(([f, n]) => `<a class="lnk ${f === cur ? "on" : ""}" href="${f}.html">${Array.isArray(n) ? n[lang === "ca" ? 0 : 1] : n}</a>`).join("");
+
+/* ============================================================== CONTENIDO */
+const T = {
+  ca:{tabs:["📖 Còmic","🖼️ Vocabulari","🃏 Practicar","🧠 Gramàtica","🎓 Repte PET","📝 Examen"],
+    playAll:"▶ Escoltar tota la història", showTr:"👁️ Traducció", comicHelp:"Toca qualsevol frase per escoltar-la.",
+    tapCard:"Toca una fitxa per escoltar la paraula.",
+    listen:"🔊 Escoltar", slow:"🐢 Lent", speak:"🎤 Pronunciar", see:"👁️ Veure", know:"✅ Ja la sé", next:"➡️ Següent", prev:"⬅️", meaning:"Què vol dir en català?", review:"Només repàs ★",
+    noStar:"Encara no tens frases a Repàs. Prem ☆ en una targeta.", pron:"Pronúncia aprox.", great:"🎉 Excel·lent pronunciació!", close:"👍 Molt a prop! Torna-ho a provar.", bad:"🔄 No s'ha entès bé. Escolta en mode lent i repeteix.", heard:"He entès",
+    noMic:"El teu navegador no permet reconèixer la veu (prova amb Chrome o Edge).", micErr:"No s'ha detectat cap veu. Revisa el permís del micròfon.", speakNow:"Parla ara…", notes:"📓 Les meves anotacions", saved:"Es guarden automàticament en aquest navegador.",
+    freq:"Adverbis de freqüència", gold:"Regles d'or", gapT:"Completa les frases", spk:"Speaking · Part 1 — L'entrevista", spkH:"Escolta la pregunta, respon en veu alta i compara amb el model.", model:"Veure model", ans:"🎤 Respondre", rd:"Reading · Part 1 — Cartells i missatges", rdH:"Quina és la resposta correcta?",
+    q:"Pregunta", order:"Ordena les paraules", check:"Comprovar", clear:"Esborrar", hear:"Escolta i tria", right:"Correcte!", wrong:"La resposta era", result:"Resultat", pass:"Superat! +20 ⭐", fail:"Necessites # encerts. Repassa i torna-hi!", done:"ha superat el", retry:"🔁 Repetir examen",
+    cert:"Certificat d'èxit", name:"Escriu el teu nom", certTxt:"ha superat la lliçó", tag:"El teu viatge a l'anglès", lesson:"Lliçó", mistakes:"Errors típics", verbs:"Verbs irregulars", write:"Escriu aquí el teu text…", words:"paraules", print:"🖨️ Imprimir", resetQ:"Vols esborrar tot el progrés?", mast:"Frase apresa! +5 ⭐", noVoice:"Aquest navegador no té veu en anglès."},
+  es:{tabs:["📖 Cómic","🖼️ Vocabulario","🃏 Practicar","🧠 Gramática","🎓 Reto PET","📝 Examen"],
+    playAll:"▶ Escuchar toda la historia", showTr:"👁️ Traducción", comicHelp:"Toca cualquier frase para escucharla.",
+    tapCard:"Toca una ficha para escuchar la palabra.",
+    listen:"🔊 Escuchar", slow:"🐢 Lento", speak:"🎤 Pronunciar", see:"👁️ Ver", know:"✅ Ya la sé", next:"➡️ Siguiente", prev:"⬅️", meaning:"¿Qué significa en castellano?", review:"Solo repaso ★",
+    noStar:"Todavía no tienes frases en Repaso. Pulsa ☆ en una tarjeta.", pron:"Pronunciación aprox.", great:"🎉 ¡Excelente pronunciación!", close:"👍 ¡Casi! Inténtalo otra vez.", bad:"🔄 No se ha entendido bien. Escucha en modo lento y repite.", heard:"He entendido",
+    noMic:"Tu navegador no permite reconocer la voz (prueba con Chrome o Edge).", micErr:"No se ha detectado voz. Revisa el permiso del micrófono.", speakNow:"Habla ahora…", notes:"📓 Mis anotaciones", saved:"Se guardan solas en este navegador.",
+    freq:"Adverbios de frecuencia", gold:"Reglas de oro", gapT:"Completa las frases", spk:"Speaking · Parte 1 — La entrevista", spkH:"Escucha la pregunta, contesta en voz alta y compara con el modelo.", model:"Ver modelo", ans:"🎤 Contestar", rd:"Reading · Parte 1 — Carteles y mensajes", rdH:"¿Cuál es la respuesta correcta?",
+    q:"Pregunta", order:"Ordena las palabras", check:"Comprobar", clear:"Borrar", hear:"Escucha y elige", right:"¡Correcto!", wrong:"La respuesta era", result:"Resultado", pass:"¡Superado! +20 ⭐", fail:"Necesitas # aciertos. ¡Repasa y vuelve!", done:"ha superado el", retry:"🔁 Repetir examen",
+    cert:"Certificado de logro", name:"Escribe tu nombre", certTxt:"ha superado la lección", tag:"Tu viaje al inglés", lesson:"Lección", mistakes:"Errores típicos", verbs:"Verbos irregulares", write:"Escribe aquí tu texto…", words:"palabras", print:"🖨️ Imprimir", resetQ:"¿Quieres borrar todo el progreso?", mast:"¡Frase aprendida! +5 ⭐", noVoice:"Este navegador no tiene voz en inglés."}
+};
+
+/* Dibujos comunes de objetos y habitaciones (lecciones 2 y 3) */
+const WHEEL = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M${x-r} ${y}H${x+r}M${x} ${y-r}V${y+r}" stroke="#94A3B8" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="${INK}"/>`;
+const OBJ = {   /* caja de 120 x 100 */
+  bed:      () => R(8,34,12,56,"#8D6346",4) + R(100,52,12,38,"#8D6346",4) + R(18,56,86,24,"#fff",6) + P("M42 54 H104 V82 H42 Z","#4DABF7") + E(31,52,16,9,"#fff"),
+  sofa:     () => R(18,28,84,40,"#FF6B6B",16) + R(6,48,22,36,"#FA5252",10) + R(92,48,22,36,"#FA5252",10) + R(24,58,72,22,"#FF8787",6) + L("M60 58V80",2.4) + L("M22 86v8M98 86v8",5),
+  table:    () => R(8,40,104,12,"#C68B59",4) + R(18,52,9,40,"#8D6346",2) + R(93,52,9,40,"#8D6346",2) + E(60,30,12,10,"#FF6B6B") + L("M60 20q2 -8 9 -9",3),
+  chair:    () => R(34,6,12,60,"#FFA94D",5) + R(34,56,54,12,"#FFA94D",4) + R(38,68,9,28,"#E8590C",3) + R(76,68,9,28,"#E8590C",3) + R(46,14,6,30,"#FFC078",2,2),
+  lamp:     () => `<circle cx="60" cy="36" r="34" fill="#FFF3BF" opacity=".8"/>` + P("M42 18 H78 L92 52 H28 Z","#FFD43B") + R(57,52,6,36,"#868E96",2) + E(60,90,22,6,"#868E96"),
+  fridge:   () => R(32,4,56,92,"#E7F5FF",8) + L("M32 38H88") + L("M42 16v12M42 48v18",5) + R(60,48,16,14,"#FFD43B",2,2),
+  wardrobe: () => R(20,6,80,86,"#C68B59",6) + L("M60 6V92") + `<circle cx="53" cy="50" r="3.5" fill="${INK}"/><circle cx="67" cy="50" r="3.5" fill="${INK}"/>` + L("M28 94v4M92 94v4",5),
+  bath:     () => L("M96 52V20q0-12-14-8",5) + P("M8 50 H112 Q108 86 86 86 H34 Q12 86 8 50 Z","#fff") + R(4,44,112,10,"#A5E4F8",5) + [[34,36,9],[48,30,11],[64,38,8]].map(b=>E(b[0],b[1],b[2],b[2],"#E7F5FF",2)).join("") + L("M36 86l-6 10M84 86l6 10",5),
+  mirror:   () => E(60,46,30,42,"#C68B59") + E(60,46,23,35,"#D0EBFF") + L("M48 34 L60 20 M48 50 L70 26",4,"#fff") + R(54,86,12,12,"#8D6346",2),
+  plant:    () => P("M60 56 Q28 50 24 24 Q52 24 60 56 Z","#51CF66") + P("M60 56 Q92 48 96 18 Q66 22 60 56 Z","#37B24D") + P("M60 54 Q44 26 60 6 Q76 26 60 54 Z","#69DB7C") + P("M38 56 H82 L74 94 H46 Z","#E8590C"),
+  vacuum:   () => L("M84 8 Q60 10 52 60",7) + L("M84 8 Q60 10 52 60",3,"#ADB5BD") + R(56,54,50,30,"#845EF7",14) + WHEEL(92,86,9) + P("M30 82 H66 L70 94 H26 Z","#495057"),
+  dishes:   () => P("M10 56 H110 Q106 90 84 90 H36 Q14 90 10 56 Z","#74C0FC") + E(46,50,22,10,"#fff") + E(74,46,22,10,"#fff") + [[24,34,10],[96,36,8],[60,24,12],[80,18,6]].map(b=>E(b[0],b[1],b[2],b[2],"#E7F5FF",2)).join(""),
+  pan:      () => L("M82 58 L114 50",9) + P("M14 54 H86 Q84 84 66 84 H34 Q16 84 14 54 Z","#495057") + E(50,54,36,9,"#868E96") + L("M34 36q-7-8 0-16M52 36q-7-8 0-18M68 36q-7-8 0-16",4,"#ADB5BD"),
+  rubbish:  () => P("M60 22 Q96 40 94 72 Q92 94 60 94 Q28 94 26 72 Q24 40 60 22 Z","#495057") + P("M48 24 L40 8 L60 18 L78 8 L72 24 Z","#343A40") + F("M38 50 Q34 70 44 84 Q32 76 34 56Z","#fff",.3),
+  teddy:    () => E(36,22,13,13,"#B5835A") + E(84,22,13,13,"#B5835A") + E(60,74,28,24,"#C68B59") + E(32,70,12,10,"#B5835A") + E(88,70,12,10,"#B5835A") + E(60,38,28,25,"#C68B59") + E(60,48,13,10,"#FFE8CC") + `<circle cx="49" cy="33" r="4" fill="${INK}"/><circle cx="71" cy="33" r="4" fill="${INK}"/>` + E(60,43,5,3.5,INK) + L("M54 52q6 5 12 0"),
+  bike:     () => WHEEL(28,70,22) + WHEEL(92,70,22) + L("M28 70 L48 38 L76 38 L60 70 Z M76 38 L92 70 M48 38 L60 70",6,"#E03131") + L("M48 38 L44 26 H34",5) + L("M76 38 L74 28 M66 26h18",5),
+  kite:     () => P("M64 4 L96 34 L64 68 L32 34 Z","#FF6B6B") + F("M64 4 L96 34 L64 34 Z","#FFD43B") + F("M32 34 L64 34 L64 68 Z","#4CC9F0") + L("M64 4V68M32 34H96") + L("M64 68 Q48 80 60 88 Q70 94 50 98",3),
+  ball:     () => E(60,54,40,40,"#fff",3) + P("M60 38 L76 50 L70 68 H50 L44 50 Z","#343A40") + L("M60 38V15M76 50L97 43M70 68L83 87M50 68L37 87M44 50L23 43",3),
+  console:  () => R(8,30,104,50,"#343A40",22) + L("M26 55h22M37 44v22",9,"#ADB5BD") + E(82,62,8,8,"#FA5252") + E(96,48,8,8,"#FFD43B") + R(55,60,14,5,"#868E96",2,1.5),
+  scooter:  () => WHEEL(24,80,13) + WHEEL(94,80,13) + R(24,70,66,9,"#4CC9F0",4) + L("M92 72 L82 12",7,"#845EF7") + L("M70 14h26",7),
+  puzzle:   () => P("M20 20 H48 Q42 4 56 4 Q70 4 64 20 H92 V48 Q108 42 108 56 Q108 70 92 64 V92 H20 Z","#51CF66") + F("M28 28 H50 V36 H28Z","#fff",.5),
+  book:     () => P("M60 22 Q36 8 10 18 V82 Q36 72 60 86 Z","#fff") + P("M60 22 Q84 8 110 18 V82 Q84 72 60 86 Z","#fff") + L("M20 32q16-5 30 2M20 46q16-5 30 2M70 34q14-7 30-2M70 48q14-7 30-2",3,"#ADB5BD") + L("M60 22V86",4)
+};
+const obj = (name, bg) => `<svg viewBox="-6 -6 132 112" style="background:${bg}">${OBJ[name]()}</svg>`;
+const put = (name, x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">${OBJ[name]()}</g>`;
+
+/* habitaciones 400 x 250 */
+const FLOOR = c => R(-4,196,408,60,c);
+const ROOM = {
+  living:   () => SCENE.home(),
+  bedroom:  () => `<rect width="400" height="250" fill="#D0EBFF"/>` + R(160,30,90,66,"#74C0FC",4) + L("M205 30V96M160 63H250") + FLOOR("#C68B59") + put("bed",10,104,1.35) + put("wardrobe",286,62,1.4) + put("lamp",190,110,.9),
+  kitchen:  () => `<rect width="400" height="250" fill="#FFF3BF"/>` + [0,1,2,3,4,5,6,7].map(i=>R(i*52-4,128,52,30,i%2?"#fff":"#C3FAE8",0,1.5)).join("") + R(40,36,170,52,"#FFA94D",6) + L("M96 36v52M152 36v52") + R(30,156,200,44,"#E8590C",6) + FLOOR("#ADB5BD") + put("pan",80,84,.9) + put("fridge",280,72,1.4),
+  bathroom: () => `<rect width="400" height="250" fill="#C5F6FA"/>` + [1,2,3,4,5,6,7].map(i=>L(`M${i*50} 0V196`,1.5,"#99E9F2")).join("") + [1,2,3].map(i=>L(`M0 ${i*50}H400`,1.5,"#99E9F2")).join("") + FLOOR("#74C0FC") + put("bath",14,100,1.45) + put("mirror",270,20,1.1) + R(270,152,110,48,"#fff",8),
+  dining:   () => `<rect width="400" height="250" fill="#FFDEEB"/>` + R(146,24,110,70,"#fff",5) + `<text x="201" y="74" text-anchor="middle" font-size="40">🖼️</text>` + FLOOR("#9C6644") + put("chair",40,92,1.2) + `<g transform="translate(360,92) scale(-1.2,1.2)">${OBJ.chair()}</g>` + put("table",116,100,1.4),
+  garden:   () => SCENE.park() + put("plant",20,150,.9) + put("plant",300,158,.8),
+  house:    () => SCENE.park() + R(120,100,160,104,"#FFF3BF",4) + P("M102 106 L200 36 L298 106 Z","#E03131") + R(182,146,38,58,"#8D6346",5) + R(136,130,32,30,"#74C0FC",3) + R(232,130,32,30,"#74C0FC",3) + `<circle cx="212" cy="176" r="3" fill="#FFD43B"/>`
+};
+const room = name => `<svg viewBox="0 0 400 250">${ROOM[name]()}</svg>`;
+
+/* LECCIÓN 2 - Home sweet home */
+const LESSON = {n:2, en:"Home sweet home", title:["Llar, dolça llar","Hogar, dulce hogar"],
+  cats:[["🏠 Les habitacions","🏠 Las habitaciones"],["🛋️ Els mobles","🛋️ Los muebles"],["🧹 Les tasques","🧹 Las tareas"]]};
+
+const two = (m, l) => at(70,46,.8,person("maya",m),"maya") + at(236,46,.8,person("leo",l),"leo");
+const COMIC = [
+  {t:"1 · My new house", art:()=>ROOM.house() + at(18,68,.75,person("maya",{pose:"point"}),"maya") + at(296,68,.75,person("leo",{mood:"surprised"}),"leo") + bubble(20,12,130,"My new house!",52),
+   l:[["maya","Welcome to my new house, Leo!","Benvingut a casa meva nova, Leo!","¡Bienvenido a mi casa nueva, Leo!"],
+      ["leo","Wow! It's very big. How many rooms are there?","Ostres! És molt gran. Quantes habitacions hi ha?","¡Vaya! Es muy grande. ¿Cuántas habitaciones hay?"],
+      ["maya","There are six rooms and a small garden.","Hi ha sis habitacions i un jardí petit.","Hay seis habitaciones y un jardín pequeño."]]},
+  {t:"2 · The living room", art:()=>ROOM.living() + two({pose:"wave"},{}) + put("plant",6,132,.8) + bubble(40,8,140,"There's a sofa!",96),
+   l:[["maya","This is the living room. There's a big blue sofa.","Aquesta és la sala d'estar. Hi ha un sofà blau gran.","Esta es la sala de estar. Hay un sofá azul grande."],
+      ["leo","Is there a television?","Hi ha televisor?","¿Hay televisor?"],
+      ["maya","No, there isn't. But there are lots of books.","No. Però hi ha molts llibres.","No. Pero hay muchos libros."]]},
+  {t:"3 · The kitchen", art:()=>ROOM.kitchen() + at(150,50,.8,person("mum",{pose:"point"})) + at(36,60,.74,person("leo",{mood:"laugh"}),"leo") + bubble(24,6,150,"Any biscuits?",70),
+   l:[["leo","Mmm! Are there any biscuits in the kitchen?","Mmm! Hi ha galetes a la cuina?","¡Mmm! ¿Hay galletas en la cocina?"],
+      ["maya","There aren't any biscuits, but there is some cake.","No hi ha galetes, però hi ha una mica de pastís.","No hay galletas, pero hay algo de pastel."]]},
+  {t:"4 · My bedroom", art:()=>ROOM.bedroom() + at(120,52,.76,person("maya",{pose:"point",mood:"shy"}),"maya") + at(220,52,.76,person("leo",{mood:"surprised"}),"leo") + bubble(104,6,130,"It's untidy!",230),
+   l:[["leo","Your bedroom is a bit untidy! Your clothes are on the bed.","La teva habitació està una mica desordenada! La roba és sobre el llit.","¡Tu habitación está un poco desordenada! La ropa está encima de la cama."],
+      ["maya","I know. My shoes are under the bed, too.","Ja ho sé. Les sabates també són sota el llit.","Ya lo sé. Los zapatos también están debajo de la cama."]]},
+  {t:"5 · Housework", art:()=>ROOM.dining() + at(60,48,.8,person("maya",{mood:"neutral",pose:"hips"}),"maya") + at(262,48,.8,person("leo",{pose:"up"}),"leo") + put("vacuum",160,130,.95) + bubble(214,6,140,"Let me help!",260),
+   l:[["maya","I have to tidy up before dinner.","He d'endreçar abans de sopar.","Tengo que ordenar antes de cenar."],
+      ["leo","Let me help! I can hoover the floor.","T'ajudo! Puc passar l'aspiradora.","¡Te ayudo! Puedo pasar la aspiradora."],
+      ["maya","Great! And I'll do the washing-up.","Genial! I jo rentaré els plats.","¡Genial! Y yo fregaré los platos."]]},
+  {t:"6 · The garden", art:()=>ROOM.garden() + two({mood:"laugh"},{mood:"laugh"}) + at(160,140,.8,dog()) + bubble(130,10,140,"I love it here!",150),
+   l:[["leo","I love your garden. It's very quiet.","M'encanta el teu jardí. És molt tranquil.","Me encanta tu jardín. Es muy tranquilo."],
+      ["maya","Yes. I usually read here in the evenings.","Sí. Normalment llegeixo aquí als vespres.","Sí. Normalmente leo aquí por las tardes."]]}
+];
+
+const roomCard = n => () => room(n);
+const objCard = (n, bg) => () => obj(n, bg);
+const chore = (who, item, bg, s = .8) => () => `<svg viewBox="0 0 200 220" style="background:${bg}">${at(4,4,.96,person(who,{pose:"point"}))}${put(item,92,126,s)}</svg>`;
+const VOCAB = [
+  [["house","la casa","la casa",roomCard("house")],["living room","la sala d'estar","el salón",roomCard("living")],["kitchen","la cuina","la cocina",roomCard("kitchen")],
+   ["bedroom","el dormitori","el dormitorio",roomCard("bedroom")],["bathroom","el bany","el baño",roomCard("bathroom")],["dining room","el menjador","el comedor",roomCard("dining")],
+   ["garden","el jardí","el jardín",roomCard("garden")]],
+  [["bed","el llit","la cama",objCard("bed","#D0EBFF")],["sofa","el sofà","el sofá",objCard("sofa","#FFF3BF")],["table","la taula","la mesa",objCard("table","#D3F9D8")],
+   ["chair","la cadira","la silla",objCard("chair","#E5DBFF")],["lamp","el llum","la lámpara",objCard("lamp","#FFE8CC")],["fridge","la nevera","la nevera",objCard("fridge","#FFDEEB")],
+   ["wardrobe","l'armari","el armario",objCard("wardrobe","#C5F6FA")],["bath","la banyera","la bañera",objCard("bath","#D8F5A2")],["mirror","el mirall","el espejo",objCard("mirror","#FFD8A8")]],
+  [["do the washing-up","rentar els plats","fregar los platos",chore("dad","dishes","#D0EBFF")],["hoover","passar l'aspiradora","pasar la aspiradora",chore("leo","vacuum","#FFF3BF")],
+   ["cook","cuinar","cocinar",chore("mum","pan","#FFDEEB")],["make the bed","fer el llit","hacer la cama",chore("sister","bed","#E5DBFF")],
+   ["water the plants","regar les plantes","regar las plantas",chore("grandma","plant","#D3F9D8")],["take out the rubbish","treure les escombraries","sacar la basura",chore("brother","rubbish","#FFE8CC")],
+   ["lay the table","parar la taula","poner la mesa",chore("maya","table","#C5F6FA")],["tidy up","endreçar","ordenar",chore("grandpa","wardrobe","#D8F5A2")]]
+];
+
+const CARDS = [
+  ["Where do you live?","/uér du iu liv/","On vius?","¿Dónde vives?","Pregunta amb DO.","Pregunta con DO."],
+  ["I live in a flat.","/ai liv in a flat/","Visc en un pis.","Vivo en un piso.","«Flat» (britànic) = «apartment» (americà).","«Flat» (británico) = «apartment» (americano)."],
+  ["There is a big window.","/der is a big uíndou/","Hi ha una finestra gran.","Hay una ventana grande.","Singular: there is.","Singular: there is."],
+  ["There are two bedrooms.","/der ar tu bédrums/","Hi ha dos dormitoris.","Hay dos dormitorios.","Plural: there are.","Plural: there are."],
+  ["Is there a garden?","/is der a gárden/","Hi ha jardí?","¿Hay jardín?","Respon: Yes, there is / No, there isn't.","Contesta: Yes, there is / No, there isn't."],
+  ["There isn't any milk.","/der ísnt éni milk/","No hi ha llet.","No hay leche.","En negatives: ANY.","En negativas: ANY."],
+  ["The cat is under the table.","/de kat is ánder de téibl/","El gat és sota la taula.","El gato está debajo de la mesa.","under = sota.","under = debajo."],
+  ["My room is next to the bathroom.","/mai rum is nekst tu de bázrum/","La meva habitació és al costat del bany.","Mi habitación está al lado del baño.","next to = al costat de.","next to = al lado de."],
+  ["I share my bedroom with my sister.","/ai sher mai bédrum uiz mai síster/","Comparteixo habitació amb la meva germana.","Comparto habitación con mi hermana.","share = compartir.","share = compartir."],
+  ["How many chairs are there?","/jau méni chers ar der/","Quantes cadires hi ha?","¿Cuántas sillas hay?","Comptables: how many.","Contables: how many."],
+  ["I have to tidy my room.","/ai jaf tu táidi mai rum/","He d'endreçar l'habitació.","Tengo que ordenar mi habitación.","have to = obligació.","have to = obligación."],
+  ["Make yourself at home!","/méik iorsélf at jóum/","Com si fossis a casa teva!","¡Estás en tu casa!","Frase feta per rebre convidats.","Frase hecha para recibir invitados."]
+];
+
+const scene = inner => () => `<svg viewBox="0 0 120 110" style="background:#E7F5FF">${inner}</svg>`;
+const BOX = R(34,56,52,44,"#C68B59",4), BALL = (x,y) => E(x,y,13,13,"#FF6B6B");
+const PREPS = [["in", scene(R(32,48,56,52,"#8D6346",4) + BALL(60,72) + R(32,76,56,24,"#C68B59",4))],["on", scene(BOX + BALL(60,43))], ["under", scene(R(22,40,76,10,"#8D6346",3) + R(28,50,7,52,"#8D6346",2) + R(85,50,7,52,"#8D6346",2) + BALL(60,88))],
+  ["next to", scene(BOX + BALL(103,87))], ["behind", scene(BALL(87,57) + BOX)], ["between", scene(R(8,56,34,44,"#C68B59",4) + R(78,56,34,44,"#C68B59",4) + BALL(60,87))]];
+
+const GRAMMAR = [
+  {t:"table", pill:"THERE IS / THERE ARE", title:["Hi ha","Hay"], rows:[["+","There is a sofa · There are two beds"],["−","There isn't a TV · There aren't any chairs"],["?","Is there a garden? · Are there any shops?"]], say:"There are three bedrooms in my house."},
+  {t:"pictures", title:["Preposicions de lloc","Preposiciones de lugar"], items:PREPS},
+  {t:"table", pill:"SOME / ANY", bg:"#EBFBEE", title:["Algun, una mica","Algún, algo de"], rows:[["some",["Afirmatives: There is some milk.","Afirmativas: There is some milk."]],["any",["Negatives: There isn't any milk.","Negativas: There isn't any milk."]],["any ?",["Preguntes: Are there any eggs?","Preguntas: Are there any eggs?"]],["some ?",["Oferir i demanar: Would you like some tea?","Ofrecer y pedir: Would you like some tea?"]]], say:"Would you like some cake?"},
+  {t:"table", pill:"MUCH / MANY", bg:"#FFF4E6", title:["Quantitat","Cantidad"], rows:[["many",["Comptables: How many chairs…?","Contables: How many chairs…?"]],["much",["Incomptables: How much water…?","Incontables: How much water…?"]],["a lot of",["Tots dos, en afirmatives","Los dos, en afirmativas"]],["a few / a little","a few books · a little sugar"]], say:"How much milk is there in the fridge?"},
+  {t:"table", pill:"A · AN · THE", bg:"#F3F0FF", title:["Articles","Artículos"], rows:[["a / an",["Primera vegada: There is a cat.","Primera vez: There is a cat."]],["the",["Ja sabem quin: The cat is black.","Ya sabemos cuál: The cat is black."]],["—",["Plurals en general: I like gardens.","Plurales en general: I like gardens."]]]},
+  {t:"table", pill:"HAVE TO", bg:"#FFF0F6", title:["Obligacions","Obligaciones"], rows:[["+","I have to cook · He has to cook"],["−",["I don't have to cook (no cal)","I don't have to cook (no hace falta)"]],["?","Do you have to cook?"]], say:"Do you have to make your bed?"},
+  {t:"rules", items:[["<b>There is</b> + singular o incomptable; <b>there are</b> + plural.","<b>There is</b> + singular o incontable; <b>there are</b> + plural."],
+   ["<b>Furniture</b> és incomptable: some furniture, mai «furnitures».","<b>Furniture</b> es incontable: some furniture, nunca «furnitures»."],
+   ["<b>House</b> és l'edifici; <b>home</b> és la llar (go home, sense «to»).","<b>House</b> es el edificio; <b>home</b> es el hogar (go home, sin «to»)."]]},
+  {t:"mistakes", items:[["Have a sofa in the room.","There is a sofa in the room.",["«Hi ha» és «there is».","«Hay» es «there is»."]],
+   ["I go to home.","I go home.",["«Home» no porta «to».","«Home» no lleva «to»."]],
+   ["There are much books.","There are many books.",["Comptables: many.","Contables: many."]],
+   ["I do my bed.","I make my bed.",["El llit es «fa» amb make.","La cama se «hace» con make."]]]}
+];
+
+const GAPS = [["___ a lamp on the table.",["There is","There are","It have"],0],["There ___ four chairs.",["is","are","be"],1],["Is there ___ garden?",["some","any","a"],2],
+  ["There isn't ___ juice.",["any","some","many"],0],["How ___ rooms are there?",["much","many","lot"],1],["How ___ water do you need?",["many","few","much"],2],
+  ["The clothes are ___ the wardrobe.",["in","on to","at to"],0],["Would you like ___ tea?",["any","some","many"],1],["I ___ to tidy my room.",["has","must to","have"],2],
+  ["The lamp is ___ the two beds.",["between","behind of","under to"],0],["After school I go ___.",["to home","home","at home to"],1],["My mum usually ___ dinner.",["cook","is cook","cooks"],2]];
+
+const pics = (...names) => names.map(n => () => obj(n, "#E7F5FF"));
+const PET = [
+  {t:"speak", icon:"🖼️", title:["Speaking · Part 2 — Descriure una foto","Speaking · Parte 2 — Describir una foto"],
+   help:["Mira la imatge i descriu-la durant un minut: lloc, persones, objectes i què fan.","Mira la imagen y descríbela durante un minuto: lugar, personas, objetos y qué hacen."],
+   art:()=>ROOM.living() + at(46,70,.7,person("grandma",{mood:"neutral"})) + at(160,66,.72,person("dad",{pose:"wave"})) + at(268,92,.6,person("sister",{mood:"laugh"})) + at(318,170,.6,dog()) + put("plant",4,128,.8),
+   items:[["Where are the people?","I think they are in a living room. There is a sofa, a window and a picture on the wall."],
+          ["What can you see in the picture?","I can see an old woman with grey hair, a man who is wearing glasses and a little girl. On the right there is a dog."],
+          ["How do they feel?","They look happy. The man is waving, so maybe someone is taking a photo of them."]]},
+  {t:"listening", icon:"🎧", title:["Listening · Part 1 — Tria la imatge","Listening · Parte 1 — Elige la imagen"], help:["Escolta (pots repetir) i tria.","Escucha (puedes repetir) y elige."],
+   items:[{q:"What does the boy want to buy?", say:"I've got a bed and a chair, but I really need a lamp so I can read at night.", pics:pics("bed","lamp","chair"), g:1},
+          {q:"What job has the girl got today?", say:"Mum did the cooking and Dad is washing the dishes, so I have to hoover.", pics:pics("pan","dishes","vacuum"), g:2},
+          {q:"Where are the keys?", say:"Your keys? I saw them in the kitchen, but now they are on the table.", pics:pics("table","fridge","sofa"), g:0}]},
+  {t:"reading", icon:"📰", title:["Reading · Part 1 — Cartells i missatges","Reading · Parte 1 — Carteles y mensajes"], help:["Quina és la resposta correcta?","¿Cuál es la respuesta correcta?"],
+   items:[{sign:"🏠 FLAT TO RENT<br><small>Two bedrooms, near the station. No pets, please.</small>",bg:"#D0EBFF",o:["You can't have a dog in this flat.","The flat is next to a pet shop.","There is only one bedroom."],g:0},
+          {sign:"📝 <small>Leo, we haven't got any bread. Can you buy some on your way home? Mum</small>",bg:"#FFF3BF",o:["Mum has bought some bread.","Mum wants Leo to get bread.","Leo has to make bread at home."],g:1},
+          {sign:"🧺 LAUNDRY ROOM<br><small>Please do not leave clothes here overnight.</small>",bg:"#D3F9D8",o:["You can only wash clothes at night.","You can't wash clothes here.","Take your clothes away the same day."],g:2}]}
+];
+
+const EXAM = [
+  {type:"pic", q:"Which one is a <b>wardrobe</b>?", pics:pics("fridge","wardrobe","mirror"), g:1},
+  {type:"choice", q:"There ___ some milk in the fridge.", o:["are","is","have"], g:1},
+  {type:"listen", say:"You can sleep in it.", pics:pics("table","bath","bed"), g:2},
+  {type:"order", a:"There are two chairs"},
+  {type:"choice", q:"Are there ___ eggs?", o:["any","a","much"], g:0},
+  {type:"choice", q:"Where do you usually cook?", o:["In the bathroom.","In the kitchen.","In the garage."], g:1},
+  {type:"order", a:"Is there a garden"},
+  {type:"listen", say:"You sit on it with your family to watch a film.", pics:pics("sofa","lamp","mirror"), g:0},
+  {type:"choice", q:"How ___ sugar do you want?", o:["many","few","much"], g:2},
+  {type:"choice", q:"I have to ___ the washing-up.", o:["do","make","take"], g:0}
+];
+
+
+/* ============================================================== ESTADO Y VOZ */
+const PAGE = LESSON.id || (LESSON.n === 1 ? "index" : "leccion" + LESSON.n);
+const KEY = "helloworld_" + (LESSON.id || "lesson" + LESSON.n);
+const PASS = Math.ceil(EXAM.length * .7);                       // aprobado: 70 %
+const fresh = () => ({lang:"ca", stars:0, mastered:{}, starred:{}, notes:"", best:0, name:""});
+let S = fresh();
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+try { S.lang = localStorage.getItem("helloworld_lang") || S.lang; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem("helloworld_lang", S.lang); } catch (e) {} };
+const t = () => T[S.lang];
+const tr = (ca, es) => S.lang === "ca" ? ca : es;
+const pageName = () => LESSON.label ? tr(...LESSON.label) : t().lesson + " " + LESSON.n;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let playing = 0;
+function say(text, rate = .92, who = "maya", done, mouths) {
+  if (!("speechSynthesis" in window)) { toast(t().noVoice); if (done) done(); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB"; u.rate = rate;
+  const en = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("en"));
+  const male = /david|mark|guy|ryan|george|daniel|male(?!.*female)/i, fem = /zira|hazel|susan|jenny|aria|sonia|libby|samantha|female/i;
+  const v = en.find(v => (who === "leo" ? male : fem).test(v.name)) || en[0];
+  if (v) { u.voice = v; u.lang = v.lang; }
+  u.pitch = who === "leo" ? .85 : 1.15;
+  document.querySelectorAll(".talking").forEach(e => e.classList.remove("talking"));
+  const chars = () => mouths || document.querySelectorAll(".who-" + who);   // quién mueve la boca
+  u.onstart = () => chars().forEach(e => e.classList.add("talking"));
+  u.onend = u.onerror = () => { chars().forEach(e => e.classList.remove("talking")); if (done) done(); };
+  speechSynthesis.speak(u);
+}
+
+let rec = null;
+function listen(button, box, target) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  box.classList.remove("hidden");
+  if (!SR) { box.textContent = t().noMic; return; }
+  if (rec) { rec.stop(); return; }
+  rec = new SR(); rec.lang = "en-GB";
+  rec.onstart = () => { button.classList.add("on"); box.textContent = t().speakNow; };
+  rec.onresult = ev => {
+    const heard = ev.results[0][0].transcript;
+    if (!target) { box.innerHTML = `${t().heard}: <em>«${esc(heard)}»</em>`; return; }
+    const words = s => s.toLowerCase().replace(/[^a-z0-9' ]/g, "").split(/\s+/).filter(Boolean);
+    const said = words(heard), goal = words(target), ratio = goal.filter(w => said.includes(w)).length / goal.length;
+    box.innerHTML = `<b>${ratio >= .75 ? t().great : ratio >= .4 ? t().close : t().bad}</b><br>${t().heard}: <em>«${esc(heard)}»</em>`;
+    if (ratio >= .75) { S.stars += 2; stats(); }
+  };
+  rec.onerror = () => { box.textContent = t().micErr; };
+  rec.onend = () => { button.classList.remove("on"); rec = null; };
+  rec.start();
+}
+
+function toast(msg) {
+  const el = $("toast"); el.textContent = msg; el.classList.remove("hidden");
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.add("hidden"), 2200);
+}
+function confetti() {
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement("i"); c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw"; c.style.background = ["#FFD43B","#FF6B6B","#4CC9F0","#51CF66","#845EF7"][i % 5];
+    c.style.animationDelay = Math.random() * .8 + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 3600);
+  }
+}
+
+/* ============================================================== VISTAS */
+let tab = 0, cat = 0, card = 0, shown = false, onlyStar = false, showTr = false;
+let gapDone = {}, readDone = {}, modelOpen = {};
+let ex = {i:0, score:0, answered:null, words:[]};
+
+function stats() {
+  $("stars").textContent = S.stars;
+  $("mastered").textContent = Object.keys(S.mastered).length + "/" + CARDS.length;
+  save();
+}
+
+function hero() {
+  $("hero").innerHTML = `<svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5F3DC4"/><stop offset=".55" stop-color="#4DABF7"/><stop offset="1" stop-color="#FFD8A8"/></linearGradient></defs>
+    <rect width="1000" height="300" fill="url(#sky)"/>
+    ${[...Array(38)].map((_,i)=>`<circle cx="${(i*277)%1000}" cy="${(i*83)%130}" r="${1+i%3*.7}" fill="#fff" opacity=".8"/>`).join("")}
+    ${cloud(70,110,1.5)}${cloud(830,70,1.7)}${cloud(640,150,1)}
+    <path d="M0 262 Q180 205 380 252 T760 240 T1000 232 V300 H0Z" fill="#69DB7C"/><path d="M0 282 Q300 250 600 280 T1000 270 V300 H0Z" fill="#40C057"/>
+    ${at(40,66,1.05,person("maya",{pose:"wave"}),"maya")}${at(175,122,.75,person("sister",{mood:"laugh"}))}
+    ${at(742,122,.75,person("brother",{pose:"up",mood:"laugh"}))}${at(846,66,1.05,person("leo",{pose:"wave"}),"leo")}${at(686,208,.72,dog())}
+    <g class="float">${at(440,150,1,globe())}</g>
+    <g font-family="Fredoka,Segoe UI,sans-serif" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="${INK}" stroke-linejoin="round">
+      <text x="500" y="92" font-size="88" fill="#FFD43B" stroke-width="14">Hello World!!</text>
+      <text x="500" y="132" font-size="27" fill="#fff" stroke-width="7">Speak it. Live it. Love it.</text>
+    </g></svg>
+    <div class="hero-bar row between"><span class="fun" style="font-size:18px">${t().tag} · ${pageName()}: ${tr(...LESSON.title)}</span><span class="pill">${LESSON.badge || "UNIT " + LESSON.n + " · " + LESSON.en.toUpperCase()}</span></div>`;
+}
+
+const VIEWS = [
+  /* ---------------- cómic */
+  () => `<div class="row between" style="margin-bottom:14px"><span class="muted">${t().comicHelp}</span><div class="row">
+      <button class="btn sky" data-act="playall">${t().playAll}</button><button class="btn ${showTr ? "sun" : ""}" data-act="tr">${t().showTr}</button></div></div>
+    <div class="grid g2">${COMIC.map((p,i) => `<article class="card panel">${svg(p.art())}<div style="padding:8px">
+      <h3 style="padding:2px 12px">${p.t}</h3>${p.l.map((l,j) => `<div class="line" data-line="${i}-${j}"><span class="who" style="background:${l[0]==="leo"?"#A5E4F8":"#FFC9C9"}">${CAST[l[0]].name}</span>
+      <span>${l[1]} 🔊${showTr ? `<span class="tr">${tr(l[2],l[3])}</span>` : ""}</span></div>`).join("")}</div></article>`).join("")}</div>`,
+  /* ---------------- vocabulario */
+  () => `<div class="row" style="margin-bottom:12px">${LESSON.cats.map((c,i) => `<button class="btn ${i===cat?"grape":""}" data-cat="${i}">${tr(...c)}</button>`).join("")}</div>
+    <p class="muted" style="margin-bottom:12px">${t().tapCard}</p><div class="grid g4">${VOCAB[cat].map(v => `<div class="card vcard" data-say="${esc(v[0])}">${v[3]()}<b>${v[0]} 🔊</b><span class="muted">${tr(v[1],v[2])}</span></div>`).join("")}</div>`,
+  /* ---------------- tarjetas */
+  () => {
+    const deck = deckList();
+    const toggle = `<button class="btn ${onlyStar?"sun":""}" data-act="onlystar">${t().review}</button>`;
+    if (!deck.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:12px">${t().noStar}</p>${toggle}</div>`;
+    card %= deck.length;
+    const i = deck[card], c = CARDS[i], pct = Math.round(Object.keys(S.mastered).length / CARDS.length * 100);
+    return `<div class="row" style="margin-bottom:14px"><span class="pill">${card+1} / ${deck.length}</span><div class="bar"><i style="width:${pct}%"></i></div><span>${pct}%</span>${toggle}</div>
+      <div class="card flash"><div class="row between" style="width:100%"><span class="pill" style="visibility:${S.mastered[i]?"visible":"hidden"};background:#8CE99A">✅</span><span class="muted">🇬🇧 ${t().meaning}</span>
+        <button class="btn" data-act="star">${S.starred[i]?"★":"☆"}</button></div>
+        <div style="width:150px">${portrait(i%2?"leo":"maya",{pose:"down"},"transparent").replace("<svg ",`<svg class="who-${i%2?"leo":"maya"}" `)}</div>
+        <h2>${c[0]}</h2><span class="pill" style="background:#FFF3BF">🗣️ ${t().pron}: ${c[1]}</span>
+        <div class="row center"><button class="btn sky" data-act="speak">${t().listen}</button><button class="btn mint" data-act="slow">${t().slow}</button><button class="btn coral mic" data-act="mic">${t().speak}</button></div>
+        <div class="fb hidden" id="fb"></div>
+        ${shown ? `<div class="answer"><h3>${tr(c[2],c[3])}</h3><p class="muted">💡 ${tr(c[4],c[5])}</p></div>` : ""}</div>
+      <div class="row center" style="margin-top:16px"><button class="btn" data-act="prev">${t().prev}</button><button class="btn sun" data-act="see">${t().see}</button><button class="btn mint" data-act="know">${t().know}</button><button class="btn" data-act="next">${t().next}</button></div>`;
+  },
+  /* ---------------- gramática */
+  () => `<div class="grid g2">${GRAMMAR.map(gramBlock).join("")}</div>
+    <div class="card" style="margin-top:16px"><h3>✏️ ${t().gapT}</h3><div class="grid g2" style="margin-top:10px">${GAPS.map((g,i) => `<div><p>${i+1}. ${g[0].replace("___",`<span class="gap">${gapDone[i]===g[2]?g[1][g[2]]:"&nbsp;"}</span>`)}</p><div class="row" style="margin-top:6px">${g[1].map((o,j) => `<button class="btn ${gapDone[i]===j?(j===g[2]?"mint":"coral"):""}" data-gap="${i}-${j}">${o}</button>`).join("")}</div></div>`).join("")}</div></div>
+    <div class="card" style="margin-top:16px;background:#FFF9DB"><h3>${t().notes}</h3><p class="muted" style="margin:4px 0 8px">${t().saved}</p><textarea id="notes" rows="4">${esc(S.notes)}</textarea></div>`,
+  /* ---------------- reto PET */
+  () => PET.map(petBlock).join(""),
+  /* ---------------- examen */
+  () => {
+    if (ex.i >= EXAM.length) {
+      const ok = ex.score >= PASS;
+      return `<div class="card" style="text-align:center"><span class="pill">${t().result}</span><h2 style="font-size:52px">${ex.score} / ${EXAM.length}</h2><h3>${ok ? t().pass : t().fail.replace("#", PASS)}</h3>
+        <button class="btn sun" data-act="retry" style="margin-top:12px">${t().retry}</button>
+        ${ok ? `<div style="max-width:420px;margin:18px auto 0"><input id="name" placeholder="${t().name}" maxlength="40" value="${esc(S.name)}"></div>
+        <div class="cert"><div style="width:120px;margin:0 auto"><svg viewBox="0 0 126 112">${globe()}</svg></div><h2>🏅 ${t().cert}</h2><h1 id="certname" style="color:#5F3DC4;margin:8px 0">${esc(S.name) || "________"}</h1>
+        <p>${LESSON.label ? t().done + " <b>" + pageName() + "</b>" : t().certTxt + " " + LESSON.n + ": <b>" + LESSON.en + "</b>"}</p><p class="fun" style="font-size:24px;margin-top:6px">Hello World!!</p><p class="muted">${new Date().toLocaleDateString()} · ${ex.score}/${EXAM.length}</p><button class="btn sky" data-act="print" style="margin-top:10px">${t().print}</button></div>` : ""}</div>`;
+    }
+    const q = EXAM[ex.i], done = ex.answered !== null;
+    const cls = j => done ? (j === q.g ? "ok" : j === ex.answered ? "ko" : "") : "";
+    let body = "";
+    if (q.type === "choice") body = `<h2>${q.q}</h2>${q.o.map((o,j) => `<button class="btn opt ${cls(j)}" data-pick="${j}">${"ABC"[j]}) ${o}</button>`).join("")}`;
+    else if (q.type === "pic" || q.type === "listen") {
+      body = (q.type === "listen" ? `<h2>🎧 ${t().hear}</h2><button class="btn sky" data-say="${esc(q.say)}" style="margin:8px 0">${t().listen}</button>` : `<h2>${q.q}</h2>`)
+        + `<div class="grid g4" style="margin-top:12px">${q.pics.map((p,j) => `<button class="btn opt ${cls(j)}" data-pick="${j}" style="text-align:center">${p()}<br>${"ABC"[j]}</button>`).join("")}</div>`;
+    } else {
+      const all = q.a.split(" "), mixed = all.map((w,i) => [w,i]).sort((a,b) => ((a[1]*7+3)%all.length) - ((b[1]*7+3)%all.length) || a[0].localeCompare(b[0]));
+      body = `<h2>🧩 ${t().order}</h2><div class="answer words" style="min-height:64px;margin:12px auto">${ex.words.map(i => `<span class="btn sun" style="display:inline-block">${all[i]}</span>`).join("")}</div>
+        <div class="words">${mixed.map(([w,i]) => ex.words.includes(i) ? "" : `<button class="btn" data-word="${i}">${w}</button>`).join("")}</div>
+        ${done ? "" : `<div class="row" style="margin-top:12px"><button class="btn mint" data-act="checkorder">${t().check}</button><button class="btn" data-act="clearorder">${t().clear}</button></div>`}`;
+    }
+    const right = q.type === "order" ? ex.words.map(i => q.a.split(" ")[i]).join(" ") === q.a : ex.answered === q.g;
+    const solution = q.type === "order" ? q.a : q.type === "choice" ? q.o[q.g] : "ABC"[q.g];
+    return `<div class="card" style="max-width:720px;margin:0 auto"><div class="row between" style="margin-bottom:12px"><span class="pill">${t().q} ${ex.i+1} / ${EXAM.length}</span><span>✅ ${ex.score}</span></div>${body}
+      ${done ? `<div class="fb" style="margin-top:14px"><b>${right ? "🎉 " + t().right : "❌ " + t().wrong + ": " + solution}</b></div><button class="btn sun" data-act="exnext" style="margin-top:12px">${t().next}</button>` : ""}</div>`;
+  }
+];
+
+function gramBlock(b) {
+  if (b.t === "table") return `<div class="card" style="background:${b.bg || "#E7F5FF"}"><span class="pill">${b.pill}</span><h3 style="margin:8px 0">${tr(...b.title)}</h3>
+    <table>${b.rows.map(r => `<tr><th>${r[0]}</th><td>${Array.isArray(r[1]) ? tr(...r[1]) : r[1]}</td></tr>`).join("")}</table>${b.hint ? `<p class="muted" style="margin-top:8px">${b.hint}</p>` : ""}
+    ${b.say ? `<button class="btn sky" data-say="${esc(b.say)}" style="margin-top:8px">🔊 ${b.say}</button>` : ""}</div>`;
+  if (b.t === "bars") return `<div class="card"><h3 style="margin-bottom:10px">📊 ${tr(...b.title)}</h3>${b.items.map(([w,n]) => `<div class="freq" data-say="${w}" style="cursor:pointer"><span>${w} 🔊</span><div class="bar"><i style="width:${n}%"></i></div><span class="muted">${n}%</span></div>`).join("")}</div>`;
+  if (b.t === "rules") return `<div class="card" style="background:#FFF9DB"><h3 style="margin-bottom:8px">🏅 ${t().gold}</h3>${b.items.map((r,i) => `<p style="margin-bottom:6px">${i+1}. ${tr(...r)}</p>`).join("")}</div>`;
+  if (b.t === "mistakes") return `<div class="card" style="background:#FFF5F5"><h3 style="margin-bottom:10px">🚫 ${t().mistakes}</h3><div class="miss">${b.items.map(m => `<div data-say="${esc(m[1])}">❌ <s>${m[0]}</s><br>✅ <b>${m[1]}</b> 🔊<br><span class="muted">${tr(...m[2])}</span></div>`).join("")}</div></div>`;
+  if (b.t === "verbs") return `<div class="card"><h3 style="margin-bottom:10px">🔁 ${t().verbs}</h3><table><tr><th>Present</th><th>Past</th><th>${tr("Català","Castellano")}</th></tr>${b.rows.map(r => `<tr data-say="${r[0]}, ${r[1]}" style="cursor:pointer"><td>${r[0]} 🔊</td><td><b>${r[1]}</b></td><td>${tr(r[2],r[3])}</td></tr>`).join("")}</table></div>`;
+  if (b.t === "pictures") return `<div class="card"><h3 style="margin-bottom:10px">📍 ${tr(...b.title)}</h3><div class="grid g4" style="grid-template-columns:repeat(3,1fr)">${b.items.map(p => `<div class="vcard" data-say="${esc(p[0])}" style="padding:2px">${p[1]()}<b style="font-size:15px">${p[0]} 🔊</b></div>`).join("")}</div></div>`;
+  return "";
+}
+
+function petBlock(b, n) {
+  const head = `<h3>${b.icon} ${tr(...b.title)}</h3><p class="muted" style="margin-bottom:10px">${tr(...b.help)}</p>`;
+  const opts = (i, o, g) => o.map((x,j) => `<button class="btn opt ${readDone[n+"-"+i]===j?(j===g?"ok":"ko"):""}" data-read="${n}-${i}-${j}">${"ABC"[j]}) ${x}</button>`).join("");
+  if (b.t === "speak") return `<div class="card" style="margin-bottom:16px">${head}${b.art ? `<div style="max-width:560px;margin:0 auto 10px;border:3px solid ${INK};border-radius:14px;overflow:hidden">${svg(b.art())}</div>` : ""}${b.items.map((q,i) => `<div style="border-top:2px dashed #CBD5E1;padding:12px 0;margin-top:8px">
+    <div class="row between"><b>${i+1}. ${q[0]}</b><div class="row"><button class="btn sky" data-say="${esc(q[0])}">🔊</button><button class="btn coral mic" data-ans="${n}-${i}">${t().ans}</button><button class="btn sun" data-model="${n}-${i}">${t().model}</button></div></div>
+    <div class="fb hidden" id="sp${n}-${i}" style="margin-top:8px"></div>${modelOpen[n+"-"+i] ? `<div class="answer" style="margin-top:8px" data-say="${esc(q[1])}">${q[1]} 🔊</div>` : ""}</div>`).join("")}</div>`;
+  if (b.t === "reading") return `<div class="card" style="margin-bottom:16px">${head}<div class="grid g2">${b.items.map((r,i) => `<div><div class="notice" style="background:${r.bg}">${r.sign}</div>${opts(i, r.o, r.g)}</div>`).join("")}</div></div>`;
+  if (b.t === "listening") return `<div class="card" style="margin-bottom:16px">${head}${b.items.map((q,i) => `<div style="border-top:2px dashed #CBD5E1;padding-top:12px;margin-top:12px"><div class="row"><b>${i+1}. ${q.q}</b><button class="btn sky" data-say="${esc(q.say)}">${t().listen}</button></div>
+    ${q.o ? opts(i, q.o, q.g) : `<div class="grid g4" style="margin-top:8px">${q.pics.map((p,j) => `<button class="btn opt ${readDone[n+"-"+i]===j?(j===q.g?"ok":"ko"):""}" data-read="${n}-${i}-${j}" style="text-align:center">${p()}${"ABC"[j]}</button>`).join("")}</div>`}</div>`).join("")}</div>`;
+  /* Reading 2: emparejar personas con textos */
+  if (b.t === "matching") return `<div class="card" style="margin-bottom:16px">${head}<div class="grid g2">${b.texts.map((x,j) => `<div class="notice" style="background:${x[1]};min-height:0;text-align:left;font-size:15px"><span><span class="pill">${"ABCDE"[j]}</span> ${x[0]}</span></div>`).join("")}</div>
+    ${b.items.map((p,i) => `<div style="border-top:2px dashed #CBD5E1;padding-top:12px;margin-top:12px"><p>${i+1}. ${p.who}</p><div class="row" style="margin-top:8px">${b.texts.map((x,j) => `<button class="btn ${readDone[n+"-"+i]===j?(j===p.g?"mint":"coral"):""}" data-read="${n}-${i}-${j}">${"ABCDE"[j]}</button>`).join("")}</div></div>`).join("")}</div>`;
+  /* Reading 5: texto con huecos */
+  if (b.t === "cloze") { const filled = b.text.replace(/__(\d)__/g, (m, k) => { const i = k - 1, it = b.items[i]; return `<span class="gap">(${k}) ${readDone[n+"-"+i] === it.g ? it.o[it.g] : ""}</span>`; });
+    return `<div class="card" style="margin-bottom:16px">${head}<div class="answer" style="max-width:none;line-height:2">${filled}</div>
+    ${b.items.map((it,i) => `<div class="row" style="margin-top:10px"><span class="pill">${i+1}</span>${it.o.map((x,j) => `<button class="btn ${readDone[n+"-"+i]===j?(j===it.g?"mint":"coral"):""}" data-read="${n}-${i}-${j}">${x}</button>`).join("")}</div>`).join("")}</div>`; }
+  if (b.t === "writing") { const count = (S.story || "").trim().split(/\s+/).filter(Boolean).length;
+    return `<div class="card" style="margin-bottom:16px">${head}<div class="answer" style="max-width:none"><b>${b.prompt}</b></div><textarea id="story" rows="7" style="margin-top:10px" placeholder="${t().write}">${esc(S.story || "")}</textarea>
+    <div class="row between" style="margin-top:8px"><span class="pill"><span id="wc">${count}</span> / 100 ${t().words}</span><button class="btn sun" data-model="${n}-0">${t().model}</button></div>
+    ${modelOpen[n+"-0"] ? `<div class="answer" style="max-width:none;margin-top:10px" data-say="${esc(b.model)}">${b.model} 🔊</div>` : ""}</div>`; }
+  return "";
+}
+
+function deckList() { return CARDS.map((_,i) => i).filter(i => !onlyStar || S.starred[i]); }
+
+function render() {
+  $("nav").innerHTML = t().tabs.map((n,i) => `<button class="btn ${i===tab?"on":""}" data-tab="${i}">${n}</button>`).join("");
+  $("main").innerHTML = VIEWS[tab]();
+  $("langs").innerHTML = [["ca","Català"],["es","Castellano"]].map(([k,n]) => `<button class="btn langbtn ${S.lang===k?"on":""}" data-setlang="${k}">${FLAG[k]}${n}</button>`).join("");
+  $("lpill").textContent = pageName().toUpperCase() + " · PET B1";
+  $("lessons").innerHTML = switcher(PAGE, t().lesson, S.lang);
+  document.documentElement.lang = S.lang;
+  stats();
+}
+
+function answerExam(right) {
+  if (right) { ex.score++; S.stars += 3; }
+  if (ex.answered === null) ex.answered = -1;
+}
+
+function playStory(i, j, id) {
+  if (id !== playing || tab !== 0) return;
+  if (i >= COMIC.length) return;
+  const row = document.querySelector(`[data-line="${i}-${j}"]`);
+  if (!row) return;
+  row.classList.add("now"); row.scrollIntoView({behavior:"smooth", block:"center"});
+  const l = COMIC[i].l[j];
+  speakLine(row, l, () => { row.classList.remove("now"); const nj = j + 1 < COMIC[i].l.length; setTimeout(() => playStory(nj ? i : i + 1, nj ? j + 1 : 0, id), 350); });
+}
+/* mueve la boca solo del personaje de la viñeta que habla */
+function speakLine(row, l, done) {
+  say(l[1], .9, l[0], done, row.closest(".panel").querySelectorAll(".who-" + l[0]));
+}
+
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("button,[data-say],[data-line]");
+  if (!el) return;
+  const d = el.dataset, deck = deckList(), cur = deck[card % (deck.length || 1)];
+  if (d.setlang) { S.lang = d.setlang; hero(); return render(); }
+  if (el.id === "reset") { if (confirm(t().resetQ)) { const lang = S.lang; S = fresh(); S.lang = lang; ex = {i:0,score:0,answered:null,words:[]}; gapDone = {}; readDone = {}; render(); } return; }
+  if (d.tab !== undefined) { tab = +d.tab; playing++; if ("speechSynthesis" in window) speechSynthesis.cancel(); return render(); }
+  if (d.say !== undefined) return say(d.say);
+  if (d.line) { playing++; const [i,j] = d.line.split("-").map(Number); return speakLine(el, COMIC[i].l[j]); }
+  if (d.cat !== undefined) { cat = +d.cat; return render(); }
+  if (d.gap) { const [i,j] = d.gap.split("-").map(Number); if (gapDone[i] !== GAPS[i][2]) { gapDone[i] = j; if (j === GAPS[i][2]) { S.stars += 2; say(GAPS[i][0].replace("___", GAPS[i][1][j])); } } return render(); }
+  if (d.read) { const [n,i,j] = d.read.split("-").map(Number), g = PET[n].items[i].g, k = n+"-"+i; if (readDone[k] !== g) { readDone[k] = j; if (j === g) S.stars += 3; } return render(); }
+  if (d.model !== undefined) { modelOpen[d.model] = !modelOpen[d.model]; return render(); }
+  if (d.ans !== undefined) return listen(el, $("sp" + d.ans));
+  if (d.pick !== undefined && ex.answered === null) { ex.answered = +d.pick; if (ex.answered === EXAM[ex.i].g) { ex.score++; S.stars += 3; } return render(); }
+  if (d.word !== undefined && ex.answered === null) { ex.words.push(+d.word); return render(); }
+  switch (d.act) {
+    case "playall": playStory(0, 0, ++playing); break;
+    case "tr": showTr = !showTr; render(); break;
+    case "speak": say(CARDS[cur][0], .92, cur % 2 ? "leo" : "maya"); break;
+    case "slow": say(CARDS[cur][0], .6, cur % 2 ? "leo" : "maya"); break;
+    case "mic": listen(el, $("fb"), CARDS[cur][0]); break;
+    case "see": shown = !shown; render(); break;
+    case "know": if (!S.mastered[cur]) { S.mastered[cur] = 1; S.stars += 5; toast(t().mast); if (Object.keys(S.mastered).length === CARDS.length) confetti(); } card++; shown = false; render(); break;
+    case "next": card++; shown = false; render(); break;
+    case "prev": card = (card - 1 + deck.length) % deck.length; shown = false; render(); break;
+    case "star": if (S.starred[cur]) delete S.starred[cur]; else S.starred[cur] = 1; render(); break;
+    case "onlystar": onlyStar = !onlyStar; card = 0; shown = false; render(); break;
+    case "checkorder": if (ex.words.length === EXAM[ex.i].a.split(" ").length) { answerExam(ex.words.map(i => EXAM[ex.i].a.split(" ")[i]).join(" ") === EXAM[ex.i].a); render(); } break;
+    case "clearorder": ex.words = []; render(); break;
+    case "exnext": ex.i++; ex.answered = null; ex.words = [];
+      if (ex.i === EXAM.length) { if (ex.score >= PASS) { if (S.best < PASS) S.stars += 20; confetti(); } S.best = Math.max(S.best, ex.score); }
+      render(); break;
+    case "retry": ex = {i:0, score:0, answered:null, words:[]}; render(); break;
+    case "print": window.print(); break;
+  }
+});
+document.addEventListener("input", ev => {
+  if (ev.target.id === "notes") { S.notes = ev.target.value; save(); }
+  if (ev.target.id === "story") { S.story = ev.target.value; $("wc").textContent = S.story.trim().split(/\s+/).filter(Boolean).length; save(); }
+  if (ev.target.id === "name") { S.name = ev.target.value; $("certname").textContent = S.name || "________"; save(); }
+});
+
+let secs = 0;
+setInterval(() => { secs++; $("timer").textContent = String(secs / 60 | 0).padStart(2,"0") + ":" + String(secs % 60).padStart(2,"0"); }, 1000);
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+$("logo-globe").innerHTML = `<svg viewBox="0 0 126 112">${globe(false)}</svg>`;
+hero();
+render();
+</script>
+</body>
+</html>

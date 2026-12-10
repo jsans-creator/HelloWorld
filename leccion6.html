@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello World!! · Lesson 6 · Shopping</title>
+<!-- Tipografías opcionales: sin internet se usa la del sistema y todo lo demás funciona igual -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E293B;--sun:#FFD43B;--coral:#FF6B6B;--sky:#4CC9F0;--mint:#51CF66;--grape:#845EF7;--paper:#FFFDF7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito','Segoe UI',sans-serif;font-weight:700;color:var(--ink);background:var(--paper) radial-gradient(#CBD5E1 1.3px,transparent 1.3px);background-size:22px 22px;padding-bottom:50px;line-height:1.45}
+h1,h2,h3,h4,.fun,button{font-family:'Fredoka','Segoe UI',sans-serif}
+button{font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+svg{display:block;max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px}
+.btn{border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);background:#fff;padding:9px 15px;transition:.12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.sun{background:var(--sun)}.sky{background:#A5E4F8}.mint{background:#8CE99A}.coral{background:#FFC9C9}.grape{background:#D0BFFF}.dark{background:var(--ink);color:#fff}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;background:var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}.center{justify-content:center}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.hidden{display:none!important}
+.muted{color:#64748B;font-size:14px}
+
+header{background:linear-gradient(90deg,#FF922B,#FF6B6B 55%,#845EF7);border-bottom:4px solid var(--ink);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:52px;height:52px}
+.logo b{font:700 27px 'Fredoka','Segoe UI',sans-serif;color:#fff;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
+.stat{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:5px 11px;box-shadow:2px 2px 0 var(--ink);font-weight:900;font-size:14px}
+
+.hero{margin-top:18px;padding:0;overflow:hidden;position:relative}
+.hero svg{width:100%;height:auto}
+.hero-bar{padding:12px 18px;border-top:3px solid var(--ink);background:linear-gradient(90deg,#FFF3BF,#fff,#D0EBFF)}
+
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:9px;box-shadow:4px 4px 0 var(--ink)}
+nav .btn{flex:1 1 130px}
+nav .btn.on{background:var(--sun)}
+.view{animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+
+.panel{padding:0;overflow:hidden}
+.panel>svg{width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.line{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;cursor:pointer;border-radius:12px}
+.line:hover{background:#FFF9DB}
+.line.now{background:#FFEC99}
+.who{flex:0 0 auto;border:2px solid var(--ink);border-radius:99px;font-size:12px;padding:1px 9px;font-weight:900}
+.tr{display:block;color:#64748B;font-size:13px}
+
+.vcard{padding:8px;text-align:center;cursor:pointer;transition:.15s}
+.vcard:hover{transform:translateY(-4px) rotate(-.6deg)}
+.vcard svg{width:100%;height:150px;border-radius:12px;border:2px solid var(--ink);margin-bottom:6px}
+.vcard b{font:700 18px 'Fredoka','Segoe UI',sans-serif;display:block}
+
+.bar{flex:1;min-width:120px;height:16px;background:#E2E8F0;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mint);transition:width .3s}
+.flash{text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.flash h2{font-size:clamp(23px,4vw,36px);line-height:1.25}
+.answer{background:#FFF9DB;border:2.5px solid var(--ink);border-radius:16px;padding:14px;max-width:640px;width:100%;text-align:left}
+.fb{border:2px solid var(--ink);border-radius:12px;padding:9px 14px;background:#F8FAFC;max-width:640px}
+.mic.on{background:#EF4444;color:#fff;animation:ring 1.2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}100%{box-shadow:0 0 0 14px rgba(239,68,68,0)}}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:2px solid var(--ink);padding:6px 10px;text-align:left}
+th{background:#A5E4F8}
+.freq{display:grid;grid-template-columns:100px 1fr 50px;gap:8px;align-items:center;margin:5px 0}
+.opt{display:block;width:100%;text-align:left;margin-top:9px}
+.opt.ok{background:#8CE99A}.opt.ko{background:#FFA8A8}
+.gap{display:inline-block;min-width:110px;border-bottom:3px dashed var(--grape);text-align:center;color:var(--grape)}
+.notice{border:3px solid var(--ink);border-radius:12px;padding:16px;text-align:center;font-size:17px;min-height:110px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+textarea,input{width:100%;border:2.5px solid var(--ink);border-radius:12px;padding:10px;font:600 15px 'Nunito','Segoe UI',sans-serif}
+.words .btn{margin:4px}
+.cert{border:8px double #B8860B;border-radius:18px;background:#FFFBEA;padding:22px;text-align:center;margin-top:16px}
+#toast{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:11px 18px;font-weight:800;animation:pop .25s}
+.confetti{position:fixed;top:-16px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.langbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;opacity:.75}
+.langbtn svg{width:26px;height:18px;border:1.5px solid var(--ink);border-radius:3px}
+.langbtn.on{opacity:1;background:var(--sun)}
+.lnk{display:inline-block;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:10px;background:#fff;padding:4px 11px;font-weight:900;font-size:14px}
+.lnk.on{background:var(--sun)}
+.miss{display:grid;gap:8px}
+.miss div{border:2px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff;cursor:pointer}
+.miss s{color:#E03131}.miss b{color:#2B8A3E}
+/* personajes animados */
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}95%,97%{transform:scaleY(1)}}
+.mt{display:none}
+.talking .mr{display:none}
+.talking .mt{display:block;transform-box:fill-box;transform-origin:50% 30%;animation:chat .26s infinite alternate}
+@keyframes chat{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;left:0;top:0;width:100%}.cert .btn{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="logo"><span id="logo-globe"></span><div><b>Hello World!!</b><br><span class="pill" id="lpill"></span></div></div>
+  <div class="row" id="lessons"></div>
+  <div class="row">
+    <span class="stat">⭐ <span id="stars">0</span></span>
+    <span class="stat">🏆 <span id="mastered">0/12</span></span>
+    <span class="stat">⏱️ <span id="timer">00:00</span></span>
+    <span class="row" id="langs"></span>
+    <button class="btn coral" id="reset">🔄</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <section class="card hero" id="hero"></section>
+  <nav id="nav"></nav>
+  <main id="main" class="view"></main>
+</div>
+<div id="toast" class="hidden"></div>
+
+<script>
+"use strict";
+/* ============================================================== DIBUJO */
+const INK = "#1E293B";
+const P = (d, fill, extra = "") => `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const L = (d, w = 2.6, col = INK) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const E = (cx, cy, rx, ry, fill, sw = 2.6, extra = "") => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" ${extra}/>`;
+const F = (d, fill, op = 1) => `<path d="${d}" fill="${fill}" opacity="${op}"/>`;
+const R = (x, y, w, h, fill, rx = 0, sw = 2.6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`;
+
+const CAST = {
+  maya:    {name:"Maya", skin:"#F6C7A0", hair:"#6B2D14", style:"ponytail", shirt:"#FF6B6B", pants:"#3B5BDB", eye:"#2F9E44"},
+  leo:     {name:"Leo",  skin:"#C98B5E", hair:"#2B1B12", style:"curly", shirt:"#4CC9F0", pants:"#495057", eye:"#5C3A1E"},
+  mum:     {skin:"#F6C7A0", hair:"#8B3A1A", style:"long", shirt:"#845EF7", pants:"#845EF7", dress:true, eye:"#2F9E44"},
+  dad:     {skin:"#EDB98A", hair:"#3E2A1E", style:"short", shirt:"#51CF66", pants:"#364FC7", eye:"#5C3A1E", glasses:true},
+  sister:  {skin:"#F6C7A0", hair:"#E8A33D", style:"long", shirt:"#F783AC", pants:"#F783AC", dress:true, eye:"#1C7ED6"},
+  brother: {skin:"#EDB98A", hair:"#6B2D14", style:"spiky", shirt:"#FF922B", pants:"#495057", eye:"#2F9E44"},
+  grandma: {skin:"#F2C6A5", hair:"#CED4DA", style:"bun", shirt:"#20C997", pants:"#20C997", dress:true, glasses:true, eye:"#1C7ED6"},
+  grandpa: {skin:"#E9B48D", hair:"#CED4DA", style:"bald", shirt:"#A98467", pants:"#495057", beard:true, eye:"#5C3A1E"}
+};
+
+function mouth(mood) {
+  const open = (d, tongue) => P(d, "#7F1D1D") + F(tongue, "#FF8787");
+  const M = {
+    happy:     open("M46 83 Q60 85 74 83 Q70 97 60 97 Q50 97 46 83 Z", "M52 93 Q60 88 68 93 Q60 98 52 93Z"),
+    laugh:     open("M43 81 Q60 84 77 81 Q74 102 60 102 Q46 102 43 81 Z", "M49 96 Q60 88 71 96 Q60 103 49 96Z") + F("M46 83 Q60 86 74 83 L73 87 Q60 90 47 87Z", "#fff"),
+    sad:       L("M49 92 Q60 82 71 92", 3),
+    shy:       L("M52 87 Q60 91 68 86", 3),
+    angry:     L("M49 92 Q60 84 71 92", 3.4),
+    surprised: E(60, 89, 7, 9, "#7F1D1D"),
+    neutral:   L("M50 88 Q60 91 70 88", 3)
+  };
+  return `<g class="mr">${M[mood] || M.happy}</g><g class="mt">${E(60, 89, 9, 8, "#7F1D1D")}</g>`;
+}
+
+function eyes(c, mood) {
+  let s = "";
+  for (const x of [46, 74]) {
+    if (mood === "laugh") { s += L(`M${x-7} 66 Q${x} 56 ${x+7} 66`, 3.4); continue; }
+    const dy = mood === "shy" || mood === "sad" ? 2.5 : 0;
+    s += E(x, 64, 8, mood === "surprised" ? 10.5 : 9, "#fff", 2.2)
+       + `<circle cx="${x+1}" cy="${65+dy}" r="5.2" fill="${c.eye}"/><circle cx="${x+1}" cy="${65+dy}" r="2.8" fill="#111"/><circle cx="${x+3}" cy="${62.5+dy}" r="1.8" fill="#fff"/>`
+       + `<ellipse class="lid" cx="${x}" cy="64" rx="9.2" ry="10.4" fill="${c.skin}"/>`;
+  }
+  const brow = {angry:["M36 49 L54 56","M66 56 L84 49"], sad:["M37 55 Q44 49 54 49","M66 49 Q76 49 83 55"],
+                surprised:["M37 47 Q46 40 55 47","M65 47 Q74 40 83 47"]}[mood] || ["M37 52 Q46 47 55 51","M65 51 Q74 47 83 52"];
+  return s + L(brow[0], 3.4) + L(brow[1], 3.4);
+}
+
+function hairBack(c) {
+  const h = c.hair;
+  if (c.style === "long") return P("M22 54 Q6 112 20 140 Q40 150 60 138 Q80 150 100 140 Q114 112 98 54 Z", h);
+  if (c.style === "ponytail") return P("M88 30 Q124 30 116 70 Q112 92 122 112 Q96 108 96 78 Q96 56 84 46 Z", h) + L("M104 48 Q108 70 106 88", 2, "#ffffff55");
+  if (c.style === "bun") return E(60, 18, 18, 16, h) + L("M50 16 Q60 8 70 16", 2, "#94A3B8");
+  if (c.style === "curly") return [[24,48],[20,68],[96,48],[100,68],[34,30],[86,30]].map(p => E(p[0], p[1], 14, 14, h)).join("");
+  return "";
+}
+
+function hairFront(c) {
+  const h = c.hair;
+  switch (c.style) {
+    case "long":     return P("M22 68 Q14 20 60 20 Q106 20 98 68 Q92 42 74 32 Q58 52 30 48 Q24 56 22 68 Z", h) + L("M42 28 Q56 22 72 26", 3, "#ffffff55");
+    case "ponytail": return P("M23 62 Q18 20 60 21 Q102 20 97 62 Q92 40 78 34 Q56 50 34 42 Q26 48 23 62 Z", h) + E(92, 36, 6, 6, "#FFD43B", 2) + L("M40 29 Q54 23 68 26", 3, "#ffffff55");
+    case "short":    return P("M23 60 Q17 18 62 19 Q104 20 97 60 Q93 40 82 36 Q70 42 44 36 Q28 40 23 60 Z", h) + L("M42 27 Q56 22 72 26", 3, "#ffffff44");
+    case "spiky":    return P("M22 60 Q18 40 28 34 L22 22 L40 26 L42 10 L56 22 L68 8 L74 23 L92 16 L88 32 Q102 42 97 60 Q90 40 74 38 Q52 44 34 40 Q26 46 22 60 Z", h);
+    case "curly":    return [[34,36],[48,26],[64,24],[80,30],[90,42],[28,46]].map(p => E(p[0], p[1], 13, 12, h)).join("") + F("M32 40 Q50 22 84 34 Q70 40 56 38 Q42 42 32 40Z", h) + L("M52 22 Q58 18 64 22", 2.4, "#ffffff44");
+    case "bun":      return P("M23 58 Q20 22 60 22 Q100 22 97 58 Q88 34 60 34 Q32 34 23 58 Z", h);
+    case "bald":     return P("M24 52 Q14 58 20 80 Q26 74 27 66 Z", h) + P("M96 52 Q106 58 100 80 Q94 74 93 66 Z", h) + L("M44 32 Q56 25 70 29", 4, "#ffffff88");
+  }
+  return "";
+}
+
+/* Personaje de cuerpo entero, en una caja de 120 x 220 */
+function person(key, o = {}) {
+  const c = Object.assign({}, CAST[key], o);
+  const mood = c.mood || "happy", pose = c.pose || "down";
+  const arm = (d, hx, hy) => L(d, 17) + L(d, 12, c.shirt) + E(hx, hy, 8.5, 8.5, c.skin);
+  const left  = {down:["M42 116 Q25 134 25 156",25,160], up:["M42 116 Q16 108 14 80",14,76], hips:["M42 116 Q14 134 36 150",38,151]};
+  const right = {down:["M78 116 Q95 134 95 156",95,160], up:["M78 116 Q104 108 106 80",106,76], wave:["M78 116 Q106 118 108 84",109,79],
+                 point:["M78 116 Q100 128 116 112",119,110], hips:["M78 116 Q106 134 84 150",82,151]};
+  let s = `<ellipse cx="60" cy="214" rx="40" ry="6" fill="#0F172A" opacity=".16"/>` + hairBack(c);
+  s += R(44, 156, 14, 52, c.dress ? c.skin : c.pants, 6) + R(62, 156, 14, 52, c.dress ? c.skin : c.pants, 6);
+  s += P("M38 206 Q54 198 59 210 Q58 216 40 215 Q34 213 38 206Z", "#343A40") + P("M82 206 Q66 198 61 210 Q62 216 80 215 Q86 213 82 206Z", "#343A40");
+  s += c.dress ? P("M40 108 Q60 98 80 108 L96 180 Q60 192 24 180 Z", c.shirt) + F("M70 108 L80 108 L96 180 Q86 184 76 185 Z", "#000", .12)
+               : P("M38 110 Q60 97 82 110 L85 164 Q60 172 35 164 Z", c.shirt) + F("M70 106 Q80 108 82 110 L85 164 Q78 167 72 168 Z", "#000", .13);
+  s += F("M44 116 Q46 140 42 160 L48 161 Q50 136 50 114Z", "#fff", .25);
+  s += arm(...(left[pose] || left.down)) + arm(...(right[pose] || right.down));
+  s += R(52, 92, 16, 16, c.skin, 5) + F("M52 97 Q60 104 68 97 L68 100 Q60 108 52 100Z", "#000", .15);
+  s += E(23, 68, 7, 9, c.skin) + E(97, 68, 7, 9, c.skin);
+  s += E(60, 62, 37, 39, c.skin) + F("M92 44 Q104 80 76 97 Q96 78 88 46Z", "#000", .09);
+  if (c.beard) s += P("M26 70 Q24 112 60 114 Q96 112 94 70 Q86 82 74 80 Q60 74 46 80 Q34 82 26 70 Z", c.hair);
+  s += eyes(c, mood) + L("M57 72 Q58 78 65 76", 2.6);
+  s += `<ellipse cx="35" cy="78" rx="7" ry="4.5" fill="#FF6B6B" opacity="${mood === "shy" ? .65 : .32}"/><ellipse cx="85" cy="78" rx="7" ry="4.5" fill="#FF6B6B" opacity="${mood === "shy" ? .65 : .32}"/>`;
+  if (c.beard) s += F("M46 83 Q60 78 74 83 Q70 99 60 99 Q50 99 46 83Z", c.skin);
+  s += mouth(mood);
+  s += hairFront(c);
+  if (c.glasses) s += `<g fill="#ffffff22" stroke="${INK}" stroke-width="3"><circle cx="46" cy="64" r="12.5"/><circle cx="74" cy="64" r="12.5"/></g>` + L("M58 62 Q60 59 62 62", 3);
+  return s;
+}
+const at = (x, y, s, inner, who = "", flip = false) =>
+  `<g transform="translate(${x},${y}) scale(${flip ? -s : s},${s})"><g class="char ${who ? "who-" + who : ""}">${inner}</g></g>`;
+const portrait = (key, o, bg, box = "-2 2 124 134") => `<svg viewBox="${box}" style="background:${bg}">${person(key, o)}</svg>`;
+
+function dog(happy = true) {
+  return `<ellipse cx="62" cy="104" rx="46" ry="6" fill="#0F172A" opacity=".16"/>`
+    + P("M94 66 Q118 52 108 34 Q102 48 86 58Z", "#D9A066") + R(38, 78, 12, 26, "#D9A066", 6) + R(80, 78, 12, 26, "#D9A066", 6)
+    + E(66, 72, 34, 22, "#E8B878") + R(50, 80, 12, 24, "#E8B878", 6) + R(70, 80, 12, 24, "#E8B878", 6)
+    + E(38, 46, 28, 26, "#E8B878") + P("M18 28 Q0 34 6 62 Q18 58 22 44Z", "#9C6B3C") + P("M56 28 Q76 34 70 62 Q58 58 54 44Z", "#9C6B3C")
+    + E(38, 58, 17, 13, "#FFF1DC") + E(38, 50, 6, 4.5, "#212529")
+    + `<circle cx="28" cy="38" r="4" fill="#212529"/><circle cx="48" cy="38" r="4" fill="#212529"/><circle cx="29" cy="36.5" r="1.4" fill="#fff"/><circle cx="49" cy="36.5" r="1.4" fill="#fff"/>`
+    + L("M30 60 Q38 66 46 60", 2.4) + (happy ? P("M33 64 Q38 80 44 64Z", "#FF8787") : "") + R(24, 66, 28, 6, "#FA5252", 3, 2);
+}
+
+/* La mascota: el planeta que dice Hello */
+function globe(wave = true) {
+  return `<g>` + E(60, 62, 46, 46, "#4CC9F0", 3)
+    + P("M28 36 Q44 18 62 22 Q66 34 52 38 Q50 50 36 48 Q26 48 28 36Z", "#69DB7C") + P("M78 78 Q98 70 102 82 Q92 100 76 104 Q70 90 78 78Z", "#69DB7C")
+    + P("M20 74 Q32 70 36 82 Q36 92 30 92Z", "#69DB7C")
+    + F("M28 34 Q40 20 56 19 Q36 28 26 52Z", "#fff", .55)
+    + E(46, 62, 8, 10, "#fff", 2.4) + E(74, 62, 8, 10, "#fff", 2.4)
+    + `<circle cx="47" cy="64" r="4.6" fill="#111"/><circle cx="75" cy="64" r="4.6" fill="#111"/><circle cx="49" cy="61.5" r="1.7" fill="#fff"/><circle cx="77" cy="61.5" r="1.7" fill="#fff"/>`
+    + P("M46 78 Q60 82 74 78 Q70 94 60 94 Q50 94 46 78Z", "#7F1D1D") + F("M52 90 Q60 85 68 90 Q60 95 52 90Z", "#FF8787")
+    + L("M14 62 Q14 8 60 10 Q106 8 106 62", 7, "#495057") + R(6, 50, 15, 30, "#FF6B6B", 7) + R(99, 50, 15, 30, "#FF6B6B", 7)
+    + (wave ? L("M104 88 Q122 90 120 68", 9) + L("M104 88 Q122 90 120 68", 5, "#4CC9F0") + E(120, 64, 8, 8, "#fff") : "") + `</g>`;
+}
+
+/* ---------------------------------------------------------- escenarios 400 x 250 */
+const cloud = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})" fill="#fff"><circle cx="0" cy="8" r="12"/><circle cx="16" cy="2" r="16"/><circle cx="34" cy="9" r="11"/><rect x="0" y="8" width="34" height="12"/></g>`;
+const tree = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">${R(-6, 30, 12, 46, "#8D6346", 3)}${E(-17, 28, 21, 21, "#37B24D")}${E(17, 28, 21, 21, "#37B24D")}${E(0, 8, 26, 26, "#51CF66")}<circle cx="-8" cy="2" r="6" fill="#8CE99A"/></g>`;
+const SCENE = {
+  park: () => `<rect width="400" height="250" fill="#A5D8FF"/><circle cx="352" cy="42" r="24" fill="#FFD43B"/><circle cx="352" cy="42" r="34" fill="#FFD43B" opacity=".3"/>${cloud(40,28)}${cloud(220,46,.8)}
+    <path d="M0 170 Q90 118 200 168 T400 150 V250 H0Z" fill="#8CE99A"/>${tree(36,100,1.05)}${tree(372,116,.9)}
+    <path d="M0 202 Q200 180 400 206 V250 H0Z" fill="#69DB7C"/><path d="M130 250 Q180 205 232 200 L258 200 Q226 214 240 250Z" fill="#FFE8CC"/>`,
+  home: () => `<rect width="400" height="250" fill="#FFE8CC"/>${[...Array(9)].map((_,i)=>`<rect x="${i*46+10}" width="16" height="200" fill="#FFD8A8" opacity=".6"/>`).join("")}
+    ${R(24,34,86,72,"#A5D8FF",4)}<path d="M67 34 V106 M24 70 H110" stroke="${INK}" stroke-width="2.6"/>${R(296,40,74,56,"#fff",4)}<path d="M303 88 L320 66 L334 80 L346 62 L363 88Z" fill="#51CF66"/><circle cx="315" cy="54" r="6" fill="#FFD43B"/>
+    ${R(0,200,400,50,"#C68B59")}<ellipse cx="200" cy="226" rx="150" ry="18" fill="#E64980" opacity=".35"/>${R(120,142,160,62,"#74C0FC",18)}${R(110,170,180,38,"#4DABF7",14)}`,
+  room: () => `<rect width="400" height="250" fill="#D0BFFF"/>${R(22,36,92,10,"#8D6346",3)}${[0,1,2,3,4].map(i=>R(30+i*15,12,11,24,["#FF6B6B","#FFD43B","#51CF66","#4CC9F0","#fff"][i],2,2)).join("")}
+    ${R(288,30,84,104,"#FFF3BF",5)}<text x="330" y="66" text-anchor="middle" font-size="30">🎸</text><text x="330" y="112" text-anchor="middle" font-size="26">🎨</text>${R(0,198,400,52,"#9C6644")}
+    <path d="M0 224 H400 M80 198 V224 M220 198 V224 M150 224 V250 M320 224 V250" stroke="#7F5539" stroke-width="2"/>`,
+  street: () => `<rect width="400" height="250" fill="#FFC9C9"/><rect y="90" width="400" height="110" fill="#FFD8A8" opacity=".5"/><circle cx="200" cy="96" r="36" fill="#FF922B"/>
+    ${[[0,80,70,"#845EF7"],[66,112,60,"#4C6EF5"],[276,96,62,"#E64980"],[334,70,66,"#5F3DC4"]].map(([x,y,w,c])=>R(x,y,w,200-y,c,4)+[0,1,2].map(r=>[0,1].map(k=>`<rect x="${x+10+k*(w-32)}" y="${y+14+r*28}" width="12" height="15" fill="#FFF3BF"/>`).join("")).join("")).join("")}
+    ${R(-4,200,408,56,"#868E96")}<path d="M10 228 H390" stroke="#fff" stroke-width="5" stroke-dasharray="26 18"/>`
+};
+const bubble = (x, y, w, text, tail) => `<g>${R(x, y, w, 30, "#fff", 14)}<path d="M${tail} ${y+28} l4 15 l12 -15" fill="#fff" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><rect x="${tail-2}" y="${y+24}" width="22" height="4.5" fill="#fff"/><text x="${x+w/2}" y="${y+20.5}" text-anchor="middle" font-family="Fredoka,Segoe UI,sans-serif" font-size="14.5" font-weight="700" fill="${INK}">${text}</text></g>`;
+const svg = inner => `<svg viewBox="0 0 400 250">${inner}</svg>`;
+
+const FLAG = {
+  ca: `<svg viewBox="0 0 27 18"><rect width="27" height="18" fill="#FCDD09"/>${[2,6,10,14].map(y => `<rect y="${y}" width="27" height="2" fill="#DA121A"/>`).join("")}</svg>`,
+  es: `<svg viewBox="0 0 27 18"><rect width="27" height="18" fill="#AA151B"/><rect y="4.5" width="27" height="9" fill="#F1BF00"/></svg>`
+};
+/* paginas del curso */
+const PAGES = [["index","1"],["leccion2","2"],["leccion3","3"],["leccion4","4"],["leccion5","5"],["leccion6","6"],["repaso1",["Repàs 1","Repaso 1"]],["simulacro1",["Simulacre 1","Simulacro 1"]]];
+const switcher = (cur, word, lang) => `<b style="color:#fff">${word}</b>` + PAGES.map(([f, n]) => `<a class="lnk ${f === cur ? "on" : ""}" href="${f}.html">${Array.isArray(n) ? n[lang === "ca" ? 0 : 1] : n}</a>`).join("");
+
+/* ============================================================== CONTENIDO */
+const T = {
+  ca:{tabs:["📖 Còmic","🖼️ Vocabulari","🃏 Practicar","🧠 Gramàtica","🎓 Repte PET","📝 Examen"],
+    playAll:"▶ Escoltar tota la història", showTr:"👁️ Traducció", comicHelp:"Toca qualsevol frase per escoltar-la.",
+    tapCard:"Toca una fitxa per escoltar la paraula.",
+    listen:"🔊 Escoltar", slow:"🐢 Lent", speak:"🎤 Pronunciar", see:"👁️ Veure", know:"✅ Ja la sé", next:"➡️ Següent", prev:"⬅️", meaning:"Què vol dir en català?", review:"Només repàs ★",
+    noStar:"Encara no tens frases a Repàs. Prem ☆ en una targeta.", pron:"Pronúncia aprox.", great:"🎉 Excel·lent pronunciació!", close:"👍 Molt a prop! Torna-ho a provar.", bad:"🔄 No s'ha entès bé. Escolta en mode lent i repeteix.", heard:"He entès",
+    noMic:"El teu navegador no permet reconèixer la veu (prova amb Chrome o Edge).", micErr:"No s'ha detectat cap veu. Revisa el permís del micròfon.", speakNow:"Parla ara…", notes:"📓 Les meves anotacions", saved:"Es guarden automàticament en aquest navegador.",
+    freq:"Adverbis de freqüència", gold:"Regles d'or", gapT:"Completa les frases", spk:"Speaking · Part 1 — L'entrevista", spkH:"Escolta la pregunta, respon en veu alta i compara amb el model.", model:"Veure model", ans:"🎤 Respondre", rd:"Reading · Part 1 — Cartells i missatges", rdH:"Quina és la resposta correcta?",
+    q:"Pregunta", order:"Ordena les paraules", check:"Comprovar", clear:"Esborrar", hear:"Escolta i tria", right:"Correcte!", wrong:"La resposta era", result:"Resultat", pass:"Superat! +20 ⭐", fail:"Necessites # encerts. Repassa i torna-hi!", done:"ha superat el", retry:"🔁 Repetir examen",
+    cert:"Certificat d'èxit", name:"Escriu el teu nom", certTxt:"ha superat la lliçó", tag:"El teu viatge a l'anglès", lesson:"Lliçó", mistakes:"Errors típics", verbs:"Verbs irregulars", write:"Escriu aquí el teu text…", words:"paraules", print:"🖨️ Imprimir", resetQ:"Vols esborrar tot el progrés?", mast:"Frase apresa! +5 ⭐", noVoice:"Aquest navegador no té veu en anglès."},
+  es:{tabs:["📖 Cómic","🖼️ Vocabulario","🃏 Practicar","🧠 Gramática","🎓 Reto PET","📝 Examen"],
+    playAll:"▶ Escuchar toda la historia", showTr:"👁️ Traducción", comicHelp:"Toca cualquier frase para escucharla.",
+    tapCard:"Toca una ficha para escuchar la palabra.",
+    listen:"🔊 Escuchar", slow:"🐢 Lento", speak:"🎤 Pronunciar", see:"👁️ Ver", know:"✅ Ya la sé", next:"➡️ Siguiente", prev:"⬅️", meaning:"¿Qué significa en castellano?", review:"Solo repaso ★",
+    noStar:"Todavía no tienes frases en Repaso. Pulsa ☆ en una tarjeta.", pron:"Pronunciación aprox.", great:"🎉 ¡Excelente pronunciación!", close:"👍 ¡Casi! Inténtalo otra vez.", bad:"🔄 No se ha entendido bien. Escucha en modo lento y repite.", heard:"He entendido",
+    noMic:"Tu navegador no permite reconocer la voz (prueba con Chrome o Edge).", micErr:"No se ha detectado voz. Revisa el permiso del micrófono.", speakNow:"Habla ahora…", notes:"📓 Mis anotaciones", saved:"Se guardan solas en este navegador.",
+    freq:"Adverbios de frecuencia", gold:"Reglas de oro", gapT:"Completa las frases", spk:"Speaking · Parte 1 — La entrevista", spkH:"Escucha la pregunta, contesta en voz alta y compara con el modelo.", model:"Ver modelo", ans:"🎤 Contestar", rd:"Reading · Parte 1 — Carteles y mensajes", rdH:"¿Cuál es la respuesta correcta?",
+    q:"Pregunta", order:"Ordena las palabras", check:"Comprobar", clear:"Borrar", hear:"Escucha y elige", right:"¡Correcto!", wrong:"La respuesta era", result:"Resultado", pass:"¡Superado! +20 ⭐", fail:"Necesitas # aciertos. ¡Repasa y vuelve!", done:"ha superado el", retry:"🔁 Repetir examen",
+    cert:"Certificado de logro", name:"Escribe tu nombre", certTxt:"ha superado la lección", tag:"Tu viaje al inglés", lesson:"Lección", mistakes:"Errores típicos", verbs:"Verbos irregulares", write:"Escribe aquí tu texto…", words:"palabras", print:"🖨️ Imprimir", resetQ:"¿Quieres borrar todo el progreso?", mast:"¡Frase aprendida! +5 ⭐", noVoice:"Este navegador no tiene voz en inglés."}
+};
+
+/* Dibujos comunes de objetos y habitaciones (lecciones 2 y 3) */
+const WHEEL = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M${x-r} ${y}H${x+r}M${x} ${y-r}V${y+r}" stroke="#94A3B8" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="${INK}"/>`;
+const OBJ = {   /* caja de 120 x 100 */
+  bed:      () => R(8,34,12,56,"#8D6346",4) + R(100,52,12,38,"#8D6346",4) + R(18,56,86,24,"#fff",6) + P("M42 54 H104 V82 H42 Z","#4DABF7") + E(31,52,16,9,"#fff"),
+  sofa:     () => R(18,28,84,40,"#FF6B6B",16) + R(6,48,22,36,"#FA5252",10) + R(92,48,22,36,"#FA5252",10) + R(24,58,72,22,"#FF8787",6) + L("M60 58V80",2.4) + L("M22 86v8M98 86v8",5),
+  table:    () => R(8,40,104,12,"#C68B59",4) + R(18,52,9,40,"#8D6346",2) + R(93,52,9,40,"#8D6346",2) + E(60,30,12,10,"#FF6B6B") + L("M60 20q2 -8 9 -9",3),
+  chair:    () => R(34,6,12,60,"#FFA94D",5) + R(34,56,54,12,"#FFA94D",4) + R(38,68,9,28,"#E8590C",3) + R(76,68,9,28,"#E8590C",3) + R(46,14,6,30,"#FFC078",2,2),
+  lamp:     () => `<circle cx="60" cy="36" r="34" fill="#FFF3BF" opacity=".8"/>` + P("M42 18 H78 L92 52 H28 Z","#FFD43B") + R(57,52,6,36,"#868E96",2) + E(60,90,22,6,"#868E96"),
+  fridge:   () => R(32,4,56,92,"#E7F5FF",8) + L("M32 38H88") + L("M42 16v12M42 48v18",5) + R(60,48,16,14,"#FFD43B",2,2),
+  wardrobe: () => R(20,6,80,86,"#C68B59",6) + L("M60 6V92") + `<circle cx="53" cy="50" r="3.5" fill="${INK}"/><circle cx="67" cy="50" r="3.5" fill="${INK}"/>` + L("M28 94v4M92 94v4",5),
+  bath:     () => L("M96 52V20q0-12-14-8",5) + P("M8 50 H112 Q108 86 86 86 H34 Q12 86 8 50 Z","#fff") + R(4,44,112,10,"#A5E4F8",5) + [[34,36,9],[48,30,11],[64,38,8]].map(b=>E(b[0],b[1],b[2],b[2],"#E7F5FF",2)).join("") + L("M36 86l-6 10M84 86l6 10",5),
+  mirror:   () => E(60,46,30,42,"#C68B59") + E(60,46,23,35,"#D0EBFF") + L("M48 34 L60 20 M48 50 L70 26",4,"#fff") + R(54,86,12,12,"#8D6346",2),
+  plant:    () => P("M60 56 Q28 50 24 24 Q52 24 60 56 Z","#51CF66") + P("M60 56 Q92 48 96 18 Q66 22 60 56 Z","#37B24D") + P("M60 54 Q44 26 60 6 Q76 26 60 54 Z","#69DB7C") + P("M38 56 H82 L74 94 H46 Z","#E8590C"),
+  vacuum:   () => L("M84 8 Q60 10 52 60",7) + L("M84 8 Q60 10 52 60",3,"#ADB5BD") + R(56,54,50,30,"#845EF7",14) + WHEEL(92,86,9) + P("M30 82 H66 L70 94 H26 Z","#495057"),
+  dishes:   () => P("M10 56 H110 Q106 90 84 90 H36 Q14 90 10 56 Z","#74C0FC") + E(46,50,22,10,"#fff") + E(74,46,22,10,"#fff") + [[24,34,10],[96,36,8],[60,24,12],[80,18,6]].map(b=>E(b[0],b[1],b[2],b[2],"#E7F5FF",2)).join(""),
+  pan:      () => L("M82 58 L114 50",9) + P("M14 54 H86 Q84 84 66 84 H34 Q16 84 14 54 Z","#495057") + E(50,54,36,9,"#868E96") + L("M34 36q-7-8 0-16M52 36q-7-8 0-18M68 36q-7-8 0-16",4,"#ADB5BD"),
+  rubbish:  () => P("M60 22 Q96 40 94 72 Q92 94 60 94 Q28 94 26 72 Q24 40 60 22 Z","#495057") + P("M48 24 L40 8 L60 18 L78 8 L72 24 Z","#343A40") + F("M38 50 Q34 70 44 84 Q32 76 34 56Z","#fff",.3),
+  teddy:    () => E(36,22,13,13,"#B5835A") + E(84,22,13,13,"#B5835A") + E(60,74,28,24,"#C68B59") + E(32,70,12,10,"#B5835A") + E(88,70,12,10,"#B5835A") + E(60,38,28,25,"#C68B59") + E(60,48,13,10,"#FFE8CC") + `<circle cx="49" cy="33" r="4" fill="${INK}"/><circle cx="71" cy="33" r="4" fill="${INK}"/>` + E(60,43,5,3.5,INK) + L("M54 52q6 5 12 0"),
+  bike:     () => WHEEL(28,70,22) + WHEEL(92,70,22) + L("M28 70 L48 38 L76 38 L60 70 Z M76 38 L92 70 M48 38 L60 70",6,"#E03131") + L("M48 38 L44 26 H34",5) + L("M76 38 L74 28 M66 26h18",5),
+  kite:     () => P("M64 4 L96 34 L64 68 L32 34 Z","#FF6B6B") + F("M64 4 L96 34 L64 34 Z","#FFD43B") + F("M32 34 L64 34 L64 68 Z","#4CC9F0") + L("M64 4V68M32 34H96") + L("M64 68 Q48 80 60 88 Q70 94 50 98",3),
+  ball:     () => E(60,54,40,40,"#fff",3) + P("M60 38 L76 50 L70 68 H50 L44 50 Z","#343A40") + L("M60 38V15M76 50L97 43M70 68L83 87M50 68L37 87M44 50L23 43",3),
+  console:  () => R(8,30,104,50,"#343A40",22) + L("M26 55h22M37 44v22",9,"#ADB5BD") + E(82,62,8,8,"#FA5252") + E(96,48,8,8,"#FFD43B") + R(55,60,14,5,"#868E96",2,1.5),
+  scooter:  () => WHEEL(24,80,13) + WHEEL(94,80,13) + R(24,70,66,9,"#4CC9F0",4) + L("M92 72 L82 12",7,"#845EF7") + L("M70 14h26",7),
+  puzzle:   () => P("M20 20 H48 Q42 4 56 4 Q70 4 64 20 H92 V48 Q108 42 108 56 Q108 70 92 64 V92 H20 Z","#51CF66") + F("M28 28 H50 V36 H28Z","#fff",.5),
+  book:     () => P("M60 22 Q36 8 10 18 V82 Q36 72 60 86 Z","#fff") + P("M60 22 Q84 8 110 18 V82 Q84 72 60 86 Z","#fff") + L("M20 32q16-5 30 2M20 46q16-5 30 2M70 34q14-7 30-2M70 48q14-7 30-2",3,"#ADB5BD") + L("M60 22V86",4)
+};
+const obj = (name, bg) => `<svg viewBox="-6 -6 132 112" style="background:${bg}">${OBJ[name]()}</svg>`;
+const put = (name, x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">${OBJ[name]()}</g>`;
+
+/* habitaciones 400 x 250 */
+const FLOOR = c => R(-4,196,408,60,c);
+const ROOM = {
+  living:   () => SCENE.home(),
+  bedroom:  () => `<rect width="400" height="250" fill="#D0EBFF"/>` + R(160,30,90,66,"#74C0FC",4) + L("M205 30V96M160 63H250") + FLOOR("#C68B59") + put("bed",10,104,1.35) + put("wardrobe",286,62,1.4) + put("lamp",190,110,.9),
+  kitchen:  () => `<rect width="400" height="250" fill="#FFF3BF"/>` + [0,1,2,3,4,5,6,7].map(i=>R(i*52-4,128,52,30,i%2?"#fff":"#C3FAE8",0,1.5)).join("") + R(40,36,170,52,"#FFA94D",6) + L("M96 36v52M152 36v52") + R(30,156,200,44,"#E8590C",6) + FLOOR("#ADB5BD") + put("pan",80,84,.9) + put("fridge",280,72,1.4),
+  bathroom: () => `<rect width="400" height="250" fill="#C5F6FA"/>` + [1,2,3,4,5,6,7].map(i=>L(`M${i*50} 0V196`,1.5,"#99E9F2")).join("") + [1,2,3].map(i=>L(`M0 ${i*50}H400`,1.5,"#99E9F2")).join("") + FLOOR("#74C0FC") + put("bath",14,100,1.45) + put("mirror",270,20,1.1) + R(270,152,110,48,"#fff",8),
+  dining:   () => `<rect width="400" height="250" fill="#FFDEEB"/>` + R(146,24,110,70,"#fff",5) + `<text x="201" y="74" text-anchor="middle" font-size="40">🖼️</text>` + FLOOR("#9C6644") + put("chair",40,92,1.2) + `<g transform="translate(360,92) scale(-1.2,1.2)">${OBJ.chair()}</g>` + put("table",116,100,1.4),
+  garden:   () => SCENE.park() + put("plant",20,150,.9) + put("plant",300,158,.8),
+  house:    () => SCENE.park() + R(120,100,160,104,"#FFF3BF",4) + P("M102 106 L200 36 L298 106 Z","#E03131") + R(182,146,38,58,"#8D6346",5) + R(136,130,32,30,"#74C0FC",3) + R(232,130,32,30,"#74C0FC",3) + `<circle cx="212" cy="176" r="3" fill="#FFD43B"/>`
+};
+const room = name => `<svg viewBox="0 0 400 250">${ROOM[name]()}</svg>`;
+
+/* Dibujos para las lecciones 4, 5 y 6 (amplía OBJ) */
+const SHIRT = (c, extra = "") => P("M42 14 L20 24 L6 46 L24 56 L32 46 V92 H88 V46 L96 56 L114 46 L100 24 L78 14 Q60 30 42 14 Z", c) + extra;
+Object.assign(OBJ, {
+  /* ocio y deporte */
+  guitar:   () => L("M70 46 L104 10",11) + L("M70 46 L104 10",6,"#8D6346") + E(46,70,30,26,"#E8590C") + E(66,50,20,18,"#E8590C") + E(54,62,10,10,"#495057") + L("M36 80 L100 14",1.6,"#fff") + R(100,2,14,14,"#8D6346",3),
+  racket:   () => E(48,36,30,32,"#E7F5FF",6) + L("M30 18V56M44 8V66M58 10V62M24 26H72M20 40H76",1.4,"#94A3B8") + L("M66 60 L98 94",10,"#E03131") + E(96,30,11,11,"#D8F5A2"),
+  goggles:  () => L("M8 46 Q60 20 112 46",6,"#495057") + E(36,52,26,18,"#4CC9F0") + E(84,52,26,18,"#4CC9F0") + L("M24 44 L36 40M72 44 L84 40",4,"#fff") + L("M10 84q12-8 24 0t24 0t24 0t24 0",4,"#339AF0"),
+  palette:  () => P("M60 8 Q112 8 112 52 Q112 76 88 70 Q70 66 74 84 Q76 96 56 96 Q8 94 8 52 Q10 10 60 8 Z","#FFE8CC") + [["#E03131",34,34],["#FFD43B",60,24],["#51CF66",88,36],["#339AF0",28,62],["#845EF7",48,80]].map(c=>E(c[1],c[2],9,9,c[0],2)).join(""),
+  camera:   () => R(10,28,100,62,"#495057",10) + R(32,16,34,16,"#343A40",4) + E(60,60,24,24,"#ADB5BD") + E(60,60,15,15,"#1C7ED6") + E(54,54,4,4,"#fff",0) + R(88,36,14,10,"#FFD43B",3,2),
+  chess:    () => R(8,64,104,32,"#C68B59",4) + [0,1,2,3,4,5].map(i=>R(12+i*16,70,16,20,i%2?"#fff":"#343A40",0,1)).join("") + P("M30 64 Q34 40 38 40 Q24 30 40 22 Q56 30 42 40 Q46 40 50 64 Z","#fff") + P("M70 64 L76 36 L66 28 L74 24 V10 H86 V24 L94 28 L84 36 L90 64 Z","#343A40"),
+  headset:  () => L("M22 62 Q18 12 60 12 Q102 12 98 62",9,"#845EF7") + R(10,52,24,38,"#FF6B6B",10) + R(86,52,24,38,"#FF6B6B",10) + `<text x="60" y="66" text-anchor="middle" font-size="30" fill="${INK}">♪</text>`,
+  skis:     () => L("M28 6 L72 96",9,"#E03131") + L("M92 6 L48 96",9,"#339AF0") + L("M12 40 L30 92M108 40 L90 92",4) + E(60,18,6,6,"#fff",1.5),
+  /* calle y transporte */
+  bus:      () => R(8,20,104,62,"#E03131",12) + [0,1,2].map(i=>R(18+i*24,32,18,22,"#D0EBFF",3)).join("") + R(90,32,14,40,"#D0EBFF",3) + R(8,60,104,7,"#fff",0,1.5) + WHEEL(32,84,11) + WHEEL(90,84,11),
+  car:      () => P("M26 46 L40 24 H80 L98 46 Z","#74C0FC") + R(8,44,104,34,"#339AF0",14) + L("M60 24V46") + E(104,56,5,6,"#FFD43B",2) + WHEEL(32,80,12) + WHEEL(88,80,12),
+  lights:   () => R(56,72,8,28,"#868E96",2) + R(38,4,44,72,"#343A40",12) + E(60,20,10,10,"#FA5252",2) + E(60,40,10,10,"#FFD43B",2) + E(60,60,10,10,"#51CF66",2),
+  /* ropa */
+  tshirt:   () => SHIRT("#FF6B6B", E(60,54,12,12,"#FFD43B",2)),
+  sweater:  () => SHIRT("#845EF7", L("M32 56H88M32 72H88",5,"#D0BFFF") + L("M32 88H88",6,"#5F3DC4")),
+  jacket:   () => SHIRT("#495057", P("M46 16 L60 40 L74 16 Q60 28 46 16 Z","#fff") + L("M60 40V92") + [56,70,82].map(y=>E(66,y,3,3,"#FFD43B",1.5)).join("")),
+  jeans:    () => P("M30 8 H90 L98 96 H70 L60 40 L50 96 H22 Z","#3B5BDB") + L("M30 20H90",3) + L("M36 22q4 14 18 14M84 22q-4 14-18 14",2.4,"#A5D8FF"),
+  dress:    () => P("M44 8 L52 8 Q60 22 68 8 L76 8 L72 42 L100 94 Q60 104 20 94 L48 42 Z","#F783AC") + L("M48 42H72",6,"#fff"),
+  trainers: () => P("M8 74 Q10 38 30 34 L46 52 Q66 58 100 62 Q114 66 112 80 L10 80 Z","#fff") + R(8,76,106,12,"#E03131",6) + L("M42 52 L50 40M54 56 L62 46M66 59 L72 50",4),
+  boots:    () => P("M34 8 H66 V58 Q96 62 102 76 Q106 90 92 90 H34 Z","#8D6346") + R(32,84,72,10,"#495057",4) + L("M34 22H66",5,"#FFD43B"),
+  cap:      () => P("M20 66 Q18 22 60 22 Q96 22 96 66 Z","#339AF0") + P("M84 62 Q116 62 116 74 Q96 80 70 66 Z","#1C7ED6") + E(58,22,6,5,"#FFD43B",2),
+  scarf:    () => P("M24 18 Q60 40 96 18 L100 34 Q60 60 20 34 Z","#E8590C") + P("M64 46 L86 40 L94 92 L72 96 Z","#FD7E14") + L("M74 96v6M82 94v6M90 93v6",3) + L("M68 60 L88 55M71 76 L91 72",4,"#FFE066"),
+  /* dinero */
+  coins:    () => [0,1,2].map(i=>E(40,78-i*14,28,11,"#FFD43B")).join("") + [0,1].map(i=>E(82,84-i*14,24,10,"#FCC419")).join("") + `<text x="40" y="55" text-anchor="middle" font-size="13" font-weight="900" fill="${INK}">€</text>`,
+  note:     () => R(8,28,104,56,"#8CE99A",6) + E(60,56,18,18,"#D3F9D8",2) + `<text x="60" y="65" text-anchor="middle" font-size="24" font-weight="900" fill="${INK}">20</text>` + R(14,34,14,10,"#51CF66",2,1.5) + R(92,68,14,10,"#51CF66",2,1.5),
+  receipt:  () => P("M32 6 H88 V92 L80 86 L72 92 L64 86 L56 92 L48 86 L40 92 L32 86 Z","#fff") + L("M42 22H78M42 36H70M42 48H76M42 60H66",3.4,"#ADB5BD") + L("M42 74H78",4.5),
+  card:     () => R(10,24,100,62,"#5F3DC4",10) + R(10,36,100,12,INK,0,0) + R(20,58,22,16,"#FFD43B",3,2) + L("M52 70H96",4,"#fff"),
+  bag:      () => L("M40 38 Q40 6 60 6 Q80 6 80 38",6) + P("M22 34 H98 L106 96 H14 Z","#FF922B") + `<text x="60" y="76" text-anchor="middle" font-size="30" fill="#fff">★</text>`,
+  tag:      () => P("M14 50 L56 10 H106 V60 L64 100 Z","#FFD43B") + E(90,26,7,7,"#fff") + `<text x="58" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="${INK}" transform="rotate(-44 58 60)">-50%</text>`
+});
+
+/* edificios: fachada con rótulo e icono (120 x 100) */
+const building = (label, color, icon) => R(10,30,100,66,color,4) + P("M4 32 L60 4 L116 32 Z","#495057") + R(16,36,88,17,"#fff",4,2)
+  + `<text x="60" y="49" text-anchor="middle" font-family="Fredoka,Segoe UI,sans-serif" font-weight="700" font-size="11.5" fill="${INK}">${label}</text>`
+  + R(49,68,22,28,"#8D6346",3) + R(18,64,22,20,"#D0EBFF",3) + R(80,64,22,20,"#D0EBFF",3) + (icon ? E(60,21,11,11,"#fff",2) : "") + `<text x="60" y="27" text-anchor="middle" font-size="17">${icon}</text>`;
+const bcard = (label, color, icon, bg = "#D0EBFF") => () => `<svg viewBox="-4 -2 128 104" style="background:${bg}">${building(label, color, icon)}</svg>`;
+const place = (label, color, icon, x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">${building(label, color, icon)}</g>`;
+/* señales de dirección */
+const SIGN = d => () => `<svg viewBox="0 0 100 100" style="background:#E7F5FF">${R(8,8,84,84,"#1C7ED6",14)}${L(d,10,"#fff")}</svg>`;
+const ocard = (name, bg) => () => obj(name, bg);
+const withObj = (who, item, bg, o = {pose:"point"}) => () => `<svg viewBox="0 0 200 220" style="background:${bg}">${at(4,4,.96,person(who,o))}${put(item,92,118,.85)}</svg>`;
+const opics = (...n) => n.map(x => () => obj(x, "#E7F5FF"));
+
+/* LECCIÓN 6 - Shopping */
+const LESSON = {n:6, en:"Shopping", title:["Anem de compres","Vamos de compras"],
+  cats:[["👕 La roba","👕 La ropa"],["🏪 Les botigues","🏪 Las tiendas"],["💶 Els diners","💶 El dinero"]]};
+
+CAST.clerk = {...CAST.mum, name:"Assistant", shirt:"#2F9E44", pants:"#2F9E44"};
+const store = () => `<rect width="400" height="250" fill="#FFF0F6"/>` + R(20,60,150,8,"#8D6346",3) + R(230,60,150,8,"#8D6346",3) + [["tshirt",26],["sweater",76],["jacket",126]].map(c=>put(c[0],c[1],14,.4)).join("") + [["dress",236],["scarf",286],["cap",336]].map(c=>put(c[0],c[1],14,.4)).join("") + R(-4,196,408,60,"#E599F7");
+const counter = () => R(150,156,100,50,"#C68B59",6) + put("bag",178,122,.4);
+const COMIC = [
+  {t:"1 · Window shopping", art:()=>SCENE.street() + place("CLOTHES","#F783AC","👗",146,80,1.2) + at(36,60,.76,person("maya",{mood:"surprised",pose:"point"}),"maya") + at(306,60,.76,person("leo"),"leo") + bubble(20,12,140,"Look at that!",66),
+   l:[["maya","Look at that jacket! It's really cool.","Mira aquella jaqueta! És molt xula.","¡Mira esa chaqueta! Es muy chula."],
+      ["leo","It's nice, but it looks more expensive than mine.","És maca, però sembla més cara que la meva.","Es bonita, pero parece más cara que la mía."]]},
+  {t:"2 · Can I try it on?", art:()=>store() + at(80,52,.78,person("maya",{pose:"point"}),"maya") + at(252,52,.78,person("clerk"),"clerk") + bubble(40,76,170,"Can I try it on?",104),
+   l:[["maya","Excuse me, can I try this jacket on?","Perdoni, em puc emprovar aquesta jaqueta?","Perdone, ¿puedo probarme esta chaqueta?"],
+      ["clerk","The changing rooms are over there.","Els emprovadors són allà.","Los probadores están allí."]]},
+  {t:"3 · Too big", art:()=>store() + at(140,46,.86,person("maya",{shirt:"#495057",mood:"sad",pose:"hips"}),"maya") + at(280,60,.76,person("leo",{mood:"laugh"}),"leo") + bubble(50,76,130,"It's too big!",150),
+   l:[["maya","Oh dear, it's too big. The sleeves aren't short enough.","Ai, em va massa gran. Les mànigues no són prou curtes.","Vaya, me queda demasiado grande. Las mangas no son lo bastante cortas."],
+      ["leo","Have they got a smaller one?","En tenen una de més petita?","¿Tienen una más pequeña?"]]},
+  {t:"4 · How much?", art:()=>store() + counter() + at(52,56,.76,person("maya"),"maya") + at(262,56,.76,person("clerk"),"clerk") + bubble(40,78,140,"How much is it?",76),
+   l:[["maya","This one fits me perfectly. How much is it?","Aquesta em va perfecta. Quant val?","Esta me queda perfecta. ¿Cuánto cuesta?"],
+      ["clerk","It's forty euros. It's the cheapest in the shop!","Quaranta euros. És la més barata de la botiga!","Cuarenta euros. ¡Es la más barata de la tienda!"]]},
+  {t:"5 · A problem", art:()=>ROOM.living() + at(80,52,.78,person("maya",{mood:"angry",pose:"point"}),"maya") + at(262,52,.78,person("leo",{mood:"surprised"}),"leo") + put("jacket",170,140,.7) + bubble(40,6,150,"There's a hole!",104),
+   l:[["maya","Oh no! There's a hole in the pocket.","Oh, no! Hi ha un forat a la butxaca.","¡Oh, no! Hay un agujero en el bolsillo."],
+      ["leo","Take it back to the shop. Have you got the receipt?","Torna-la a la botiga. Tens el tiquet?","Devuélvela a la tienda. ¿Tienes el tique?"]]},
+  {t:"6 · Refund", art:()=>store() + counter() + at(52,56,.76,person("maya",{mood:"laugh"}),"maya") + at(262,56,.76,person("clerk",{pose:"wave"}),"clerk") + put("receipt",120,150,.45) + bubble(40,78,130,"Thank you!",76),
+   l:[["maya","I'm afraid this jacket is damaged. Could I change it, please?","Em sap greu, aquesta jaqueta està malmesa. La podria canviar?","Lo siento, esta chaqueta está estropeada. ¿Podría cambiarla?"],
+      ["clerk","Of course. Here's a new one. Sorry about that!","És clar. Aquí en té una de nova. Disculpi!","Por supuesto. Aquí tiene una nueva. ¡Disculpe!"]]}
+];
+
+const VOCAB = [
+  [["T-shirt","la samarreta","la camiseta",ocard("tshirt","#FFF3BF")],["sweater","el jersei","el jersey",ocard("sweater","#D3F9D8")],["jacket","la jaqueta","la chaqueta",ocard("jacket","#D0EBFF")],
+   ["jeans","els texans","los vaqueros",ocard("jeans","#FFE8CC")],["dress","el vestit","el vestido",ocard("dress","#E5DBFF")],["trainers","les vambes","las zapatillas",ocard("trainers","#C5F6FA")],
+   ["boots","les botes","las botas",ocard("boots","#FFDEEB")],["cap","la gorra","la gorra",ocard("cap","#D8F5A2")],["scarf","la bufanda","la bufanda",ocard("scarf","#FFF4E6")]],
+  [["bakery","el forn de pa","la panadería",bcard("BAKERY","#FFC078","🥖")],["chemist's","la farmàcia","la farmacia",bcard("CHEMIST","#8CE99A","💊")],["bookshop","la llibreria","la librería",bcard("BOOKS","#FFA8A8","📖")],
+   ["clothes shop","la botiga de roba","la tienda de ropa",bcard("CLOTHES","#F783AC","👗")],["butcher's","la carnisseria","la carnicería",bcard("BUTCHER","#FF8787","🥩")],["toy shop","la botiga de joguines","la juguetería",bcard("TOYS","#74C0FC","🧸","#FFF3BF")],
+   ["greengrocer's","la fruiteria","la frutería",bcard("FRUIT","#D8F5A2","🍎")],["newsagent's","el quiosc","el quiosco",bcard("NEWS","#D0BFFF","📰")]],
+  [["coins","les monedes","las monedas",ocard("coins","#E7F5FF")],["note","el bitllet","el billete",ocard("note","#FFF3BF")],["credit card","la targeta","la tarjeta",ocard("card","#D3F9D8")],
+   ["receipt","el tiquet","el tique",ocard("receipt","#D0EBFF")],["price tag / sale","les rebaixes","las rebajas",ocard("tag","#FFDEEB")],["carrier bag","la bossa","la bolsa",ocard("bag","#E5DBFF")]]
+];
+
+const CARDS = [
+  ["Can I help you?","/kan ai jelp iu/","El puc ajudar?","¿Puedo ayudarle?","Frase típica del dependent.","Frase típica del dependiente."],
+  ["I'm just looking, thanks.","/aim yast lúking zanks/","Només estic mirant, gràcies.","Solo estoy mirando, gracias.","Resposta molt útil.","Respuesta muy útil."],
+  ["Can I try it on?","/kan ai trai it on/","Me'l puc emprovar?","¿Puedo probármelo?","try on: el pronom va al mig.","try on: el pronombre va en medio."],
+  ["Have you got a bigger size?","/jaf iu got a bíguer sais/","En tenen una talla més gran?","¿Tienen una talla más grande?","big → bigger.","big → bigger."],
+  ["It doesn't fit me.","/it dásnt fit mi/","No em va bé de talla.","No me queda bien (talla).","fit = talla; suit = afavorir.","fit = talla; suit = favorecer."],
+  ["That colour really suits you.","/dat kálar ríali suts iu/","Aquest color t'afavoreix molt.","Ese color te favorece mucho.","suit = afavorir.","suit = favorecer."],
+  ["How much does it cost?","/jau mach das it kost/","Quant costa?","¿Cuánto cuesta?","També: How much is it?","También: How much is it?"],
+  ["I'll take it.","/ail téik it/","Me'l quedo.","Me lo llevo.","Decisió al moment: will.","Decisión en el momento: will."],
+  ["Can I pay by card?","/kan ai pei bai kard/","Puc pagar amb targeta?","¿Puedo pagar con tarjeta?","by card, però in cash.","by card, pero in cash."],
+  ["I'd like a refund, please.","/aid laik a rífand plis/","Voldria el reemborsament.","Querría la devolución del dinero.","refund = tornar els diners.","refund = devolver el dinero."],
+  ["It's too expensive for me.","/its tu ekspénsiv for mi/","És massa car per a mi.","Es demasiado caro para mí.","too = massa.","too = demasiado."],
+  ["This is the best price in town.","/dis is de best prais in táun/","És el millor preu de la ciutat.","Es el mejor precio de la ciudad.","good → better → the best.","good → better → the best."]
+];
+
+const GRAMMAR = [
+  {t:"table", pill:"COMPARATIVE", title:["Comparar dues coses","Comparar dos cosas"], rows:[["short","cheap → cheap<b>er</b> than"],["-e","nice → nice<b>r</b>"],["x2","big → big<b>ger</b>"],["-y","easy → eas<b>ier</b>"],["long","<b>more</b> expensive than"],["= / ≠","as big as · not as big as"]], say:"This bag is cheaper than that one."},
+  {t:"table", pill:"SUPERLATIVE", bg:"#EBFBEE", title:["El més…","El más…"], rows:[["short","the cheap<b>est</b>"],["x2","the big<b>gest</b>"],["-y","the eas<b>iest</b>"],["long","<b>the most</b> expensive"],["↓","the least expensive"]], say:"It's the most expensive shop in the city."},
+  {t:"table", pill:"IRREGULAR", bg:"#FFF4E6", title:["Irregulars","Irregulares"], rows:[["good","better → the best"],["bad","worse → the worst"],["far","further → the furthest"],["much / many","more → the most"],["little","less → the least"]], say:"Good, better, the best."},
+  {t:"table", pill:"TOO / ENOUGH", bg:"#FFF0F6", title:["Massa i prou","Demasiado y bastante"], rows:[["too + adj","It's too big."],["adj + enough","It isn't big enough."],["enough + noun","I haven't got enough money."],["too much / many","too much sugar · too many people"]], say:"I haven't got enough money."},
+  {t:"table", pill:"ONE / ONES", bg:"#F3F0FF", title:["Per no repetir","Para no repetir"], rows:[["one","I like the red one."],["ones","The black ones are nicer."],["this / these","this jacket · these jeans"],["that / those","that cap · those boots"]], say:"I prefer the blue ones."},
+  {t:"rules", items:[["Comparatiu + <b>than</b>; superlatiu amb <b>the</b> … <b>in</b> (the best in town).","Comparativo + <b>than</b>; superlativo con <b>the</b> … <b>in</b> (the best in town)."],
+   ["<b>Jeans, trousers, shorts</b> són plurals: a pair of jeans.","<b>Jeans, trousers, shorts</b> son plurales: a pair of jeans."],
+   ["<b>Very</b> = molt; <b>too</b> = massa (i és un problema).","<b>Very</b> = muy; <b>too</b> = demasiado (y es un problema)."]]},
+  {t:"mistakes", items:[["It's more cheap.","It's cheaper.",["Adjectiu curt: -er.","Adjetivo corto: -er."]],["She is taller that me.","She is taller than me.",["than, no that.","than, no that."]],
+   ["It isn't enough big.","It isn't big enough.",["enough va després de l'adjectiu.","enough va después del adjetivo."]],["The best shop of the city.","The best shop in the city.",["in amb llocs.","in con lugares."]]]}
+];
+
+const GAPS = [["These boots are ___ than those.",["cheaper","more cheap","cheapest"],0],["It's the ___ shop in town.",["big","biggest","bigger"],1],["This one is more expensive ___ that one.",["that","as","than"],2],
+  ["My bag is ___ than yours.",["better","gooder","best"],0],["I can't buy it. It's ___ expensive.",["very much","too","enough"],1],["The shoes aren't big ___.",["too","much","enough"],2],
+  ["Can I try these jeans ___?",["on","in","up"],0],["I paid ___ cash.",["by","in","with a"],1],["Today was the ___ day of the sales.",["more bad","worse","worst"],2],
+  ["Your cap is as nice ___ mine.",["as","than","that"],0],["I haven't got ___ money.",["too","enough","many"],1],["There were too ___ people in the shop.",["much","lot","many"],2]];
+
+const PET = [
+  {t:"cloze", icon:"🧩", title:["Reading · Part 5 — Omple els buits","Reading · Parte 5 — Rellena los huecos"], help:["Tria la paraula correcta per a cada buit.","Elige la palabra correcta para cada hueco."],
+   text:"Last Saturday I went to the shopping centre to __1__ a present for my sister. There was a big __2__ , so many things were half price. I tried __3__ a blue sweater, but it didn't __4__ me. In the end I bought a scarf. I paid in __5__ and kept the receipt.",
+   items:[{o:["look for","look after","look at","look up"],g:0},{o:["offer","sale","discount","market"],g:1},{o:["in","up","on","out"],g:2},{o:["go","match","wear","fit"],g:3},{o:["cash","money","coin","note"],g:0}]},
+  {t:"speak", icon:"🗣️", title:["Speaking · Part 3 — Decidir un regal","Speaking · Parte 3 — Decidir un regalo"], help:["Un amic fa anys. Parla de cada opció i decideix quina és millor.","Un amigo cumple años. Habla de cada opción y decide cuál es mejor."],
+   art:()=>`<rect width="400" height="250" fill="#FFF9DB"/>` + [["cap",20,24],["headset",150,18],["book",280,24],["ball",20,134],["camera",150,134],["scarf",280,134]].map(o=>put(o[0],o[1],o[2],.85)).join(""),
+   items:[["Which present would be the most useful?","I think the headphones would be the most useful, because he listens to music every day. What do you think?"],
+          ["What about the camera?","It's a great idea, but it's too expensive. We haven't got enough money."],
+          ["So, which one shall we choose?","Let's buy the headphones. They are cheaper than the camera and he will love them."]]},
+  {t:"reading", icon:"🛍️", title:["Reading · Part 1 — Cartells de botiga","Reading · Parte 1 — Carteles de tienda"], help:["Quina és la resposta correcta?","¿Cuál es la respuesta correcta?"],
+   items:[{sign:"🏷️ <small>SALE! Buy two T-shirts and get the cheapest one free.</small>",bg:"#FFF3BF",o:["If you buy two, you pay for one.","All T-shirts are free today.","You get the most expensive one free."],g:0},
+          {sign:"🧾 <small>We can only change items if you show your receipt within 14 days.</small>",bg:"#D0EBFF",o:["You can never change anything.","You need the receipt to change something.","You have one month to return things."],g:1},
+          {sign:"👚 <small>CHANGING ROOMS: no more than three items at a time.</small>",bg:"#FFDEEB",o:["You must try on at least three things.","Only three people can come in.","You can take up to three things in."],g:2}]}
+];
+
+const EXAM = [
+  {type:"pic", q:"Which ones are <b>boots</b>?", pics:opics("trainers","boots","jeans"), g:1},
+  {type:"choice", q:"This coat is ___ than mine.", o:["warm","warmer","warmest"], g:1},
+  {type:"listen", say:"The shop assistant gives it to you after you pay. Keep it!", pics:opics("coins","tag","receipt"), g:2},
+  {type:"order", a:"Can I try it on"},
+  {type:"choice", q:"It's the ___ film I have ever seen.", o:["worst","worse","badest"], g:0},
+  {type:"choice", q:"You can buy bread at the…", o:["butcher's","bakery","chemist's"], g:1},
+  {type:"order", a:"It is too expensive for me"},
+  {type:"listen", say:"You wear it around your neck when it is cold.", pics:opics("scarf","cap","dress"), g:0},
+  {type:"choice", q:"The bag isn't ___.", o:["enough big","too big enough","big enough"], g:2},
+  {type:"choice", q:"«Can I help you?» —", o:["I'm just looking, thanks.","Yes, you can't.","I help you too."], g:0}
+];
+
+
+/* ============================================================== ESTADO Y VOZ */
+const PAGE = LESSON.id || (LESSON.n === 1 ? "index" : "leccion" + LESSON.n);
+const KEY = "helloworld_" + (LESSON.id || "lesson" + LESSON.n);
+const PASS = Math.ceil(EXAM.length * .7);                       // aprobado: 70 %
+const fresh = () => ({lang:"ca", stars:0, mastered:{}, starred:{}, notes:"", best:0, name:""});
+let S = fresh();
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+try { S.lang = localStorage.getItem("helloworld_lang") || S.lang; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem("helloworld_lang", S.lang); } catch (e) {} };
+const t = () => T[S.lang];
+const tr = (ca, es) => S.lang === "ca" ? ca : es;
+const pageName = () => LESSON.label ? tr(...LESSON.label) : t().lesson + " " + LESSON.n;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let playing = 0;
+function say(text, rate = .92, who = "maya", done, mouths) {
+  if (!("speechSynthesis" in window)) { toast(t().noVoice); if (done) done(); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB"; u.rate = rate;
+  const en = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("en"));
+  const male = /david|mark|guy|ryan|george|daniel|male(?!.*female)/i, fem = /zira|hazel|susan|jenny|aria|sonia|libby|samantha|female/i;
+  const v = en.find(v => (who === "leo" ? male : fem).test(v.name)) || en[0];
+  if (v) { u.voice = v; u.lang = v.lang; }
+  u.pitch = who === "leo" ? .85 : 1.15;
+  document.querySelectorAll(".talking").forEach(e => e.classList.remove("talking"));
+  const chars = () => mouths || document.querySelectorAll(".who-" + who);   // quién mueve la boca
+  u.onstart = () => chars().forEach(e => e.classList.add("talking"));
+  u.onend = u.onerror = () => { chars().forEach(e => e.classList.remove("talking")); if (done) done(); };
+  speechSynthesis.speak(u);
+}
+
+let rec = null;
+function listen(button, box, target) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  box.classList.remove("hidden");
+  if (!SR) { box.textContent = t().noMic; return; }
+  if (rec) { rec.stop(); return; }
+  rec = new SR(); rec.lang = "en-GB";
+  rec.onstart = () => { button.classList.add("on"); box.textContent = t().speakNow; };
+  rec.onresult = ev => {
+    const heard = ev.results[0][0].transcript;
+    if (!target) { box.innerHTML = `${t().heard}: <em>«${esc(heard)}»</em>`; return; }
+    const words = s => s.toLowerCase().replace(/[^a-z0-9' ]/g, "").split(/\s+/).filter(Boolean);
+    const said = words(heard), goal = words(target), ratio = goal.filter(w => said.includes(w)).length / goal.length;
+    box.innerHTML = `<b>${ratio >= .75 ? t().great : ratio >= .4 ? t().close : t().bad}</b><br>${t().heard}: <em>«${esc(heard)}»</em>`;
+    if (ratio >= .75) { S.stars += 2; stats(); }
+  };
+  rec.onerror = () => { box.textContent = t().micErr; };
+  rec.onend = () => { button.classList.remove("on"); rec = null; };
+  rec.start();
+}
+
+function toast(msg) {
+  const el = $("toast"); el.textContent = msg; el.classList.remove("hidden");
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.add("hidden"), 2200);
+}
+function confetti() {
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement("i"); c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw"; c.style.background = ["#FFD43B","#FF6B6B","#4CC9F0","#51CF66","#845EF7"][i % 5];
+    c.style.animationDelay = Math.random() * .8 + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 3600);
+  }
+}
+
+/* ============================================================== VISTAS */
+let tab = 0, cat = 0, card = 0, shown = false, onlyStar = false, showTr = false;
+let gapDone = {}, readDone = {}, modelOpen = {};
+let ex = {i:0, score:0, answered:null, words:[]};
+
+function stats() {
+  $("stars").textContent = S.stars;
+  $("mastered").textContent = Object.keys(S.mastered).length + "/" + CARDS.length;
+  save();
+}
+
+function hero() {
+  $("hero").innerHTML = `<svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5F3DC4"/><stop offset=".55" stop-color="#4DABF7"/><stop offset="1" stop-color="#FFD8A8"/></linearGradient></defs>
+    <rect width="1000" height="300" fill="url(#sky)"/>
+    ${[...Array(38)].map((_,i)=>`<circle cx="${(i*277)%1000}" cy="${(i*83)%130}" r="${1+i%3*.7}" fill="#fff" opacity=".8"/>`).join("")}
+    ${cloud(70,110,1.5)}${cloud(830,70,1.7)}${cloud(640,150,1)}
+    <path d="M0 262 Q180 205 380 252 T760 240 T1000 232 V300 H0Z" fill="#69DB7C"/><path d="M0 282 Q300 250 600 280 T1000 270 V300 H0Z" fill="#40C057"/>
+    ${at(40,66,1.05,person("maya",{pose:"wave"}),"maya")}${at(175,122,.75,person("sister",{mood:"laugh"}))}
+    ${at(742,122,.75,person("brother",{pose:"up",mood:"laugh"}))}${at(846,66,1.05,person("leo",{pose:"wave"}),"leo")}${at(686,208,.72,dog())}
+    <g class="float">${at(440,150,1,globe())}</g>
+    <g font-family="Fredoka,Segoe UI,sans-serif" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="${INK}" stroke-linejoin="round">
+      <text x="500" y="92" font-size="88" fill="#FFD43B" stroke-width="14">Hello World!!</text>
+      <text x="500" y="132" font-size="27" fill="#fff" stroke-width="7">Speak it. Live it. Love it.</text>
+    </g></svg>
+    <div class="hero-bar row between"><span class="fun" style="font-size:18px">${t().tag} · ${pageName()}: ${tr(...LESSON.title)}</span><span class="pill">${LESSON.badge || "UNIT " + LESSON.n + " · " + LESSON.en.toUpperCase()}</span></div>`;
+}
+
+const VIEWS = [
+  /* ---------------- cómic */
+  () => `<div class="row between" style="margin-bottom:14px"><span class="muted">${t().comicHelp}</span><div class="row">
+      <button class="btn sky" data-act="playall">${t().playAll}</button><button class="btn ${showTr ? "sun" : ""}" data-act="tr">${t().showTr}</button></div></div>
+    <div class="grid g2">${COMIC.map((p,i) => `<article class="card panel">${svg(p.art())}<div style="padding:8px">
+      <h3 style="padding:2px 12px">${p.t}</h3>${p.l.map((l,j) => `<div class="line" data-line="${i}-${j}"><span class="who" style="background:${l[0]==="leo"?"#A5E4F8":"#FFC9C9"}">${CAST[l[0]].name}</span>
+      <span>${l[1]} 🔊${showTr ? `<span class="tr">${tr(l[2],l[3])}</span>` : ""}</span></div>`).join("")}</div></article>`).join("")}</div>`,
+  /* ---------------- vocabulario */
+  () => `<div class="row" style="margin-bottom:12px">${LESSON.cats.map((c,i) => `<button class="btn ${i===cat?"grape":""}" data-cat="${i}">${tr(...c)}</button>`).join("")}</div>
+    <p class="muted" style="margin-bottom:12px">${t().tapCard}</p><div class="grid g4">${VOCAB[cat].map(v => `<div class="card vcard" data-say="${esc(v[0])}">${v[3]()}<b>${v[0]} 🔊</b><span class="muted">${tr(v[1],v[2])}</span></div>`).join("")}</div>`,
+  /* ---------------- tarjetas */
+  () => {
+    const deck = deckList();
+    const toggle = `<button class="btn ${onlyStar?"sun":""}" data-act="onlystar">${t().review}</button>`;
+    if (!deck.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:12px">${t().noStar}</p>${toggle}</div>`;
+    card %= deck.length;
+    const i = deck[card], c = CARDS[i], pct = Math.round(Object.keys(S.mastered).length / CARDS.length * 100);
+    return `<div class="row" style="margin-bottom:14px"><span class="pill">${card+1} / ${deck.length}</span><div class="bar"><i style="width:${pct}%"></i></div><span>${pct}%</span>${toggle}</div>
+      <div class="card flash"><div class="row between" style="width:100%"><span class="pill" style="visibility:${S.mastered[i]?"visible":"hidden"};background:#8CE99A">✅</span><span class="muted">🇬🇧 ${t().meaning}</span>
+        <button class="btn" data-act="star">${S.starred[i]?"★":"☆"}</button></div>
+        <div style="width:150px">${portrait(i%2?"leo":"maya",{pose:"down"},"transparent").replace("<svg ",`<svg class="who-${i%2?"leo":"maya"}" `)}</div>
+        <h2>${c[0]}</h2><span class="pill" style="background:#FFF3BF">🗣️ ${t().pron}: ${c[1]}</span>
+        <div class="row center"><button class="btn sky" data-act="speak">${t().listen}</button><button class="btn mint" data-act="slow">${t().slow}</button><button class="btn coral mic" data-act="mic">${t().speak}</button></div>
+        <div class="fb hidden" id="fb"></div>
+        ${shown ? `<div class="answer"><h3>${tr(c[2],c[3])}</h3><p class="muted">💡 ${tr(c[4],c[5])}</p></div>` : ""}</div>
+      <div class="row center" style="margin-top:16px"><button class="btn" data-act="prev">${t().prev}</button><button class="btn sun" data-act="see">${t().see}</button><button class="btn mint" data-act="know">${t().know}</button><button class="btn" data-act="next">${t().next}</button></div>`;
+  },
+  /* ---------------- gramática */
+  () => `<div class="grid g2">${GRAMMAR.map(gramBlock).join("")}</div>
+    <div class="card" style="margin-top:16px"><h3>✏️ ${t().gapT}</h3><div class="grid g2" style="margin-top:10px">${GAPS.map((g,i) => `<div><p>${i+1}. ${g[0].replace("___",`<span class="gap">${gapDone[i]===g[2]?g[1][g[2]]:"&nbsp;"}</span>`)}</p><div class="row" style="margin-top:6px">${g[1].map((o,j) => `<button class="btn ${gapDone[i]===j?(j===g[2]?"mint":"coral"):""}" data-gap="${i}-${j}">${o}</button>`).join("")}</div></div>`).join("")}</div></div>
+    <div class="card" style="margin-top:16px;background:#FFF9DB"><h3>${t().notes}</h3><p class="muted" style="margin:4px 0 8px">${t().saved}</p><textarea id="notes" rows="4">${esc(S.notes)}</textarea></div>`,
+  /* ---------------- reto PET */
+  () => PET.map(petBlock).join(""),
+  /* ---------------- examen */
+  () => {
+    if (ex.i >= EXAM.length) {
+      const ok = ex.score >= PASS;
+      return `<div class="card" style="text-align:center"><span class="pill">${t().result}</span><h2 style="font-size:52px">${ex.score} / ${EXAM.length}</h2><h3>${ok ? t().pass : t().fail.replace("#", PASS)}</h3>
+        <button class="btn sun" data-act="retry" style="margin-top:12px">${t().retry}</button>
+        ${ok ? `<div style="max-width:420px;margin:18px auto 0"><input id="name" placeholder="${t().name}" maxlength="40" value="${esc(S.name)}"></div>
+        <div class="cert"><div style="width:120px;margin:0 auto"><svg viewBox="0 0 126 112">${globe()}</svg></div><h2>🏅 ${t().cert}</h2><h1 id="certname" style="color:#5F3DC4;margin:8px 0">${esc(S.name) || "________"}</h1>
+        <p>${LESSON.label ? t().done + " <b>" + pageName() + "</b>" : t().certTxt + " " + LESSON.n + ": <b>" + LESSON.en + "</b>"}</p><p class="fun" style="font-size:24px;margin-top:6px">Hello World!!</p><p class="muted">${new Date().toLocaleDateString()} · ${ex.score}/${EXAM.length}</p><button class="btn sky" data-act="print" style="margin-top:10px">${t().print}</button></div>` : ""}</div>`;
+    }
+    const q = EXAM[ex.i], done = ex.answered !== null;
+    const cls = j => done ? (j === q.g ? "ok" : j === ex.answered ? "ko" : "") : "";
+    let body = "";
+    if (q.type === "choice") body = `<h2>${q.q}</h2>${q.o.map((o,j) => `<button class="btn opt ${cls(j)}" data-pick="${j}">${"ABC"[j]}) ${o}</button>`).join("")}`;
+    else if (q.type === "pic" || q.type === "listen") {
+      body = (q.type === "listen" ? `<h2>🎧 ${t().hear}</h2><button class="btn sky" data-say="${esc(q.say)}" style="margin:8px 0">${t().listen}</button>` : `<h2>${q.q}</h2>`)
+        + `<div class="grid g4" style="margin-top:12px">${q.pics.map((p,j) => `<button class="btn opt ${cls(j)}" data-pick="${j}" style="text-align:center">${p()}<br>${"ABC"[j]}</button>`).join("")}</div>`;
+    } else {
+      const all = q.a.split(" "), mixed = all.map((w,i) => [w,i]).sort((a,b) => ((a[1]*7+3)%all.length) - ((b[1]*7+3)%all.length) || a[0].localeCompare(b[0]));
+      body = `<h2>🧩 ${t().order}</h2><div class="answer words" style="min-height:64px;margin:12px auto">${ex.words.map(i => `<span class="btn sun" style="display:inline-block">${all[i]}</span>`).join("")}</div>
+        <div class="words">${mixed.map(([w,i]) => ex.words.includes(i) ? "" : `<button class="btn" data-word="${i}">${w}</button>`).join("")}</div>
+        ${done ? "" : `<div class="row" style="margin-top:12px"><button class="btn mint" data-act="checkorder">${t().check}</button><button class="btn" data-act="clearorder">${t().clear}</button></div>`}`;
+    }
+    const right = q.type === "order" ? ex.words.map(i => q.a.split(" ")[i]).join(" ") === q.a : ex.answered === q.g;
+    const solution = q.type === "order" ? q.a : q.type === "choice" ? q.o[q.g] : "ABC"[q.g];
+    return `<div class="card" style="max-width:720px;margin:0 auto"><div class="row between" style="margin-bottom:12px"><span class="pill">${t().q} ${ex.i+1} / ${EXAM.length}</span><span>✅ ${ex.score}</span></div>${body}
+      ${done ? `<div class="fb" style="margin-top:14px"><b>${right ? "🎉 " + t().right : "❌ " + t().wrong + ": " + solution}</b></div><button class="btn sun" data-act="exnext" style="margin-top:12px">${t().next}</button>` : ""}</div>`;
+  }
+];
+
+function gramBlock(b) {
+  if (b.t === "table") return `<div class="card" style="background:${b.bg || "#E7F5FF"}"><span class="pill">${b.pill}</span><h3 style="margin:8px 0">${tr(...b.title)}</h3>
+    <table>${b.rows.map(r => `<tr><th>${r[0]}</th><td>${Array.isArray(r[1]) ? tr(...r[1]) : r[1]}</td></tr>`).join("")}</table>${b.hint ? `<p class="muted" style="margin-top:8px">${b.hint}</p>` : ""}
+    ${b.say ? `<button class="btn sky" data-say="${esc(b.say)}" style="margin-top:8px">🔊 ${b.say}</button>` : ""}</div>`;
+  if (b.t === "bars") return `<div class="card"><h3 style="margin-bottom:10px">📊 ${tr(...b.title)}</h3>${b.items.map(([w,n]) => `<div class="freq" data-say="${w}" style="cursor:pointer"><span>${w} 🔊</span><div class="bar"><i style="width:${n}%"></i></div><span class="muted">${n}%</span></div>`).join("")}</div>`;
+  if (b.t === "rules") return `<div class="card" style="background:#FFF9DB"><h3 style="margin-bottom:8px">🏅 ${t().gold}</h3>${b.items.map((r,i) => `<p style="margin-bottom:6px">${i+1}. ${tr(...r)}</p>`).join("")}</div>`;
+  if (b.t === "mistakes") return `<div class="card" style="background:#FFF5F5"><h3 style="margin-bottom:10px">🚫 ${t().mistakes}</h3><div class="miss">${b.items.map(m => `<div data-say="${esc(m[1])}">❌ <s>${m[0]}</s><br>✅ <b>${m[1]}</b> 🔊<br><span class="muted">${tr(...m[2])}</span></div>`).join("")}</div></div>`;
+  if (b.t === "verbs") return `<div class="card"><h3 style="margin-bottom:10px">🔁 ${t().verbs}</h3><table><tr><th>Present</th><th>Past</th><th>${tr("Català","Castellano")}</th></tr>${b.rows.map(r => `<tr data-say="${r[0]}, ${r[1]}" style="cursor:pointer"><td>${r[0]} 🔊</td><td><b>${r[1]}</b></td><td>${tr(r[2],r[3])}</td></tr>`).join("")}</table></div>`;
+  if (b.t === "pictures") return `<div class="card"><h3 style="margin-bottom:10px">📍 ${tr(...b.title)}</h3><div class="grid g4" style="grid-template-columns:repeat(3,1fr)">${b.items.map(p => `<div class="vcard" data-say="${esc(p[0])}" style="padding:2px">${p[1]()}<b style="font-size:15px">${p[0]} 🔊</b></div>`).join("")}</div></div>`;
+  return "";
+}
+
+function petBlock(b, n) {
+  const head = `<h3>${b.icon} ${tr(...b.title)}</h3><p class="muted" style="margin-bottom:10px">${tr(...b.help)}</p>`;
+  const opts = (i, o, g) => o.map((x,j) => `<button class="btn opt ${readDone[n+"-"+i]===j?(j===g?"ok":"ko"):""}" data-read="${n}-${i}-${j}">${"ABC"[j]}) ${x}</button>`).join("");
+  if (b.t === "speak") return `<div class="card" style="margin-bottom:16px">${head}${b.art ? `<div style="max-width:560px;margin:0 auto 10px;border:3px solid ${INK};border-radius:14px;overflow:hidden">${svg(b.art())}</div>` : ""}${b.items.map((q,i) => `<div style="border-top:2px dashed #CBD5E1;padding:12px 0;margin-top:8px">
+    <div class="row between"><b>${i+1}. ${q[0]}</b><div class="row"><button class="btn sky" data-say="${esc(q[0])}">🔊</button><button class="btn coral mic" data-ans="${n}-${i}">${t().ans}</button><button class="btn sun" data-model="${n}-${i}">${t().model}</button></div></div>
+    <div class="fb hidden" id="sp${n}-${i}" style="margin-top:8px"></div>${modelOpen[n+"-"+i] ? `<div class="answer" style="margin-top:8px" data-say="${esc(q[1])}">${q[1]} 🔊</div>` : ""}</div>`).join("")}</div>`;
+  if (b.t === "reading") return `<div class="card" style="margin-bottom:16px">${head}<div class="grid g2">${b.items.map((r,i) => `<div><div class="notice" style="background:${r.bg}">${r.sign}</div>${opts(i, r.o, r.g)}</div>`).join("")}</div></div>`;
+  if (b.t === "listening") return `<div class="card" style="margin-bottom:16px">${head}${b.items.map((q,i) => `<div style="border-top:2px dashed #CBD5E1;padding-top:12px;margin-top:12px"><div class="row"><b>${i+1}. ${q.q}</b><button class="btn sky" data-say="${esc(q.say)}">${t().listen}</button></div>
+    ${q.o ? opts(i, q.o, q.g) : `<div class="grid g4" style="margin-top:8px">${q.pics.map((p,j) => `<button class="btn opt ${readDone[n+"-"+i]===j?(j===q.g?"ok":"ko"):""}" data-read="${n}-${i}-${j}" style="text-align:center">${p()}${"ABC"[j]}</button>`).join("")}</div>`}</div>`).join("")}</div>`;
+  /* Reading 2: emparejar personas con textos */
+  if (b.t === "matching") return `<div class="card" style="margin-bottom:16px">${head}<div class="grid g2">${b.texts.map((x,j) => `<div class="notice" style="background:${x[1]};min-height:0;text-align:left;font-size:15px"><span><span class="pill">${"ABCDE"[j]}</span> ${x[0]}</span></div>`).join("")}</div>
+    ${b.items.map((p,i) => `<div style="border-top:2px dashed #CBD5E1;padding-top:12px;margin-top:12px"><p>${i+1}. ${p.who}</p><div class="row" style="margin-top:8px">${b.texts.map((x,j) => `<button class="btn ${readDone[n+"-"+i]===j?(j===p.g?"mint":"coral"):""}" data-read="${n}-${i}-${j}">${"ABCDE"[j]}</button>`).join("")}</div></div>`).join("")}</div>`;
+  /* Reading 5: texto con huecos */
+  if (b.t === "cloze") { const filled = b.text.replace(/__(\d)__/g, (m, k) => { const i = k - 1, it = b.items[i]; return `<span class="gap">(${k}) ${readDone[n+"-"+i] === it.g ? it.o[it.g] : ""}</span>`; });
+    return `<div class="card" style="margin-bottom:16px">${head}<div class="answer" style="max-width:none;line-height:2">${filled}</div>
+    ${b.items.map((it,i) => `<div class="row" style="margin-top:10px"><span class="pill">${i+1}</span>${it.o.map((x,j) => `<button class="btn ${readDone[n+"-"+i]===j?(j===it.g?"mint":"coral"):""}" data-read="${n}-${i}-${j}">${x}</button>`).join("")}</div>`).join("")}</div>`; }
+  if (b.t === "writing") { const count = (S.story || "").trim().split(/\s+/).filter(Boolean).length;
+    return `<div class="card" style="margin-bottom:16px">${head}<div class="answer" style="max-width:none"><b>${b.prompt}</b></div><textarea id="story" rows="7" style="margin-top:10px" placeholder="${t().write}">${esc(S.story || "")}</textarea>
+    <div class="row between" style="margin-top:8px"><span class="pill"><span id="wc">${count}</span> / 100 ${t().words}</span><button class="btn sun" data-model="${n}-0">${t().model}</button></div>
+    ${modelOpen[n+"-0"] ? `<div class="answer" style="max-width:none;margin-top:10px" data-say="${esc(b.model)}">${b.model} 🔊</div>` : ""}</div>`; }
+  return "";
+}
+
+function deckList() { return CARDS.map((_,i) => i).filter(i => !onlyStar || S.starred[i]); }
+
+function render() {
+  $("nav").innerHTML = t().tabs.map((n,i) => `<button class="btn ${i===tab?"on":""}" data-tab="${i}">${n}</button>`).join("");
+  $("main").innerHTML = VIEWS[tab]();
+  $("langs").innerHTML = [["ca","Català"],["es","Castellano"]].map(([k,n]) => `<button class="btn langbtn ${S.lang===k?"on":""}" data-setlang="${k}">${FLAG[k]}${n}</button>`).join("");
+  $("lpill").textContent = pageName().toUpperCase() + " · PET B1";
+  $("lessons").innerHTML = switcher(PAGE, t().lesson, S.lang);
+  document.documentElement.lang = S.lang;
+  stats();
+}
+
+function answerExam(right) {
+  if (right) { ex.score++; S.stars += 3; }
+  if (ex.answered === null) ex.answered = -1;
+}
+
+function playStory(i, j, id) {
+  if (id !== playing || tab !== 0) return;
+  if (i >= COMIC.length) return;
+  const row = document.querySelector(`[data-line="${i}-${j}"]`);
+  if (!row) return;
+  row.classList.add("now"); row.scrollIntoView({behavior:"smooth", block:"center"});
+  const l = COMIC[i].l[j];
+  speakLine(row, l, () => { row.classList.remove("now"); const nj = j + 1 < COMIC[i].l.length; setTimeout(() => playStory(nj ? i : i + 1, nj ? j + 1 : 0, id), 350); });
+}
+/* mueve la boca solo del personaje de la viñeta que habla */
+function speakLine(row, l, done) {
+  say(l[1], .9, l[0], done, row.closest(".panel").querySelectorAll(".who-" + l[0]));
+}
+
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("button,[data-say],[data-line]");
+  if (!el) return;
+  const d = el.dataset, deck = deckList(), cur = deck[card % (deck.length || 1)];
+  if (d.setlang) { S.lang = d.setlang; hero(); return render(); }
+  if (el.id === "reset") { if (confirm(t().resetQ)) { const lang = S.lang; S = fresh(); S.lang = lang; ex = {i:0,score:0,answered:null,words:[]}; gapDone = {}; readDone = {}; render(); } return; }
+  if (d.tab !== undefined) { tab = +d.tab; playing++; if ("speechSynthesis" in window) speechSynthesis.cancel(); return render(); }
+  if (d.say !== undefined) return say(d.say);
+  if (d.line) { playing++; const [i,j] = d.line.split("-").map(Number); return speakLine(el, COMIC[i].l[j]); }
+  if (d.cat !== undefined) { cat = +d.cat; return render(); }
+  if (d.gap) { const [i,j] = d.gap.split("-").map(Number); if (gapDone[i] !== GAPS[i][2]) { gapDone[i] = j; if (j === GAPS[i][2]) { S.stars += 2; say(GAPS[i][0].replace("___", GAPS[i][1][j])); } } return render(); }
+  if (d.read) { const [n,i,j] = d.read.split("-").map(Number), g = PET[n].items[i].g, k = n+"-"+i; if (readDone[k] !== g) { readDone[k] = j; if (j === g) S.stars += 3; } return render(); }
+  if (d.model !== undefined) { modelOpen[d.model] = !modelOpen[d.model]; return render(); }
+  if (d.ans !== undefined) return listen(el, $("sp" + d.ans));
+  if (d.pick !== undefined && ex.answered === null) { ex.answered = +d.pick; if (ex.answered === EXAM[ex.i].g) { ex.score++; S.stars += 3; } return render(); }
+  if (d.word !== undefined && ex.answered === null) { ex.words.push(+d.word); return render(); }
+  switch (d.act) {
+    case "playall": playStory(0, 0, ++playing); break;
+    case "tr": showTr = !showTr; render(); break;
+    case "speak": say(CARDS[cur][0], .92, cur % 2 ? "leo" : "maya"); break;
+    case "slow": say(CARDS[cur][0], .6, cur % 2 ? "leo" : "maya"); break;
+    case "mic": listen(el, $("fb"), CARDS[cur][0]); break;
+    case "see": shown = !shown; render(); break;
+    case "know": if (!S.mastered[cur]) { S.mastered[cur] = 1; S.stars += 5; toast(t().mast); if (Object.keys(S.mastered).length === CARDS.length) confetti(); } card++; shown = false; render(); break;
+    case "next": card++; shown = false; render(); break;
+    case "prev": card = (card - 1 + deck.length) % deck.length; shown = false; render(); break;
+    case "star": if (S.starred[cur]) delete S.starred[cur]; else S.starred[cur] = 1; render(); break;
+    case "onlystar": onlyStar = !onlyStar; card = 0; shown = false; render(); break;
+    case "checkorder": if (ex.words.length === EXAM[ex.i].a.split(" ").length) { answerExam(ex.words.map(i => EXAM[ex.i].a.split(" ")[i]).join(" ") === EXAM[ex.i].a); render(); } break;
+    case "clearorder": ex.words = []; render(); break;
+    case "exnext": ex.i++; ex.answered = null; ex.words = [];
+      if (ex.i === EXAM.length) { if (ex.score >= PASS) { if (S.best < PASS) S.stars += 20; confetti(); } S.best = Math.max(S.best, ex.score); }
+      render(); break;
+    case "retry": ex = {i:0, score:0, answered:null, words:[]}; render(); break;
+    case "print": window.print(); break;
+  }
+});
+document.addEventListener("input", ev => {
+  if (ev.target.id === "notes") { S.notes = ev.target.value; save(); }
+  if (ev.target.id === "story") { S.story = ev.target.value; $("wc").textContent = S.story.trim().split(/\s+/).filter(Boolean).length; save(); }
+  if (ev.target.id === "name") { S.name = ev.target.value; $("certname").textContent = S.name || "________"; save(); }
+});
+
+let secs = 0;
+setInterval(() => { secs++; $("timer").textContent = String(secs / 60 | 0).padStart(2,"0") + ":" + String(secs % 60).padStart(2,"0"); }, 1000);
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+$("logo-globe").innerHTML = `<svg viewBox="0 0 126 112">${globe(false)}</svg>`;
+hero();
+render();
+</script>
+</body>
+</html>

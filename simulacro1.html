@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello World!! · Mock Test 1 · B1 Preliminary</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E293B;--sun:#FFD43B;--coral:#FF6B6B;--sky:#4CC9F0;--mint:#51CF66;--grape:#845EF7;--paper:#FFFDF7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito','Segoe UI',sans-serif;font-weight:700;color:var(--ink);background:var(--paper) radial-gradient(#CBD5E1 1.3px,transparent 1.3px);background-size:22px 22px;padding-bottom:50px;line-height:1.45}
+h1,h2,h3,h4,.fun,button{font-family:'Fredoka','Segoe UI',sans-serif}
+button{font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+svg{display:block;max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px}
+.btn{border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);background:#fff;padding:9px 15px;transition:.12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.sun{background:var(--sun)}.sky{background:#A5E4F8}.mint{background:#8CE99A}.coral{background:#FFC9C9}.grape{background:#D0BFFF}.dark{background:var(--ink);color:#fff}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;background:var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}.center{justify-content:center}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.hidden{display:none!important}
+.muted{color:#64748B;font-size:14px}
+
+header{background:linear-gradient(90deg,#FF922B,#FF6B6B 55%,#845EF7);border-bottom:4px solid var(--ink);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:52px;height:52px}
+.logo b{font:700 27px 'Fredoka','Segoe UI',sans-serif;color:#fff;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
+.stat{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:5px 11px;box-shadow:2px 2px 0 var(--ink);font-weight:900;font-size:14px}
+
+.hero{margin-top:18px;padding:0;overflow:hidden;position:relative}
+.hero svg{width:100%;height:auto}
+.hero-bar{padding:12px 18px;border-top:3px solid var(--ink);background:linear-gradient(90deg,#FFF3BF,#fff,#D0EBFF)}
+
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:9px;box-shadow:4px 4px 0 var(--ink)}
+nav .btn{flex:1 1 130px}
+nav .btn.on{background:var(--sun)}
+.view{animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+
+.panel{padding:0;overflow:hidden}
+.panel>svg{width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.line{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;cursor:pointer;border-radius:12px}
+.line:hover{background:#FFF9DB}
+.line.now{background:#FFEC99}
+.who{flex:0 0 auto;border:2px solid var(--ink);border-radius:99px;font-size:12px;padding:1px 9px;font-weight:900}
+.tr{display:block;color:#64748B;font-size:13px}
+
+.vcard{padding:8px;text-align:center;cursor:pointer;transition:.15s}
+.vcard:hover{transform:translateY(-4px) rotate(-.6deg)}
+.vcard svg{width:100%;height:150px;border-radius:12px;border:2px solid var(--ink);margin-bottom:6px}
+.vcard b{font:700 18px 'Fredoka','Segoe UI',sans-serif;display:block}
+
+.bar{flex:1;min-width:120px;height:16px;background:#E2E8F0;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mint);transition:width .3s}
+.flash{text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.flash h2{font-size:clamp(23px,4vw,36px);line-height:1.25}
+.answer{background:#FFF9DB;border:2.5px solid var(--ink);border-radius:16px;padding:14px;max-width:640px;width:100%;text-align:left}
+.fb{border:2px solid var(--ink);border-radius:12px;padding:9px 14px;background:#F8FAFC;max-width:640px}
+.mic.on{background:#EF4444;color:#fff;animation:ring 1.2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}100%{box-shadow:0 0 0 14px rgba(239,68,68,0)}}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:2px solid var(--ink);padding:6px 10px;text-align:left}
+th{background:#A5E4F8}
+.freq{display:grid;grid-template-columns:100px 1fr 50px;gap:8px;align-items:center;margin:5px 0}
+.opt{display:block;width:100%;text-align:left;margin-top:9px}
+.opt.ok{background:#8CE99A}.opt.ko{background:#FFA8A8}
+.gap{display:inline-block;min-width:110px;border-bottom:3px dashed var(--grape);text-align:center;color:var(--grape)}
+.notice{border:3px solid var(--ink);border-radius:12px;padding:16px;text-align:center;font-size:17px;min-height:110px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+textarea,input{width:100%;border:2.5px solid var(--ink);border-radius:12px;padding:10px;font:600 15px 'Nunito','Segoe UI',sans-serif}
+.words .btn{margin:4px}
+.cert{border:8px double #B8860B;border-radius:18px;background:#FFFBEA;padding:22px;text-align:center;margin-top:16px}
+#toast{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:11px 18px;font-weight:800;animation:pop .25s}
+.confetti{position:fixed;top:-16px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.langbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;opacity:.75}
+.langbtn svg{width:26px;height:18px;border:1.5px solid var(--ink);border-radius:3px}
+.langbtn.on{opacity:1;background:var(--sun)}
+.lnk{display:inline-block;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:10px;background:#fff;padding:4px 11px;font-weight:900;font-size:14px}
+.lnk.on{background:var(--sun)}
+.miss{display:grid;gap:8px}
+.miss div{border:2px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff;cursor:pointer}
+.miss s{color:#E03131}.miss b{color:#2B8A3E}
+/* personajes animados */
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}95%,97%{transform:scaleY(1)}}
+.mt{display:none}
+.talking .mr{display:none}
+.talking .mt{display:block;transform-box:fill-box;transform-origin:50% 30%;animation:chat .26s infinite alternate}
+@keyframes chat{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;left:0;top:0;width:100%}.cert .btn{display:none}}
+
+.part{margin-bottom:16px}
+.item{border-top:2px dashed #CBD5E1;padding-top:12px;margin-top:12px}
+.sel{background:var(--sun)}
+.text{background:#FFF9DB;border:2.5px solid var(--ink);border-radius:16px;padding:14px;line-height:1.7}
+.text p{margin-bottom:10px}
+.short{width:190px;display:inline-block}
+.short.ok{background:#8CE99A}.short.ko{background:#FFA8A8}
+select{border:2.5px solid var(--ink);border-radius:10px;padding:5px 8px;font:700 15px 'Nunito','Segoe UI',sans-serif;width:auto}
+.clock{position:fixed;left:16px;bottom:16px;z-index:30;font-size:20px}
+.clock.low{background:#FFA8A8}
+.pic{max-width:620px;margin:0 auto 10px;border:3px solid var(--ink);border-radius:14px;overflow:hidden}
+.pics .btn svg{width:100%;height:auto}
+button:disabled{opacity:.45;cursor:default;transform:none}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="logo"><span id="logo-globe"></span><div><b>Hello World!!</b><br><span class="pill" id="lpill"></span></div></div>
+  <div class="row" id="lessons"></div>
+  <div class="row"><span class="row" id="langs"></span><button class="btn coral" id="reset">🔄</button></div>
+</div></header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main" class="view"></main>
+</div>
+<div class="stat clock hidden" id="clock"></div>
+<div id="toast" class="hidden"></div>
+
+<script>
+"use strict";
+/* ============================================================== DIBUJO */
+const INK = "#1E293B";
+const P = (d, fill, extra = "") => `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const L = (d, w = 2.6, col = INK) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const E = (cx, cy, rx, ry, fill, sw = 2.6, extra = "") => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" ${extra}/>`;
+const F = (d, fill, op = 1) => `<path d="${d}" fill="${fill}" opacity="${op}"/>`;
+const R = (x, y, w, h, fill, rx = 0, sw = 2.6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`;
+
+const CAST = {
+  maya:    {name:"Maya", skin:"#F6C7A0", hair:"#6B2D14", style:"ponytail", shirt:"#FF6B6B", pants:"#3B5BDB", eye:"#2F9E44"},
+  leo:     {name:"Leo",  skin:"#C98B5E", hair:"#2B1B12", style:"curly", shirt:"#4CC9F0", pants:"#495057", eye:"#5C3A1E"},
+  mum:     {skin:"#F6C7A0", hair:"#8B3A1A", style:"long", shirt:"#845EF7", pants:"#845EF7", dress:true, eye:"#2F9E44"},
+  dad:     {skin:"#EDB98A", hair:"#3E2A1E", style:"short", shirt:"#51CF66", pants:"#364FC7", eye:"#5C3A1E", glasses:true},
+  sister:  {skin:"#F6C7A0", hair:"#E8A33D", style:"long", shirt:"#F783AC", pants:"#F783AC", dress:true, eye:"#1C7ED6"},
+  brother: {skin:"#EDB98A", hair:"#6B2D14", style:"spiky", shirt:"#FF922B", pants:"#495057", eye:"#2F9E44"},
+  grandma: {skin:"#F2C6A5", hair:"#CED4DA", style:"bun", shirt:"#20C997", pants:"#20C997", dress:true, glasses:true, eye:"#1C7ED6"},
+  grandpa: {skin:"#E9B48D", hair:"#CED4DA", style:"bald", shirt:"#A98467", pants:"#495057", beard:true, eye:"#5C3A1E"}
+};
+
+function mouth(mood) {
+  const open = (d, tongue) => P(d, "#7F1D1D") + F(tongue, "#FF8787");
+  const M = {
+    happy:     open("M46 83 Q60 85 74 83 Q70 97 60 97 Q50 97 46 83 Z", "M52 93 Q60 88 68 93 Q60 98 52 93Z"),
+    laugh:     open("M43 81 Q60 84 77 81 Q74 102 60 102 Q46 102 43 81 Z", "M49 96 Q60 88 71 96 Q60 103 49 96Z") + F("M46 83 Q60 86 74 83 L73 87 Q60 90 47 87Z", "#fff"),
+    sad:       L("M49 92 Q60 82 71 92", 3),
+    shy:       L("M52 87 Q60 91 68 86", 3),
+    angry:     L("M49 92 Q60 84 71 92", 3.4),
+    surprised: E(60, 89, 7, 9, "#7F1D1D"),
+    neutral:   L("M50 88 Q60 91 70 88", 3)
+  };
+  return `<g class="mr">${M[mood] || M.happy}</g><g class="mt">${E(60, 89, 9, 8, "#7F1D1D")}</g>`;
+}
+
+function eyes(c, mood) {
+  let s = "";
+  for (const x of [46, 74]) {
+    if (mood === "laugh") { s += L(`M${x-7} 66 Q${x} 56 ${x+7} 66`, 3.4); continue; }
+    const dy = mood === "shy" || mood === "sad" ? 2.5 : 0;
+    s += E(x, 64, 8, mood === "surprised" ? 10.5 : 9, "#fff", 2.2)
+       + `<circle cx="${x+1}" cy="${65+dy}" r="5.2" fill="${c.eye}"/><circle cx="${x+1}" cy="${65+dy}" r="2.8" fill="#111"/><circle cx="${x+3}" cy="${62.5+dy}" r="1.8" fill="#fff"/>`
+       + `<ellipse class="lid" cx="${x}" cy="64" rx="9.2" ry="10.4" fill="${c.skin}"/>`;
+  }
+  const brow = {angry:["M36 49 L54 56","M66 56 L84 49"], sad:["M37 55 Q44 49 54 49","M66 49 Q76 49 83 55"],
+                surprised:["M37 47 Q46 40 55 47","M65 47 Q74 40 83 47"]}[mood] || ["M37 52 Q46 47 55 51","M65 51 Q74 47 83 52"];
+  return s + L(brow[0], 3.4) + L(brow[1], 3.4);
+}
+
+function hairBack(c) {
+  const h = c.hair;
+  if (c.style === "long") return P("M22 54 Q6 112 20 140 Q40 150 60 138 Q80 150 100 140 Q114 112 98 54 Z", h);
+  if (c.style === "ponytail") return P("M88 30 Q124 30 116 70 Q112 92 122 112 Q96 108 96 78 Q96 56 84 46 Z", h) + L("M104 48 Q108 70 106 88", 2, "#ffffff55");
+  if (c.style === "bun") return E(60, 18, 18, 16, h) + L("M50 16 Q60 8 70 16", 2, "#94A3B8");
+  if (c.style === "curly") return [[24,48],[20,68],[96,48],[100,68],[34,30],[86,30]].map(p => E(p[0], p[1], 14, 14, h)).join("");
+  return "";
+}
+
+function hairFront(c) {
+  const h = c.hair;
+  switch (c.style) {
+    case "long":     return P("M22 68 Q14 20 60 20 Q106 20 98 68 Q92 42 74 32 Q58 52 30 48 Q24 56 22 68 Z", h) + L("M42 28 Q56 22 72 26", 3, "#ffffff55");
+    case "ponytail": return P("M23 62 Q18 20 60 21 Q102 20 97 62 Q92 40 78 34 Q56 50 34 42 Q26 48 23 62 Z", h) + E(92, 36, 6, 6, "#FFD43B", 2) + L("M40 29 Q54 23 68 26", 3, "#ffffff55");
+    case "short":    return P("M23 60 Q17 18 62 19 Q104 20 97 60 Q93 40 82 36 Q70 42 44 36 Q28 40 23 60 Z", h) + L("M42 27 Q56 22 72 26", 3, "#ffffff44");
+    case "spiky":    return P("M22 60 Q18 40 28 34 L22 22 L40 26 L42 10 L56 22 L68 8 L74 23 L92 16 L88 32 Q102 42 97 60 Q90 40 74 38 Q52 44 34 40 Q26 46 22 60 Z", h);
+    case "curly":    return [[34,36],[48,26],[64,24],[80,30],[90,42],[28,46]].map(p => E(p[0], p[1], 13, 12, h)).join("") + F("M32 40 Q50 22 84 34 Q70 40 56 38 Q42 42 32 40Z", h) + L("M52 22 Q58 18 64 22", 2.4, "#ffffff44");
+    case "bun":      return P("M23 58 Q20 22 60 22 Q100 22 97 58 Q88 34 60 34 Q32 34 23 58 Z", h);
+    case "bald":     return P("M24 52 Q14 58 20 80 Q26 74 27 66 Z", h) + P("M96 52 Q106 58 100 80 Q94 74 93 66 Z", h) + L("M44 32 Q56 25 70 29", 4, "#ffffff88");
+  }
+  return "";
+}
+
+/* Personaje de cuerpo entero, en una caja de 120 x 220 */
+function person(key, o = {}) {
+  const c = Object.assign({}, CAST[key], o);
+  const mood = c.mood || "happy", pose = c.pose || "down";
+  const arm = (d, hx, hy) => L(d, 17) + L(d, 12, c.shirt) + E(hx, hy, 8.5, 8.5, c.skin);
+  const left  = {down:["M42 116 Q25 134 25 156",25,160], up:["M42 116 Q16 108 14 80",14,76], hips:["M42 116 Q14 134 36 150",38,151]};
+  const right = {down:["M78 116 Q95 134 95 156",95,160], up:["M78 116 Q104 108 106 80",106,76], wave:["M78 116 Q106 118 108 84",109,79],
+                 point:["M78 116 Q100 128 116 112",119,110], hips:["M78 116 Q106 134 84 150",82,151]};
+  let s = `<ellipse cx="60" cy="214" rx="40" ry="6" fill="#0F172A" opacity=".16"/>` + hairBack(c);
+  s += R(44, 156, 14, 52, c.dress ? c.skin : c.pants, 6) + R(62, 156, 14, 52, c.dress ? c.skin : c.pants, 6);
+  s += P("M38 206 Q54 198 59 210 Q58 216 40 215 Q34 213 38 206Z", "#343A40") + P("M82 206 Q66 198 61 210 Q62 216 80 215 Q86 213 82 206Z", "#343A40");
+  s += c.dress ? P("M40 108 Q60 98 80 108 L96 180 Q60 192 24 180 Z", c.shirt) + F("M70 108 L80 108 L96 180 Q86 184 76 185 Z", "#000", .12)
+               : P("M38 110 Q60 97 82 110 L85 164 Q60 172 35 164 Z", c.shirt) + F("M70 106 Q80 108 82 110 L85 164 Q78 167 72 168 Z", "#000", .13);
+  s += F("M44 116 Q46 140 42 160 L48 161 Q50 136 50 114Z", "#fff", .25);
+  s += arm(...(left[pose] || left.down)) + arm(...(right[pose] || right.down));
+  s += R(52, 92, 16, 16, c.skin, 5) + F("M52 97 Q60 104 68 97 L68 100 Q60 108 52 100Z", "#000", .15);
+  s += E(23, 68, 7, 9, c.skin) + E(97, 68, 7, 9, c.skin);
+  s += E(60, 62, 37, 39, c.skin) + F("M92 44 Q104 80 76 97 Q96 78 88 46Z", "#000", .09);
+  if (c.beard) s += P("M26 70 Q24 112 60 114 Q96 112 94 70 Q86 82 74 80 Q60 74 46 80 Q34 82 26 70 Z", c.hair);
+  s += eyes(c, mood) + L("M57 72 Q58 78 65 76", 2.6);
+  s += `<ellipse cx="35" cy="78" rx="7" ry="4.5" fill="#FF6B6B" opacity="${mood === "shy" ? .65 : .32}"/><ellipse cx="85" cy="78" rx="7" ry="4.5" fill="#FF6B6B" opacity="${mood === "shy" ? .65 : .32}"/>`;
+  if (c.beard) s += F("M46 83 Q60 78 74 83 Q70 99 60 99 Q50 99 46 83Z", c.skin);
+  s += mouth(mood);
+  s += hairFront(c);
+  if (c.glasses) s += `<g fill="#ffffff22" stroke="${INK}" stroke-width="3"><circle cx="46" cy="64" r="12.5"/><circle cx="74" cy="64" r="12.5"/></g>` + L("M58 62 Q60 59 62 62", 3);
+  return s;
+}
+const at = (x, y, s, inner, who = "", flip = false) =>
+  `<g transform="translate(${x},${y}) scale(${flip ? -s : s},${s})"><g class="char ${who ? "who-" + who : ""}">${inner}</g></g>`;
+const portrait = (key, o, bg, box = "-2 2 124 134") => `<svg viewBox="${box}" style="background:${bg}">${person(key, o)}</svg>`;
+
+function dog(happy = true) {
+  return `<ellipse cx="62" cy="104" rx="46" ry="6" fill="#0F172A" opacity=".16"/>`
+    + P("M94 66 Q118 52 108 34 Q102 48 86 58Z", "#D9A066") + R(38, 78, 12, 26, "#D9A066", 6) + R(80, 78, 12, 26, "#D9A066", 6)
+    + E(66, 72, 34, 22, "#E8B878") + R(50, 80, 12, 24, "#E8B878", 6) + R(70, 80, 12, 24, "#E8B878", 6)
+    + E(38, 46, 28, 26, "#E8B878") + P("M18 28 Q0 34 6 62 Q18 58 22 44Z", "#9C6B3C") + P("M56 28 Q76 34 70 62 Q58 58 54 44Z", "#9C6B3C")
+    + E(38, 58, 17, 13, "#FFF1DC") + E(38, 50, 6, 4.5, "#212529")
+    + `<circle cx="28" cy="38" r="4" fill="#212529"/><circle cx="48" cy="38" r="4" fill="#212529"/><circle cx="29" cy="36.5" r="1.4" fill="#fff"/><circle cx="49" cy="36.5" r="1.4" fill="#fff"/>`
+    + L("M30 60 Q38 66 46 60", 2.4) + (happy ? P("M33 64 Q38 80 44 64Z", "#FF8787") : "") + R(24, 66, 28, 6, "#FA5252", 3, 2);
+}
+
+/* La mascota: el planeta que dice Hello */
+function globe(wave = true) {
+  return `<g>` + E(60, 62, 46, 46, "#4CC9F0", 3)
+    + P("M28 36 Q44 18 62 22 Q66 34 52 38 Q50 50 36 48 Q26 48 28 36Z", "#69DB7C") + P("M78 78 Q98 70 102 82 Q92 100 76 104 Q70 90 78 78Z", "#69DB7C")
+    + P("M20 74 Q32 70 36 82 Q36 92 30 92Z", "#69DB7C")
+    + F("M28 34 Q40 20 56 19 Q36 28 26 52Z", "#fff", .55)
+    + E(46, 62, 8, 10, "#fff", 2.4) + E(74, 62, 8, 10, "#fff", 2.4)
+    + `<circle cx="47" cy="64" r="4.6" fill="#111"/><circle cx="75" cy="64" r="4.6" fill="#111"/><circle cx="49" cy="61.5" r="1.7" fill="#fff"/><circle cx="77" cy="61.5" r="1.7" fill="#fff"/>`
+    + P("M46 78 Q60 82 74 78 Q70 94 60 94 Q50 94 46 78Z", "#7F1D1D") + F("M52 90 Q60 85 68 90 Q60 95 52 90Z", "#FF8787")
+    + L("M14 62 Q14 8 60 10 Q106 8 106 62", 7, "#495057") + R(6, 50, 15, 30, "#FF6B6B", 7) + R(99, 50, 15, 30, "#FF6B6B", 7)
+    + (wave ? L("M104 88 Q122 90 120 68", 9) + L("M104 88 Q122 90 120 68", 5, "#4CC9F0") + E(120, 64, 8, 8, "#fff") : "") + `</g>`;
+}
+
+/* ---------------------------------------------------------- escenarios 400 x 250 */
+const cloud = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})" fill="#fff"><circle cx="0" cy="8" r="12"/><circle cx="16" cy="2" r="16"/><circle cx="34" cy="9" r="11"/><rect x="0" y="8" width="34" height="12"/></g>`;
+const tree = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">${R(-6, 30, 12, 46, "#8D6346", 3)}${E(-17, 28, 21, 21, "#37B24D")}${E(17, 28, 21, 21, "#37B24D")}${E(0, 8, 26, 26, "#51CF66")}<circle cx="-8" cy="2" r="6" fill="#8CE99A"/></g>`;
+const SCENE = {
+  park: () => `<rect width="400" height="250" fill="#A5D8FF"/><circle cx="352" cy="42" r="24" fill="#FFD43B"/><circle cx="352" cy="42" r="34" fill="#FFD43B" opacity=".3"/>${cloud(40,28)}${cloud(220,46,.8)}
+    <path d="M0 170 Q90 118 200 168 T400 150 V250 H0Z" fill="#8CE99A"/>${tree(36,100,1.05)}${tree(372,116,.9)}
+    <path d="M0 202 Q200 180 400 206 V250 H0Z" fill="#69DB7C"/><path d="M130 250 Q180 205 232 200 L258 200 Q226 214 240 250Z" fill="#FFE8CC"/>`,
+  home: () => `<rect width="400" height="250" fill="#FFE8CC"/>${[...Array(9)].map((_,i)=>`<rect x="${i*46+10}" width="16" height="200" fill="#FFD8A8" opacity=".6"/>`).join("")}
+    ${R(24,34,86,72,"#A5D8FF",4)}<path d="M67 34 V106 M24 70 H110" stroke="${INK}" stroke-width="2.6"/>${R(296,40,74,56,"#fff",4)}<path d="M303 88 L320 66 L334 80 L346 62 L363 88Z" fill="#51CF66"/><circle cx="315" cy="54" r="6" fill="#FFD43B"/>
+    ${R(0,200,400,50,"#C68B59")}<ellipse cx="200" cy="226" rx="150" ry="18" fill="#E64980" opacity=".35"/>${R(120,142,160,62,"#74C0FC",18)}${R(110,170,180,38,"#4DABF7",14)}`,
+  room: () => `<rect width="400" height="250" fill="#D0BFFF"/>${R(22,36,92,10,"#8D6346",3)}${[0,1,2,3,4].map(i=>R(30+i*15,12,11,24,["#FF6B6B","#FFD43B","#51CF66","#4CC9F0","#fff"][i],2,2)).join("")}
+    ${R(288,30,84,104,"#FFF3BF",5)}<text x="330" y="66" text-anchor="middle" font-size="30">🎸</text><text x="330" y="112" text-anchor="middle" font-size="26">🎨</text>${R(0,198,400,52,"#9C6644")}
+    <path d="M0 224 H400 M80 198 V224 M220 198 V224 M150 224 V250 M320 224 V250" stroke="#7F5539" stroke-width="2"/>`,
+  street: () => `<rect width="400" height="250" fill="#FFC9C9"/><rect y="90" width="400" height="110" fill="#FFD8A8" opacity=".5"/><circle cx="200" cy="96" r="36" fill="#FF922B"/>
+    ${[[0,80,70,"#845EF7"],[66,112,60,"#4C6EF5"],[276,96,62,"#E64980"],[334,70,66,"#5F3DC4"]].map(([x,y,w,c])=>R(x,y,w,200-y,c,4)+[0,1,2].map(r=>[0,1].map(k=>`<rect x="${x+10+k*(w-32)}" y="${y+14+r*28}" width="12" height="15" fill="#FFF3BF"/>`).join("")).join("")).join("")}
+    ${R(-4,200,408,56,"#868E96")}<path d="M10 228 H390" stroke="#fff" stroke-width="5" stroke-dasharray="26 18"/>`
+};
+const bubble = (x, y, w, text, tail) => `<g>${R(x, y, w, 30, "#fff", 14)}<path d="M${tail} ${y+28} l4 15 l12 -15" fill="#fff" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><rect x="${tail-2}" y="${y+24}" width="22" height="4.5" fill="#fff"/><text x="${x+w/2}" y="${y+20.5}" text-anchor="middle" font-family="Fredoka,Segoe UI,sans-serif" font-size="14.5" font-weight="700" fill="${INK}">${text}</text></g>`;
+const svg = inner => `<svg viewBox="0 0 400 250">${inner}</svg>`;
+
+const FLAG = {
+  ca: `<svg viewBox="0 0 27 18"><rect width="27" height="18" fill="#FCDD09"/>${[2,6,10,14].map(y => `<rect y="${y}" width="27" height="2" fill="#DA121A"/>`).join("")}</svg>`,
+  es: `<svg viewBox="0 0 27 18"><rect width="27" height="18" fill="#AA151B"/><rect y="4.5" width="27" height="9" fill="#F1BF00"/></svg>`
+};
+/* paginas del curso */
+const PAGES = [["index","1"],["leccion2","2"],["leccion3","3"],["leccion4","4"],["leccion5","5"],["leccion6","6"],["repaso1",["Repàs 1","Repaso 1"]],["simulacro1",["Simulacre 1","Simulacro 1"]]];
+const switcher = (cur, word, lang) => `<b style="color:#fff">${word}</b>` + PAGES.map(([f, n]) => `<a class="lnk ${f === cur ? "on" : ""}" href="${f}.html">${Array.isArray(n) ? n[lang === "ca" ? 0 : 1] : n}</a>`).join("");
+
+
+/* Dibujos comunes de objetos y habitaciones (lecciones 2 y 3) */
+const WHEEL = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M${x-r} ${y}H${x+r}M${x} ${y-r}V${y+r}" stroke="#94A3B8" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="${INK}"/>`;
+const OBJ = {   /* caja de 120 x 100 */
+  bed:      () => R(8,34,12,56,"#8D6346",4) + R(100,52,12,38,"#8D6346",4) + R(18,56,86,24,"#fff",6) + P("M42 54 H104 V82 H42 Z","#4DABF7") + E(31,52,16,9,"#fff"),
+  sofa:     () => R(18,28,84,40,"#FF6B6B",16) + R(6,48,22,36,"#FA5252",10) + R(92,48,22,36,"#FA5252",10) + R(24,58,72,22,"#FF8787",6) + L("M60 58V80",2.4) + L("M22 86v8M98 86v8",5),
+  table:    () => R(8,40,104,12,"#C68B59",4) + R(18,52,9,40,"#8D6346",2) + R(93,52,9,40,"#8D6346",2) + E(60,30,12,10,"#FF6B6B") + L("M60 20q2 -8 9 -9",3),
+  chair:    () => R(34,6,12,60,"#FFA94D",5) + R(34,56,54,12,"#FFA94D",4) + R(38,68,9,28,"#E8590C",3) + R(76,68,9,28,"#E8590C",3) + R(46,14,6,30,"#FFC078",2,2),
+  lamp:     () => `<circle cx="60" cy="36" r="34" fill="#FFF3BF" opacity=".8"/>` + P("M42 18 H78 L92 52 H28 Z","#FFD43B") + R(57,52,6,36,"#868E96",2) + E(60,90,22,6,"#868E96"),
+  fridge:   () => R(32,4,56,92,"#E7F5FF",8) + L("M32 38H88") + L("M42 16v12M42 48v18",5) + R(60,48,16,14,"#FFD43B",2,2),
+  wardrobe: () => R(20,6,80,86,"#C68B59",6) + L("M60 6V92") + `<circle cx="53" cy="50" r="3.5" fill="${INK}"/><circle cx="67" cy="50" r="3.5" fill="${INK}"/>` + L("M28 94v4M92 94v4",5),
+  bath:     () => L("M96 52V20q0-12-14-8",5) + P("M8 50 H112 Q108 86 86 86 H34 Q12 86 8 50 Z","#fff") + R(4,44,112,10,"#A5E4F8",5) + [[34,36,9],[48,30,11],[64,38,8]].map(b=>E(b[0],b[1],b[2],b[2],"#E7F5FF",2)).join("") + L("M36 86l-6 10M84 86l6 10",5),
+  mirror:   () => E(60,46,30,42,"#C68B59") + E(60,46,23,35,"#D0EBFF") + L("M48 34 L60 20 M48 50 L70 26",4,"#fff") + R(54,86,12,12,"#8D6346",2),
+  plant:    () => P("M60 56 Q28 50 24 24 Q52 24 60 56 Z","#51CF66") + P("M60 56 Q92 48 96 18 Q66 22 60 56 Z","#37B24D") + P("M60 54 Q44 26 60 6 Q76 26 60 54 Z","#69DB7C") + P("M38 56 H82 L74 94 H46 Z","#E8590C"),
+  vacuum:   () => L("M84 8 Q60 10 52 60",7) + L("M84 8 Q60 10 52 60",3,"#ADB5BD") + R(56,54,50,30,"#845EF7",14) + WHEEL(92,86,9) + P("M30 82 H66 L70 94 H26 Z","#495057"),
+  dishes:   () => P("M10 56 H110 Q106 90 84 90 H36 Q14 90 10 56 Z","#74C0FC") + E(46,50,22,10,"#fff") + E(74,46,22,10,"#fff") + [[24,34,10],[96,36,8],[60,24,12],[80,18,6]].map(b=>E(b[0],b[1],b[2],b[2],"#E7F5FF",2)).join(""),
+  pan:      () => L("M82 58 L114 50",9) + P("M14 54 H86 Q84 84 66 84 H34 Q16 84 14 54 Z","#495057") + E(50,54,36,9,"#868E96") + L("M34 36q-7-8 0-16M52 36q-7-8 0-18M68 36q-7-8 0-16",4,"#ADB5BD"),
+  rubbish:  () => P("M60 22 Q96 40 94 72 Q92 94 60 94 Q28 94 26 72 Q24 40 60 22 Z","#495057") + P("M48 24 L40 8 L60 18 L78 8 L72 24 Z","#343A40") + F("M38 50 Q34 70 44 84 Q32 76 34 56Z","#fff",.3),
+  teddy:    () => E(36,22,13,13,"#B5835A") + E(84,22,13,13,"#B5835A") + E(60,74,28,24,"#C68B59") + E(32,70,12,10,"#B5835A") + E(88,70,12,10,"#B5835A") + E(60,38,28,25,"#C68B59") + E(60,48,13,10,"#FFE8CC") + `<circle cx="49" cy="33" r="4" fill="${INK}"/><circle cx="71" cy="33" r="4" fill="${INK}"/>` + E(60,43,5,3.5,INK) + L("M54 52q6 5 12 0"),
+  bike:     () => WHEEL(28,70,22) + WHEEL(92,70,22) + L("M28 70 L48 38 L76 38 L60 70 Z M76 38 L92 70 M48 38 L60 70",6,"#E03131") + L("M48 38 L44 26 H34",5) + L("M76 38 L74 28 M66 26h18",5),
+  kite:     () => P("M64 4 L96 34 L64 68 L32 34 Z","#FF6B6B") + F("M64 4 L96 34 L64 34 Z","#FFD43B") + F("M32 34 L64 34 L64 68 Z","#4CC9F0") + L("M64 4V68M32 34H96") + L("M64 68 Q48 80 60 88 Q70 94 50 98",3),
+  ball:     () => E(60,54,40,40,"#fff",3) + P("M60 38 L76 50 L70 68 H50 L44 50 Z","#343A40") + L("M60 38V15M76 50L97 43M70 68L83 87M50 68L37 87M44 50L23 43",3),
+  console:  () => R(8,30,104,50,"#343A40",22) + L("M26 55h22M37 44v22",9,"#ADB5BD") + E(82,62,8,8,"#FA5252") + E(96,48,8,8,"#FFD43B") + R(55,60,14,5,"#868E96",2,1.5),
+  scooter:  () => WHEEL(24,80,13) + WHEEL(94,80,13) + R(24,70,66,9,"#4CC9F0",4) + L("M92 72 L82 12",7,"#845EF7") + L("M70 14h26",7),
+  puzzle:   () => P("M20 20 H48 Q42 4 56 4 Q70 4 64 20 H92 V48 Q108 42 108 56 Q108 70 92 64 V92 H20 Z","#51CF66") + F("M28 28 H50 V36 H28Z","#fff",.5),
+  book:     () => P("M60 22 Q36 8 10 18 V82 Q36 72 60 86 Z","#fff") + P("M60 22 Q84 8 110 18 V82 Q84 72 60 86 Z","#fff") + L("M20 32q16-5 30 2M20 46q16-5 30 2M70 34q14-7 30-2M70 48q14-7 30-2",3,"#ADB5BD") + L("M60 22V86",4)
+};
+const obj = (name, bg) => `<svg viewBox="-6 -6 132 112" style="background:${bg}">${OBJ[name]()}</svg>`;
+const put = (name, x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">${OBJ[name]()}</g>`;
+
+/* habitaciones 400 x 250 */
+const FLOOR = c => R(-4,196,408,60,c);
+const ROOM = {
+  living:   () => SCENE.home(),
+  bedroom:  () => `<rect width="400" height="250" fill="#D0EBFF"/>` + R(160,30,90,66,"#74C0FC",4) + L("M205 30V96M160 63H250") + FLOOR("#C68B59") + put("bed",10,104,1.35) + put("wardrobe",286,62,1.4) + put("lamp",190,110,.9),
+  kitchen:  () => `<rect width="400" height="250" fill="#FFF3BF"/>` + [0,1,2,3,4,5,6,7].map(i=>R(i*52-4,128,52,30,i%2?"#fff":"#C3FAE8",0,1.5)).join("") + R(40,36,170,52,"#FFA94D",6) + L("M96 36v52M152 36v52") + R(30,156,200,44,"#E8590C",6) + FLOOR("#ADB5BD") + put("pan",80,84,.9) + put("fridge",280,72,1.4),
+  bathroom: () => `<rect width="400" height="250" fill="#C5F6FA"/>` + [1,2,3,4,5,6,7].map(i=>L(`M${i*50} 0V196`,1.5,"#99E9F2")).join("") + [1,2,3].map(i=>L(`M0 ${i*50}H400`,1.5,"#99E9F2")).join("") + FLOOR("#74C0FC") + put("bath",14,100,1.45) + put("mirror",270,20,1.1) + R(270,152,110,48,"#fff",8),
+  dining:   () => `<rect width="400" height="250" fill="#FFDEEB"/>` + R(146,24,110,70,"#fff",5) + `<text x="201" y="74" text-anchor="middle" font-size="40">🖼️</text>` + FLOOR("#9C6644") + put("chair",40,92,1.2) + `<g transform="translate(360,92) scale(-1.2,1.2)">${OBJ.chair()}</g>` + put("table",116,100,1.4),
+  garden:   () => SCENE.park() + put("plant",20,150,.9) + put("plant",300,158,.8),
+  house:    () => SCENE.park() + R(120,100,160,104,"#FFF3BF",4) + P("M102 106 L200 36 L298 106 Z","#E03131") + R(182,146,38,58,"#8D6346",5) + R(136,130,32,30,"#74C0FC",3) + R(232,130,32,30,"#74C0FC",3) + `<circle cx="212" cy="176" r="3" fill="#FFD43B"/>`
+};
+const room = name => `<svg viewBox="0 0 400 250">${ROOM[name]()}</svg>`;
+
+/* Dibujos para las lecciones 4, 5 y 6 (amplía OBJ) */
+const SHIRT = (c, extra = "") => P("M42 14 L20 24 L6 46 L24 56 L32 46 V92 H88 V46 L96 56 L114 46 L100 24 L78 14 Q60 30 42 14 Z", c) + extra;
+Object.assign(OBJ, {
+  /* ocio y deporte */
+  guitar:   () => L("M70 46 L104 10",11) + L("M70 46 L104 10",6,"#8D6346") + E(46,70,30,26,"#E8590C") + E(66,50,20,18,"#E8590C") + E(54,62,10,10,"#495057") + L("M36 80 L100 14",1.6,"#fff") + R(100,2,14,14,"#8D6346",3),
+  racket:   () => E(48,36,30,32,"#E7F5FF",6) + L("M30 18V56M44 8V66M58 10V62M24 26H72M20 40H76",1.4,"#94A3B8") + L("M66 60 L98 94",10,"#E03131") + E(96,30,11,11,"#D8F5A2"),
+  goggles:  () => L("M8 46 Q60 20 112 46",6,"#495057") + E(36,52,26,18,"#4CC9F0") + E(84,52,26,18,"#4CC9F0") + L("M24 44 L36 40M72 44 L84 40",4,"#fff") + L("M10 84q12-8 24 0t24 0t24 0t24 0",4,"#339AF0"),
+  palette:  () => P("M60 8 Q112 8 112 52 Q112 76 88 70 Q70 66 74 84 Q76 96 56 96 Q8 94 8 52 Q10 10 60 8 Z","#FFE8CC") + [["#E03131",34,34],["#FFD43B",60,24],["#51CF66",88,36],["#339AF0",28,62],["#845EF7",48,80]].map(c=>E(c[1],c[2],9,9,c[0],2)).join(""),
+  camera:   () => R(10,28,100,62,"#495057",10) + R(32,16,34,16,"#343A40",4) + E(60,60,24,24,"#ADB5BD") + E(60,60,15,15,"#1C7ED6") + E(54,54,4,4,"#fff",0) + R(88,36,14,10,"#FFD43B",3,2),
+  chess:    () => R(8,64,104,32,"#C68B59",4) + [0,1,2,3,4,5].map(i=>R(12+i*16,70,16,20,i%2?"#fff":"#343A40",0,1)).join("") + P("M30 64 Q34 40 38 40 Q24 30 40 22 Q56 30 42 40 Q46 40 50 64 Z","#fff") + P("M70 64 L76 36 L66 28 L74 24 V10 H86 V24 L94 28 L84 36 L90 64 Z","#343A40"),
+  headset:  () => L("M22 62 Q18 12 60 12 Q102 12 98 62",9,"#845EF7") + R(10,52,24,38,"#FF6B6B",10) + R(86,52,24,38,"#FF6B6B",10) + `<text x="60" y="66" text-anchor="middle" font-size="30" fill="${INK}">♪</text>`,
+  skis:     () => L("M28 6 L72 96",9,"#E03131") + L("M92 6 L48 96",9,"#339AF0") + L("M12 40 L30 92M108 40 L90 92",4) + E(60,18,6,6,"#fff",1.5),
+  /* calle y transporte */
+  bus:      () => R(8,20,104,62,"#E03131",12) + [0,1,2].map(i=>R(18+i*24,32,18,22,"#D0EBFF",3)).join("") + R(90,32,14,40,"#D0EBFF",3) + R(8,60,104,7,"#fff",0,1.5) + WHEEL(32,84,11) + WHEEL(90,84,11),
+  car:      () => P("M26 46 L40 24 H80 L98 46 Z","#74C0FC") + R(8,44,104,34,"#339AF0",14) + L("M60 24V46") + E(104,56,5,6,"#FFD43B",2) + WHEEL(32,80,12) + WHEEL(88,80,12),
+  lights:   () => R(56,72,8,28,"#868E96",2) + R(38,4,44,72,"#343A40",12) + E(60,20,10,10,"#FA5252",2) + E(60,40,10,10,"#FFD43B",2) + E(60,60,10,10,"#51CF66",2),
+  /* ropa */
+  tshirt:   () => SHIRT("#FF6B6B", E(60,54,12,12,"#FFD43B",2)),
+  sweater:  () => SHIRT("#845EF7", L("M32 56H88M32 72H88",5,"#D0BFFF") + L("M32 88H88",6,"#5F3DC4")),
+  jacket:   () => SHIRT("#495057", P("M46 16 L60 40 L74 16 Q60 28 46 16 Z","#fff") + L("M60 40V92") + [56,70,82].map(y=>E(66,y,3,3,"#FFD43B",1.5)).join("")),
+  jeans:    () => P("M30 8 H90 L98 96 H70 L60 40 L50 96 H22 Z","#3B5BDB") + L("M30 20H90",3) + L("M36 22q4 14 18 14M84 22q-4 14-18 14",2.4,"#A5D8FF"),
+  dress:    () => P("M44 8 L52 8 Q60 22 68 8 L76 8 L72 42 L100 94 Q60 104 20 94 L48 42 Z","#F783AC") + L("M48 42H72",6,"#fff"),
+  trainers: () => P("M8 74 Q10 38 30 34 L46 52 Q66 58 100 62 Q114 66 112 80 L10 80 Z","#fff") + R(8,76,106,12,"#E03131",6) + L("M42 52 L50 40M54 56 L62 46M66 59 L72 50",4),
+  boots:    () => P("M34 8 H66 V58 Q96 62 102 76 Q106 90 92 90 H34 Z","#8D6346") + R(32,84,72,10,"#495057",4) + L("M34 22H66",5,"#FFD43B"),
+  cap:      () => P("M20 66 Q18 22 60 22 Q96 22 96 66 Z","#339AF0") + P("M84 62 Q116 62 116 74 Q96 80 70 66 Z","#1C7ED6") + E(58,22,6,5,"#FFD43B",2),
+  scarf:    () => P("M24 18 Q60 40 96 18 L100 34 Q60 60 20 34 Z","#E8590C") + P("M64 46 L86 40 L94 92 L72 96 Z","#FD7E14") + L("M74 96v6M82 94v6M90 93v6",3) + L("M68 60 L88 55M71 76 L91 72",4,"#FFE066"),
+  /* dinero */
+  coins:    () => [0,1,2].map(i=>E(40,78-i*14,28,11,"#FFD43B")).join("") + [0,1].map(i=>E(82,84-i*14,24,10,"#FCC419")).join("") + `<text x="40" y="55" text-anchor="middle" font-size="13" font-weight="900" fill="${INK}">€</text>`,
+  note:     () => R(8,28,104,56,"#8CE99A",6) + E(60,56,18,18,"#D3F9D8",2) + `<text x="60" y="65" text-anchor="middle" font-size="24" font-weight="900" fill="${INK}">20</text>` + R(14,34,14,10,"#51CF66",2,1.5) + R(92,68,14,10,"#51CF66",2,1.5),
+  receipt:  () => P("M32 6 H88 V92 L80 86 L72 92 L64 86 L56 92 L48 86 L40 92 L32 86 Z","#fff") + L("M42 22H78M42 36H70M42 48H76M42 60H66",3.4,"#ADB5BD") + L("M42 74H78",4.5),
+  card:     () => R(10,24,100,62,"#5F3DC4",10) + R(10,36,100,12,INK,0,0) + R(20,58,22,16,"#FFD43B",3,2) + L("M52 70H96",4,"#fff"),
+  bag:      () => L("M40 38 Q40 6 60 6 Q80 6 80 38",6) + P("M22 34 H98 L106 96 H14 Z","#FF922B") + `<text x="60" y="76" text-anchor="middle" font-size="30" fill="#fff">★</text>`,
+  tag:      () => P("M14 50 L56 10 H106 V60 L64 100 Z","#FFD43B") + E(90,26,7,7,"#fff") + `<text x="58" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="${INK}" transform="rotate(-44 58 60)">-50%</text>`
+});
+
+/* edificios: fachada con rótulo e icono (120 x 100) */
+const building = (label, color, icon) => R(10,30,100,66,color,4) + P("M4 32 L60 4 L116 32 Z","#495057") + R(16,36,88,17,"#fff",4,2)
+  + `<text x="60" y="49" text-anchor="middle" font-family="Fredoka,Segoe UI,sans-serif" font-weight="700" font-size="11.5" fill="${INK}">${label}</text>`
+  + R(49,68,22,28,"#8D6346",3) + R(18,64,22,20,"#D0EBFF",3) + R(80,64,22,20,"#D0EBFF",3) + (icon ? E(60,21,11,11,"#fff",2) : "") + `<text x="60" y="27" text-anchor="middle" font-size="17">${icon}</text>`;
+const bcard = (label, color, icon, bg = "#D0EBFF") => () => `<svg viewBox="-4 -2 128 104" style="background:${bg}">${building(label, color, icon)}</svg>`;
+const place = (label, color, icon, x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">${building(label, color, icon)}</g>`;
+/* señales de dirección */
+const SIGN = d => () => `<svg viewBox="0 0 100 100" style="background:#E7F5FF">${R(8,8,84,84,"#1C7ED6",14)}${L(d,10,"#fff")}</svg>`;
+const ocard = (name, bg) => () => obj(name, bg);
+const withObj = (who, item, bg, o = {pose:"point"}) => () => `<svg viewBox="0 0 200 220" style="background:${bg}">${at(4,4,.96,person(who,o))}${put(item,92,118,.85)}</svg>`;
+const opics = (...n) => n.map(x => () => obj(x, "#E7F5FF"));
+
+/* SIMULACRO 1 - formato B1 Preliminary con contenidos de las unidades 1 a 6.
+   Textos originales de práctica: no es un examen oficial de Cambridge. */
+const MOCK = {id:"simulacro1", label:["Simulacre 1","Simulacro 1"], minutes:{r:45, w:45, l:30}};
+
+const opick = (...n) => n.map(x => () => obj(x, "#E7F5FF"));
+const clock = (h, m) => () => {
+  const hand = (deg, len, w) => L(`M50 50 L${(50 + len * Math.sin(deg * Math.PI / 180)).toFixed(1)} ${(50 - len * Math.cos(deg * Math.PI / 180)).toFixed(1)}`, w);
+  return `<svg viewBox="0 0 100 100" style="background:#E7F5FF">${E(50,50,42,42,"#fff",4)}${[...Array(12)].map((_,i) => `<text x="${(50+33*Math.sin(i*Math.PI/6)).toFixed(1)}" y="${(53.5-33*Math.cos(i*Math.PI/6)).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="900" fill="${INK}">${i || 12}</text>`).join("")}${hand((h % 12) * 30 + m / 2, 18, 5)}${hand(m * 6, 27, 3)}${E(50,50,3,3,INK,1)}</svg>`;
+};
+const phone = (x, y) => R(x, y, 16, 28, "#343A40", 4) + R(x + 3, y + 4, 10, 17, "#4CC9F0", 1, 1);
+const withPhone = (thing, x, y) => () => `<svg viewBox="-4 -4 128 112" style="background:#E7F5FF">${put(thing,0,0)}${phone(x,y)}</svg>`;
+const man = o => () => portrait("grandpa", o, "#E7F5FF");
+
+/* ------------------------------------------------------------------ READING (32) */
+const READING = [
+  {t:"signs", name:"Part 1", help:["Llegeix cada text i tria l'opció correcta.","Lee cada texto y elige la opción correcta."], items:[
+    {sign:"🏊 <small>POOL CLOSED FOR CLEANING on Tuesday morning. Afternoon lessons will start at 4 p.m. as usual.</small>", o:["There will be no lessons at all on Tuesday.","Tuesday afternoon lessons will be at the normal time.","The pool is open on Tuesday morning for lessons only."], g:1},
+    {sign:"📱 <small>Mia, I'm still at the dentist's so I'll be late. Don't wait out in the cold, I'll find you inside the cinema. Jo</small>", o:["Mia should go in without waiting outside.","Mia should meet Jo at the dentist's.","Mia should go home because it is cold."], g:0},
+    {sign:"🏷️ <small>All winter coats half price. Sorry, sale items cannot be changed or returned.</small>", o:["You can return a coat if you keep the receipt.","Only children's coats are cheaper.","If you buy a coat in the sale, you can't take it back."], g:2},
+    {sign:"📚 <small>Students may borrow up to four books for the holidays. Without a library card we cannot lend you anything.</small>", o:["Students need their card to borrow books.","Students can borrow as many books as they like.","Students must return four books before the holidays."], g:0},
+    {sign:"🧲 <small>Sam, there isn't any milk left. Could you get some on your way home? Don't buy bread, we've got plenty. Mum</small>", o:["Sam should buy milk and bread.","Sam should buy some milk.","Sam should leave some bread for Mum."], g:1}]},
+  {t:"match", name:"Part 2", help:["Cinc persones volen fer un curs. Tria per a cadascuna el curs adequat (A–H).","Cinco personas quieren hacer un curso. Elige para cada una el curso adecuado (A–H)."],
+   texts:["<b>Snap Club</b> Photography for people who own a good camera. Sunday afternoons. Please bring your camera.",
+          "<b>First Dishes</b> Cooking for complete beginners. Saturdays, 10 to 12.",
+          "<b>Stage Band</b> For people who already play an instrument well. Practise in a group and give a concert every term.",
+          "<b>Picture This</b> Photography for beginners. Saturday afternoons. We lend you a camera.",
+          "<b>Night Moves</b> Dance and fitness in our indoor gym. Weekdays, 8 to 9 p.m.",
+          "<b>Focus On</b> Learn photography on Sunday mornings. Cameras provided for the whole course.",
+          "<b>Chef's Table</b> Experienced cooks learn Asian dishes. Saturday mornings.",
+          "<b>Wheels Together</b> Family bike rides every Sunday for ages 6 and up. Free bikes and helmets."],
+   items:[
+    {q:"<b>Clara</b> wants to take better photos. She's only free on Sundays and she hasn't got a camera.", g:5},
+    {q:"<b>Marc</b> would like to learn to cook. He has never cooked before and he can only come on Saturday mornings.", g:1},
+    {q:"The <b>Rius family</b> want to do something outdoors with their eight-year-old son. They don't own any bikes.", g:7},
+    {q:"<b>Laia</b> plays the guitar very well. She wants to play with other people in front of an audience.", g:2},
+    {q:"<b>Oriol</b> wants to get fit. He prefers being indoors and he can only go in the evenings.", g:4}]},
+  {t:"long", name:"Part 3", help:["Llegeix el text i respon les preguntes.","Lee el texto y contesta las preguntas."], title:"The Saturday bike doctor, by Nerea, 16",
+   text:["Two years ago I couldn't even mend a flat tyre. When my bike broke, I used to leave it in the garage and walk. One day, while I was walking to school, I saw Mr Bosch, an old man who was repairing a child's bike on the pavement outside his house. He didn't seem to be in a hurry, and he asked me to hold a wheel for him. I stayed for ten minutes and arrived late for class.",
+         "The following Saturday I went back, this time with my own broken bike. I expected him to fix it for me. Instead, he put the tools in my hands and sat down with a cup of coffee. I was really cross! It took me the whole morning, but when I rode home I felt prouder than after any exam.",
+         "Now we run a free workshop on his pavement every Saturday. Neighbours bring bikes, scooters and sometimes even pushchairs. We never repair anything unless the owner stays and helps. Some people don't like this rule and don't come back. Mr Bosch says that's fine, because we aren't a shop.",
+         "My parents were worried at first because they thought I would stop studying. In fact, my marks haven't changed much. What has changed is that I'm not as shy as I was. When you spend every weekend explaining to strangers how brakes work, you soon forget to be nervous.",
+         "I don't know whether I want to be a mechanic. I like biology more than machines. But I'm sure that I'll always want to teach people to do things for themselves."],
+   items:[
+    {q:"Why was Nerea late for class that day?", o:["Her bike had a flat tyre.","She stopped to help Mr Bosch.","She walked more slowly than usual.","She was repairing a friend's bike."], g:1},
+    {q:"How did Nerea feel when Mr Bosch gave her the tools?", o:["angry","excited","proud","nervous"], g:0},
+    {q:"What is the rule at the workshop?", o:["People have to pay for new parts.","Only bikes can be repaired.","Owners must take part in the repair.","Children must come with an adult."], g:2},
+    {q:"What has changed most for Nerea?", o:["her school marks","her favourite subject","the way her parents study","how she feels when talking to people"], g:3},
+    {q:"What would Nerea say about her experience?", o:["«Mr Bosch taught me so much that I'm going to open a bike shop.»","«Fixing things yourself feels great, and I want others to feel that too.»","«It's a pity my parents don't let me go every Saturday.»","«I only help neighbours who are too old to repair things.»"], g:1}]},
+  {t:"sentences", name:"Part 4", help:["Falten cinc frases al text. Tria la correcta per a cada buit. N'hi ha tres que sobren.","Faltan cinco frases en el texto. Elige la correcta para cada hueco. Sobran tres."], title:"A night at the museum",
+   text:"Last month our class spent a night at the science museum. We arrived at seven o'clock, carrying sleeping bags and pillows. __1__ Then our guide, Rosa, told us the rules: no running, no food in the rooms and no touching the old machines.<br><br>After that, we were given torches. __2__ My team had to find ten objects, and the clues were really difficult.<br><br>At ten o'clock we had hot chocolate in the café. __3__ I was too excited to feel tired.<br><br>Then it was time for bed. We slept under an enormous model of the planets. __4__ Everybody laughed when we found out that it was only our teacher snoring.<br><br>In the morning we packed our things before the first visitors came in. __5__ I've already asked my parents if I can go again.",
+   sentences:["Some people were already yawning, but not me.","It was one of the best school trips I have ever had.","The first thing we did was to leave our bags in the main hall.","The museum shop was selling them at half price.",
+              "We needed them because all the lights were turned off for the treasure hunt.","For this reason, we decided to go home early.","In the middle of the night, a strange noise woke me up.","My favourite painting was hanging next to the front door."],
+   items:[{g:2},{g:4},{g:0},{g:6},{g:1}]},
+  {t:"cloze", name:"Part 5", help:["Tria la paraula correcta per a cada buit.","Elige la palabra correcta para cada hueco."], title:"The Saturday market",
+   text:"Every Saturday there is a street market in my town. It is the best place to __1__ a bargain. You can buy fruit, clothes and old books, and prices are usually much __2__ than in the shops. My grandma has been going there for years, so she __3__ most of the sellers by name. She never pays the first price she hears: she always __4__ for a discount. Last week she saw a lovely lamp, but it __5__ too much. She waited until the end of the morning and then bought it for half the price. «You just need to be __6__», she told me.",
+   items:[{o:["find","meet","win","reach"], g:0},{o:["cheap","lower","less","shorter"], g:1},{o:["learns","meets","knows","says"], g:2},{o:["orders","wishes","says","asks"], g:3},{o:["paid","spent","cost","charged"], g:2},{o:["patient","quiet","slow","lazy"], g:0}]},
+  {t:"open", name:"Part 6", help:["Escriu UNA sola paraula a cada buit.","Escribe UNA sola palabra en cada hueco."], title:"An email",
+   text:"Hi Ben,<br>We've finally moved into our new flat! It's bigger __1__ our old one and there __2__ three bedrooms. I used __3__ share a room with my brother, so I'm really happy. The only problem is that there isn't __4__ furniture in the living room yet. The flat is opposite a park, and I'm very keen __5__ running there in the mornings. Would you like __6__ come and see it next weekend?<br>Love, Pol",
+   items:[{a:["than"]},{a:["are"]},{a:["to"]},{a:["any","much","enough"]},{a:["on"]},{a:["to"]}]}
+];
+
+/* ------------------------------------------------------------------ WRITING */
+const WRITING = [
+  {id:"w1", name:"Part 1", help:["Obligatòria. Respon el correu amb totes les notes, unes 100 paraules.","Obligatoria. Contesta el correo usando todas las notas, unas 100 palabras."],
+   options:[{title:"Email", prompt:"<b>From:</b> Robin<br>«Hi! I heard you've moved house. What's your new neighbourhood like? I'd love to visit you in July. What could we do there? And is there anything I should bring?»<br><br><b>Your notes:</b> Describe it · Great! · Suggest something · Tell Robin",
+     model:"Hi Robin, thanks for your email! Our new neighbourhood is great. It's quieter than the old one and there's a big park opposite our building. There are also some good shops and a library near the station. It's brilliant that you want to visit in July! If it's hot, we could go swimming at the open-air pool. We could also hire bikes and ride along the river, because it's really beautiful. Don't forget to bring your swimming things and some trainers. You don't need a towel, as we've got plenty. I can't wait to see you! Love, Alex"}]},
+  {id:"w2", name:"Part 2", help:["Tria'n UNA: article o història, unes 100 paraules.","Elige UNA: artículo o historia, unas 100 palabras."],
+   options:[{title:"Article", prompt:"You see this notice in an English magazine for teenagers:<br>«<b>Do young people spend enough time outside?</b> What do you think? What do you do outdoors? Write us an article!»",
+     model:"Are we staying in too much? Many people say that teenagers never go out. In my opinion, this is only partly true. It's true that we spend a lot of time in front of screens. When it's cold or raining, playing video games is easier than going to the park. We also have more homework than we used to. However, lots of my friends do sport at the weekend, and I love cycling with my family. Being outside helps me to relax and sleep better. I think everybody should try to spend at least an hour outdoors every day. What about you?"},
+    {title:"Story", prompt:"Your English teacher has asked you to write a story. It must begin with this sentence:<br>«<b>Sam looked at the map and realised we were completely lost.</b>»",
+     model:"Sam looked at the map and realised we were completely lost. We were walking in the forest, it was getting dark and our phones didn't work there. «I think we should go back,» I said, but Sam didn't know which way «back» was. While we were arguing, we heard a dog barking. We followed the noise along a narrow path and soon saw a small house with a light in the window. An old woman opened the door. She gave us some hot soup and phoned our parents. We were so happy! Now we always check the route before we go walking."}]}
+];
+
+/* ------------------------------------------------------------------ LISTENING (25)
+   say: lista de [voz, texto]; f = mujer, m = hombre */
+const LISTENING = [
+  {t:"pics", name:"Part 1", help:["Escolta i tria la imatge correcta. Cada àudio es pot escoltar dues vegades.","Escucha y elige la imagen correcta. Cada audio se puede escuchar dos veces."], items:[
+    {q:"What did the girl buy?", say:[["m","Did you get the jeans you wanted?"],["f","No, they didn't have my size. I nearly bought a dress, but in the end I got a jacket."]], pics:opick("jeans","dress","jacket"), g:2},
+    {q:"What time will they meet?", say:[["m","The film starts at eight. Shall we meet at seven o'clock?"],["f","I've got a piano lesson until quarter to seven, and it takes half an hour to get there."],["m","OK, let's meet at quarter past seven."]], pics:[clock(7,0),clock(7,15),clock(6,45)], g:1},
+    {q:"Where is the boy's phone?", say:[["m","Mum, have you seen my phone?"],["f","Did you look on your bed?"],["m","Yes, it isn't there. And it isn't on the table. Oh, here it is! It was under the chair."]], pics:[withPhone("chair",52,68),withPhone("bed",54,30),withPhone("table",24,12)], g:0},
+    {q:"What did the family do last Sunday?", say:[["f","We were going to go cycling, but my brother's bike had a flat tyre. It wasn't warm enough to swim, so we took our kite to the beach and had a great time."]], pics:opick("goggles","kite","bike"), g:1},
+    {q:"How will the woman get to the station?", say:[["m","You could take the bus to the station."],["f","I could, but the number five takes ages, and my husband's got the car today. It's a lovely morning, so I think I'll walk."]], pics:opick("trainers","bus","car"), g:0},
+    {q:"Which man is the boy's grandfather?", say:[["f","Is that your grandfather, the one with the beard?"],["m","Yes, that's him. He hasn't got any hair on his head, and he's wearing his glasses."]], pics:[man({glasses:false}),man({glasses:true}),man({glasses:true,style:"short"})], g:1},
+    {q:"Where will they go first?", say:[["f","Let's go straight to the cinema."],["m","I need to get some money first."],["f","The bank is closed now."],["m","I know, but there's a cash machine at the supermarket. We'll go there before the film."]], pics:[bcard("CINEMA","#D0BFFF","🎬"),bcard("BANK","#FFD43B","💰"),bcard("SUPERMARKET","#8CE99A","🛒")], g:2}]},
+  {t:"short", name:"Part 2", help:["Escolta cada diàleg i tria la resposta.","Escucha cada diálogo y elige la respuesta."], items:[
+    {q:"Two friends are talking about a new sports centre. What does the girl like about it?", say:[["m","Is the new sports centre as big as people say?"],["f","Actually, it's smaller than the old one, and it isn't any cheaper. But the staff are really friendly, and that makes a big difference to me."]], o:["its size","its prices","the people who work there"], g:2},
+    {q:"A boy is talking about his guitar lessons. How does he feel now?", say:[["f","How are the guitar lessons going?"],["m","At the beginning I wanted to give up because my fingers hurt. Now I can play three whole songs, and I can't wait for the next class."]], o:["bored","enthusiastic","worried"], g:1},
+    {q:"A mother and her son are talking about housework. What does the boy agree to do?", say:[["f","Can you hoover the living room before Grandma comes?"],["m","I did it yesterday!"],["f","So you did. What about the washing-up?"],["m","Dad said he would do it. I'll take the rubbish out instead."],["f","All right."]], o:["take out the rubbish","do the hoovering","wash the dishes"], g:0},
+    {q:"Two friends are talking about a film. What do they agree about?", say:[["f","I thought the film was too long."],["m","Really? I didn't notice."],["f","And the story was a bit silly."],["m","Maybe, but you have to admit the music was brilliant."],["f","Oh yes, I'm going to download it tonight."]], o:["It was too long.","The music was very good.","The story was silly."], g:1},
+    {q:"A woman is talking to a shop assistant. Why is she bringing back the boots?", say:[["f","I'd like to change these boots, please."],["m","Is there something wrong with them?"],["f","No, they're well made, and my daughter loves the colour. But they aren't big enough for her."]], o:["They are damaged.","Her daughter doesn't like the colour.","They are too small."], g:2},
+    {q:"A man is talking about his childhood. What did he use to do in summer?", say:[["f","Did you spend your summers at the beach?"],["m","Most of my friends did, but we didn't. My parents had to work, so I used to stay with my grandparents in a village. I learnt to ride a bike there."]], o:["stay in a village with his grandparents","go to the beach with friends","help his parents at work"], g:0}]},
+  {t:"notes", name:"Part 3", help:["Escolta i completa les notes amb una paraula o un número.","Escucha y completa las notas con una palabra o un número."], title:"Riverside Summer Club",
+   say:[["f","Hello everyone, and thanks for coming. I'm Helen, and I'm going to tell you about the Riverside Summer Club. This year we open on the second of July, a week later than last year. We aren't in the school building any more. You'll find us opposite the library, near the river. We've got lots of activities. On Mondays there are tennis lessons. We did think about swimming, but the pool is closed this summer. Please bring a cap and some sun cream. You don't need to bring lunch, because that's included. Last year the club cost forty pounds a week, but this year it's forty-five pounds. Finally, if you want to join, ask for my colleague, Mr Dawson. That's D, A, W, S, O, N. Thank you!"]],
+   items:[{q:"The club opens on the 2nd of", a:["july"]},{q:"The club is opposite the", a:["library"]},{q:"On Mondays: lessons in", a:["tennis"]},{q:"Bring sun cream and a", a:["cap","hat"]},{q:"Price per week: £", a:["45","forty-five","forty five"]},{q:"Ask for Mr", a:["dawson"]}]},
+  {t:"interview", name:"Part 4", help:["Escolta l'entrevista i respon les sis preguntes.","Escucha la entrevista y contesta las seis preguntas."], title:"An interview with Dani, a young comic artist",
+   say:[["f","Today I'm talking to Dani Costa, who is eighteen and has just published his first comic book. Dani, did you learn to draw at art school?"],
+        ["m","No, I've never had a proper course. I started when I was seven. I broke my leg and spent three weeks in hospital, and there wasn't much to do there."],
+        ["f","What did you draw?"],["m","Everybody expects me to say superheroes, but my first comic was about our dog, who was always stealing socks."],
+        ["f","And where do you work now?"],["m","My bedroom is too noisy because my sisters are next door. I tried cafés, but they're expensive. The library is perfect for me."],
+        ["f","Is there anything you still find hard?"],["m","People think it's drawing hands, and hands aren't easy, but for me the worst thing is finishing on time. I always want to change something."],
+        ["f","Were your parents happy about your comics?"],["m","They are now. At first they were worried that I wasn't doing enough homework."],
+        ["f","What would you say to someone who wants to start?"],["m","You don't need expensive pens or lessons. Just draw something every day, even if it's only for ten minutes."]],
+   items:[
+    {q:"When did Dani start drawing?", o:["at art school","while he was in hospital","when he was eighteen"], g:1},
+    {q:"What was his first comic about?", o:["his dog","a superhero","his sisters"], g:0},
+    {q:"Where does he prefer to work?", o:["in his bedroom","in cafés","in the library"], g:2},
+    {q:"What does he find the most difficult?", o:["drawing hands","finishing on time","thinking of ideas"], g:1},
+    {q:"How did his parents feel at first?", o:["worried about his school work","very excited","angry about the cost"], g:0},
+    {q:"What advice does Dani give?", o:["Copy famous artists.","Buy good pens.","Draw a little every day."], g:2}]}
+];
+
+/* ------------------------------------------------------------------ SPEAKING */
+const picnic = () => svg(SCENE.park() + R(96,196,208,38,"#FF8787",6) + [0,1,2,3].map(i => R(112+i*52,196,24,38,"#fff",0,0)).join("")
+  + at(70,62,.72,person("dad",{pose:"point"})) + at(150,86,.66,person("sister",{mood:"laugh",pose:"up"})) + at(222,66,.72,person("mum",{mood:"happy"}))
+  + at(310,70,.68,person("brother",{mood:"laugh",pose:"up"})) + put("kite",296,6,.62) + put("ball",24,184,.46) + at(166,160,.58,dog()));
+const gifts = () => svg(`<rect width="400" height="250" fill="#FFF9DB"/>` + put("lamp",16,16,.85) + put("plant",150,10,.85) + put("pan",282,16,.85) + put("mirror",56,134,.85) + put("chess",240,134,.85));
+const SPEAKING = [
+  {name:"Part 1", help:["Entrevista personal (2 min). Escolta la pregunta i respon en veu alta.","Entrevista personal (2 min). Escucha la pregunta y contesta en voz alta."], items:[
+    ["What's your name and where do you live?","My name's Alex and I live in a small town near Barcelona."],
+    ["Tell us about your home.","I live in a flat with three bedrooms. My favourite room is the living room because there's a very comfortable sofa."],
+    ["What did you do last weekend?","On Saturday I went shopping with my sister, and on Sunday we had lunch with our grandparents."],
+    ["What do you enjoy doing in your free time?","I really enjoy playing the guitar. I also like going cycling when the weather is nice."],
+    ["How do you usually get to school or work?","I usually go on foot, because it only takes ten minutes. When it rains, I go by bus."]]},
+  {name:"Part 2", help:["Descriu la imatge durant 1 minut: lloc, persones, accions, roba i ambient.","Describe la imagen durante 1 minuto: lugar, personas, acciones, ropa y ambiente."], art:picnic, seconds:60, items:[
+    ["Describe what you can see in this picture.","In this picture I can see a family in a park. It's a sunny day, so I think it's spring or summer. In the middle there's a red and white blanket on the grass, and there's a dog sitting on it. The man on the left, who is wearing a green shirt and glasses, is pointing at something. Next to him there's a girl in a pink dress with her arms in the air. The woman is wearing a purple dress. On the right, a boy seems very excited, and above him there's a kite. There's also a ball on the grass. Everybody looks happy and relaxed."]]},
+  {name:"Part 3", help:["Parla amb un company (o sol, fent les dues veus) i decidiu.","Habla con un compañero (o solo, haciendo las dos voces) y decidid."], art:gifts,
+   intro:"A friend of yours is moving into a new flat. Here are some presents you could give. Talk about them and decide which would be the best.", items:[
+    ["What do you think about the lamp?","I think a lamp is a useful present, but we don't know what kind of furniture our friend has got. What do you think?"],
+    ["How about a plant?","That's a good idea. Plants make a flat look nicer, and they aren't very expensive."],
+    ["So, which present shall we choose?","Let's get the plant. It's cheaper than the mirror and it's easier to carry."]]},
+  {name:"Part 4", help:["Opina i justifica la resposta.","Opina y justifica la respuesta."], items:[
+    ["Do you like giving presents? Why?","Yes, I do. I love choosing something special, because it's nice to see people's faces when they open it."],
+    ["Is it better to buy presents in shops or online?","I prefer shops because I can see how big things really are. However, shopping online is quicker."],
+    ["Would you like to move to a different house? Why?","Not really. My house isn't very big, but all my friends live near me."]]}
+];
+
+
+/* ============================================================== TEXTOS */
+const T = {
+  ca:{lesson:"Lliçó", tabs:["🏁 Inici","📖 Reading","✍️ Writing","🎧 Listening","🎙️ Speaking","🏆 Resultats"],
+    intro:"Simulacre amb l'estructura del B1 Preliminary (PET) i continguts de les lliçons 1 a 6. Fes les quatre proves; no veuràs les solucions fins que lliuris cada una.",
+    note:"Material de pràctica original: no és un examen oficial de Cambridge i el percentatge no equival a la seva escala de puntuació.",
+    time:"Temps", parts:"parts", questions:"preguntes", start:"▶ Començar", submit:"✅ Lliurar i corregir", sure:"Segur que vols lliurar? Després no podràs canviar les respostes.", left:"sense respondre",
+    timeUp:"S'ha acabat el temps! La prova s'ha lliurat.", done:"Lliurada", score:"Resultat", listen:"🔊 Escoltar", plays:"escoltes disponibles", transcript:"Transcripció", noVoice:"Aquest navegador no té veu en anglès.",
+    words:"paraules", write:"Escriu aquí el teu text…", model:"Model de resposta", self:"Autoavaluació (0 a 5)", critW:["Contingut","Assoliment comunicatiu","Organització","Llengua"], critS:["Gramàtica i vocabulari","Discurs","Pronunciació","Interacció"],
+    saveSelf:"✅ Desar la meva nota", finishS:"✅ Acabar Speaking", ans:"🎤 Respondre", see:"Veure model", heard:"He entès", speakNow:"Parla ara…", noMic:"El teu navegador no permet reconèixer la veu (prova amb Chrome o Edge).", micErr:"No s'ha detectat cap veu. Revisa el permís del micròfon.",
+    count:"⏱️ Compte enrere d'1 minut", skill:"Destresa", points:"Punts", pending:"Pendent", total:"Mitjana", goal:"Objectiu abans de presentar-te: 70 % o més a cada destresa.", pass:"🎉 Objectiu assolit a les quatre destreses!", more:"Cal reforçar:", name:"Escriu el teu nom", print:"🖨️ Imprimir", resetQ:"Vols esborrar totes les respostes d'aquest simulacre?", sheet:"Full de resultats", selfNote:"(autoavaluació)"},
+  es:{lesson:"Lección", tabs:["🏁 Inicio","📖 Reading","✍️ Writing","🎧 Listening","🎙️ Speaking","🏆 Resultados"],
+    intro:"Simulacro con la estructura del B1 Preliminary (PET) y contenidos de las lecciones 1 a 6. Haz las cuatro pruebas; no verás las soluciones hasta que entregues cada una.",
+    note:"Material de práctica original: no es un examen oficial de Cambridge y el porcentaje no equivale a su escala de puntuación.",
+    time:"Tiempo", parts:"partes", questions:"preguntas", start:"▶ Empezar", submit:"✅ Entregar y corregir", sure:"¿Seguro que quieres entregar? Después no podrás cambiar las respuestas.", left:"sin responder",
+    timeUp:"¡Se acabó el tiempo! La prueba se ha entregado.", done:"Entregada", score:"Resultado", listen:"🔊 Escuchar", plays:"escuchas disponibles", transcript:"Transcripción", noVoice:"Este navegador no tiene voz en inglés.",
+    words:"palabras", write:"Escribe aquí tu texto…", model:"Modelo de respuesta", self:"Autoevaluación (0 a 5)", critW:["Contenido","Logro comunicativo","Organización","Lengua"], critS:["Gramática y vocabulario","Discurso","Pronunciación","Interacción"],
+    saveSelf:"✅ Guardar mi nota", finishS:"✅ Terminar Speaking", ans:"🎤 Contestar", see:"Ver modelo", heard:"He entendido", speakNow:"Habla ahora…", noMic:"Tu navegador no permite reconocer la voz (prueba con Chrome o Edge).", micErr:"No se ha detectado voz. Revisa el permiso del micrófono.",
+    count:"⏱️ Cuenta atrás de 1 minuto", skill:"Destreza", points:"Puntos", pending:"Pendiente", total:"Media", goal:"Objetivo antes de presentarte: 70 % o más en cada destreza.", pass:"🎉 ¡Objetivo conseguido en las cuatro destrezas!", more:"Conviene reforzar:", name:"Escribe tu nombre", print:"🖨️ Imprimir", resetQ:"¿Quieres borrar todas las respuestas de este simulacro?", sheet:"Hoja de resultados", selfNote:"(autoevaluación)"}
+};
+
+/* ============================================================== ESTADO */
+const KEY = "helloworld_" + MOCK.id;
+const fresh = () => ({lang:"ca", ans:{}, ends:{}, done:{}, plays:{}, text:{}, w2:0, self:{}, name:""});
+let S = fresh();
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+try { S.lang = localStorage.getItem("helloworld_lang") || S.lang; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem("helloworld_lang", S.lang); } catch (e) {} };
+const t = () => T[S.lang];
+const tr = (ca, es) => S.lang === "ca" ? ca : es;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tab = 0, open = {}, countdown = null;
+
+function toast(msg) {
+  const el = $("toast"); el.textContent = msg; el.classList.remove("hidden");
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.add("hidden"), 3000);
+}
+
+/* ============================================================== VOZ Y MICRO */
+let queue = [];
+function play(lines) {
+  if (!("speechSynthesis" in window)) { toast(t().noVoice); return false; }
+  speechSynthesis.cancel();
+  const en = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("en"));
+  const rx = {m:/david|mark|guy|ryan|george|daniel|male(?!.*female)/i, f:/zira|hazel|susan|jenny|aria|sonia|libby|samantha|female/i};
+  queue = [];
+  lines.forEach(([who, text]) => (text.match(/[^.!?]+[.!?»]*/g) || [text]).forEach(sentence => {   // frases cortas: Chrome corta los audios largos
+    const u = new SpeechSynthesisUtterance(sentence.trim());
+    const v = en.find(v => rx[who].test(v.name)) || en[0];
+    u.lang = v ? v.lang : "en-GB"; if (v) u.voice = v;
+    u.rate = .9; u.pitch = who === "m" ? .75 : 1.15;
+    queue.push(u);
+  }));
+  queue.forEach(u => speechSynthesis.speak(u));
+  return true;
+}
+let rec = null;
+function listen(button, box) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  box.classList.remove("hidden");
+  if (!SR) { box.textContent = t().noMic; return; }
+  if (rec) { rec.stop(); return; }
+  let heard = "";
+  rec = new SR(); rec.lang = "en-GB"; rec.continuous = true;
+  rec.onstart = () => { button.classList.add("on"); box.textContent = t().speakNow; };
+  rec.onresult = ev => { heard = [...ev.results].map(r => r[0].transcript).join(" "); box.innerHTML = `${t().heard}: <em>«${esc(heard)}»</em>`; };
+  rec.onerror = () => { box.textContent = t().micErr; };
+  rec.onend = () => { button.classList.remove("on"); rec = null; };
+  rec.start();
+}
+
+/* ============================================================== CORRECCIÓN */
+const SECTIONS = {r:READING, l:LISTENING};
+const norm = s => String(s || "").toLowerCase().trim().replace(/^(the|a|an) /, "").replace(/[.£,]/g, "").replace(/ pounds?$/, "").trim();
+const isRight = (item, v) => item.a ? item.a.includes(norm(v)) : v === item.g;
+function marks(sec) {
+  return SECTIONS[sec].map((p, n) => p.items.filter((it, i) => isRight(it, S.ans[sec + n + "-" + i])).length);
+}
+const max = sec => SECTIONS[sec].reduce((a, p) => a + p.items.length, 0);
+const sum = a => a.reduce((x, y) => x + y, 0);
+const missing = sec => SECTIONS[sec].reduce((a, p, n) => a + p.items.filter((_, i) => S.ans[sec + n + "-" + i] === undefined || S.ans[sec + n + "-" + i] === "").length, 0);
+/* nota de cada destreza en % (null = pendiente) */
+function percent(sec) {
+  if (sec === "r" || sec === "l") return S.done[sec] ? Math.round(sum(marks(sec)) / max(sec) * 100) : null;
+  if (!S.done[sec + "self"]) return null;
+  const keys = sec === "w" ? ["w1","w2"] : ["s"];
+  return Math.round(sum(keys.map(k => sum([0,1,2,3].map(i => +(S.self[k + i] || 0))))) / (keys.length * 20) * 100);
+}
+
+/* ============================================================== VISTAS */
+const LETTERS = "ABCDEFGH";
+const card = (inner, extra = "") => `<div class="card part" ${extra}>${inner}</div>`;
+const head = p => `<h3><span class="pill">${p.name}</span> ${p.title || ""}</h3><p class="muted" style="margin:6px 0 10px">${tr(...p.help)}</p>`;
+const state = (sec, key, j, g) => {
+  if (!S.done[sec]) return S.ans[key] === j ? "sel" : "";
+  return j === g ? "mint" : S.ans[key] === j ? "coral" : "";
+};
+const options = (sec, key, o, g) => o.map((x, j) => `<button class="btn opt ${S.done[sec] ? (j === g ? "ok" : S.ans[key] === j ? "ko" : "") : S.ans[key] === j ? "sel" : ""}" data-ans="${key}" data-v="${j}">${LETTERS[j]}) ${x}</button>`).join("");
+const letters = (sec, key, count, g) => `<div class="row" style="margin-top:6px">${[...Array(count)].map((_, j) => `<button class="btn ${state(sec, key, j, g)}" data-ans="${key}" data-v="${j}">${LETTERS[j]}</button>`).join("")}</div>`;
+const mark = (sec, ok) => S.done[sec] ? (ok ? " ✅" : " ❌") : "";
+const input = (sec, key, item) => `<input class="short ${S.done[sec] ? (isRight(item, S.ans[key]) ? "ok" : "ko") : ""}" data-input="${key}" value="${esc(S.ans[key] || "")}" ${S.done[sec] ? "disabled" : ""} autocomplete="off" spellcheck="false">${S.done[sec] && !isRight(item, S.ans[key]) ? ` <b style="color:#2B8A3E">${item.a[0]}</b>` : ""}`;
+
+function playButton(key, label) {
+  const left = 2 - (S.plays[key] || 0), free = S.done.l;
+  return `<div class="row" style="margin:8px 0"><button class="btn sky" data-play="${key}" ${!free && left <= 0 ? "disabled" : ""}>${label || t().listen}</button>${free ? "" : `<span class="muted">${Math.max(left, 0)} ${t().plays}</span>`}</div>`;
+}
+const script = say => `<details style="margin-top:8px"><summary>${t().transcript}</summary><div class="text" style="margin-top:6px">${say.map(l => `<p>${l[0] === "f" ? "👩" : "👨"} ${l[1]}</p>`).join("")}</div></details>`;
+
+function partView(sec, p, n) {
+  const k = i => sec + n + "-" + i;
+  const ok = i => isRight(p.items[i], S.ans[k(i)]);
+  let body = "";
+  if (p.t === "signs") body = `<div class="grid g2">${p.items.map((it, i) => `<div><div class="notice" style="background:#E7F5FF">${it.sign}</div><b>${i+1}.${mark(sec, ok(i))}</b>${options(sec, k(i), it.o, it.g)}</div>`).join("")}</div>`;
+  if (p.t === "match") body = `<div class="grid g2">${p.texts.map((x, j) => `<div class="text"><span class="pill">${LETTERS[j]}</span> ${x}</div>`).join("")}</div>${p.items.map((it, i) => `<div class="item"><p>${i+1}. ${it.q}${mark(sec, ok(i))}</p>${letters(sec, k(i), p.texts.length, it.g)}</div>`).join("")}`;
+  if (p.t === "long") body = `<div class="text">${p.text.map(x => `<p>${x}</p>`).join("")}</div>${p.items.map((it, i) => `<div class="item"><b>${i+1}. ${it.q}${mark(sec, ok(i))}</b>${options(sec, k(i), it.o, it.g)}</div>`).join("")}`;
+  if (p.t === "sentences") body = `<div class="text">${p.text.replace(/__(\d)__/g, (m, d) => { const i = d - 1, v = S.ans[k(i)]; return `<span class="gap">(${d}) ${v === undefined ? "" : LETTERS[v]}</span>`; })}</div>
+    <div class="item">${p.sentences.map((x, j) => `<p style="margin-bottom:4px"><span class="pill">${LETTERS[j]}</span> ${x}</p>`).join("")}</div>
+    ${p.items.map((it, i) => `<div class="row" style="margin-top:10px"><span class="pill">${i+1}</span>${letters(sec, k(i), p.sentences.length, it.g)}<span>${mark(sec, ok(i))}</span></div>`).join("")}`;
+  if (p.t === "cloze") body = `<div class="text">${p.text.replace(/__(\d)__/g, (m, d) => { const i = d - 1, v = S.ans[k(i)]; return `<span class="gap">(${d}) ${v === undefined ? "" : p.items[i].o[v]}</span>`; })}</div>
+    ${p.items.map((it, i) => `<div class="row" style="margin-top:10px"><span class="pill">${i+1}</span>${it.o.map((x, j) => `<button class="btn ${state(sec, k(i), j, it.g)}" data-ans="${k(i)}" data-v="${j}">${x}</button>`).join("")}<span>${mark(sec, ok(i))}</span></div>`).join("")}`;
+  if (p.t === "open") body = `<div class="text">${p.text.replace(/__(\d)__/g, (m, d) => `<b>(${d})</b> ______`)}</div>
+    <div class="grid g2" style="margin-top:12px">${p.items.map((it, i) => `<div class="row"><span class="pill">${i+1}</span>${input(sec, k(i), it)}</div>`).join("")}</div>`;
+  if (p.t === "pics") body = p.items.map((it, i) => `<div class="item"><b>${i+1}. ${it.q}${mark(sec, ok(i))}</b>${playButton(k(i))}
+    <div class="grid g4 pics">${it.pics.map((pic, j) => `<button class="btn opt ${S.done.l ? (j === it.g ? "ok" : S.ans[k(i)] === j ? "ko" : "") : S.ans[k(i)] === j ? "sel" : ""}" data-ans="${k(i)}" data-v="${j}" style="text-align:center">${pic()}${LETTERS[j]}</button>`).join("")}</div>${S.done.l ? script(it.say) : ""}</div>`).join("");
+  if (p.t === "short") body = p.items.map((it, i) => `<div class="item"><b>${i+1}. ${it.q}${mark(sec, ok(i))}</b>${playButton(k(i))}${options(sec, k(i), it.o, it.g)}${S.done.l ? script(it.say) : ""}</div>`).join("");
+  if (p.t === "notes") body = `${playButton(sec + n)}<div class="text">${p.items.map((it, i) => `<div class="row" style="margin-bottom:8px"><span class="pill">${i+1}</span><span>${it.q}</span>${input(sec, k(i), it)}</div>`).join("")}</div>${S.done.l ? script(p.say) : ""}`;
+  if (p.t === "interview") body = `${playButton(sec + n)}${p.items.map((it, i) => `<div class="item"><b>${i+1}. ${it.q}${mark(sec, ok(i))}</b>${options(sec, k(i), it.o, it.g)}</div>`).join("")}${S.done.l ? script(p.say) : ""}`;
+  return card(head(p) + body);
+}
+
+const startCard = (sec, title, count) => card(`<div style="text-align:center"><h2>${title}</h2><p style="margin:10px 0">${t().time}: <b>${MOCK.minutes[sec]} min</b>${count}</p><button class="btn sun" data-start="${sec}">${t().start}</button></div>`);
+
+function objective(sec, title) {
+  const parts = SECTIONS[sec];
+  if (!S.ends[sec]) return startCard(sec, title, ` · ${parts.length} ${t().parts} · ${max(sec)} ${t().questions}`);
+  const m = S.done[sec] ? marks(sec) : null;
+  const result = m ? card(`<div style="text-align:center"><span class="pill">${t().score}</span><h2 style="font-size:44px">${sum(m)} / ${max(sec)} · ${percent(sec)}%</h2><p>${parts.map((p, n) => `${p.name}: <b>${m[n]}/${p.items.length}</b>`).join(" · ")}</p></div>`, 'style="background:#EBFBEE"') : "";
+  return result + parts.map((p, n) => partView(sec, p, n)).join("") + (m ? "" : `<div class="row center"><button class="btn mint" data-submit="${sec}">${t().submit}</button></div>`);
+}
+
+const selfTable = (key, crit) => `<table style="max-width:460px">${crit.map((c, i) => `<tr><th>${c}</th><td><select data-self="${key}${i}">${[0,1,2,3,4,5].map(v => `<option ${+(S.self[key + i] || 0) === v ? "selected" : ""}>${v}</option>`).join("")}</select></td></tr>`).join("")}</table>`;
+const wordCount = s => String(s || "").trim().split(/\s+/).filter(Boolean).length;
+
+function writing() {
+  if (!S.ends.w) return startCard("w", "Writing", ` · ${WRITING.length} ${t().parts}`);
+  return WRITING.map(p => {
+    const pick = p.id === "w2" ? S.w2 : 0, o = p.options[pick];
+    const tabs = p.options.length > 1 ? `<div class="row" style="margin-bottom:10px">${p.options.map((x, j) => `<button class="btn ${j === pick ? "grape" : ""}" data-w2="${j}" ${S.done.w ? "disabled" : ""}>${x.title}</button>`).join("")}</div>` : "";
+    return card(`${head(p)}${tabs}<div class="text">${o.prompt}</div><textarea data-text="${p.id}" rows="8" style="margin-top:10px" placeholder="${t().write}" ${S.done.w ? "disabled" : ""}>${esc(S.text[p.id] || "")}</textarea>
+      <p style="margin-top:6px"><span class="pill"><span id="wc-${p.id}">${wordCount(S.text[p.id])}</span> / 100 ${t().words}</span></p>
+      ${S.done.w ? `<h4 style="margin:14px 0 6px">${t().model}</h4><div class="answer" style="max-width:none">${o.model}</div><h4 style="margin:14px 0 6px">${t().self}</h4>${selfTable(p.id, t().critW)}` : ""}`);
+  }).join("") + `<div class="row center">${!S.done.w ? `<button class="btn mint" data-submit="w">${t().submit}</button>` : `<button class="btn mint" data-saveself="w">${t().saveSelf}</button>`}</div>`;
+}
+
+function speaking() {
+  return SPEAKING.map((p, n) => card(`${head(p)}${p.intro ? `<div class="text" style="margin-bottom:10px">${p.intro} <button class="btn sky" data-say="${esc(p.intro)}">🔊</button></div>` : ""}
+    ${p.art ? `<div class="pic">${p.art()}</div>` : ""}${p.seconds ? `<div class="row center"><button class="btn grape" data-count="${p.seconds}">${t().count}</button><span class="stat" id="count">1:00</span></div>` : ""}
+    ${p.items.map((q, i) => `<div class="item"><div class="row between"><b>${i+1}. ${q[0]}</b><div class="row"><button class="btn sky" data-say="${esc(q[0])}">🔊</button><button class="btn coral mic" data-mic="${n}-${i}">${t().ans}</button><button class="btn sun" data-model="${n}-${i}">${t().see}</button></div></div>
+      <div class="fb hidden" id="sp${n}-${i}" style="margin-top:8px;max-width:none"></div>${open[n + "-" + i] ? `<div class="answer" style="margin-top:8px;max-width:none">${q[1]}</div>` : ""}</div>`).join("")}`)).join("")
+    + card(`<h3 style="margin-bottom:8px">${t().self}</h3>${selfTable("s", t().critS)}<button class="btn mint" data-saveself="s" style="margin-top:12px">${t().saveSelf}</button>`);
+}
+
+function results() {
+  const rows = [["Reading","r"],["Writing","w"],["Listening","l"],["Speaking","s"]].map(([name, k]) => [name, k, percent(k)]);
+  const all = rows.every(r => r[2] !== null), weak = rows.filter(r => r[2] !== null && r[2] < 70).map(r => r[0]);
+  const points = k => k === "r" || k === "l" ? `${sum(marks(k))} / ${max(k)}` : t().selfNote;
+  return `<div style="max-width:460px;margin:0 auto"><input data-name placeholder="${t().name}" maxlength="40" value="${esc(S.name)}"></div>
+    <div class="cert"><div style="width:110px;margin:0 auto"><svg viewBox="0 0 126 112">${globe()}</svg></div><h2>${t().sheet} · ${tr(...MOCK.label)}</h2><h1 id="certname" style="color:#5F3DC4;margin:8px 0">${esc(S.name) || "________"}</h1>
+    <table style="max-width:520px;margin:0 auto"><tr><th>${t().skill}</th><th>${t().points}</th><th>%</th></tr>
+    ${rows.map(([name, k, p]) => `<tr><td>${name}</td><td>${p === null ? t().pending : points(k)}</td><td><b style="color:${p === null ? "#64748B" : p >= 70 ? "#2B8A3E" : "#E03131"}">${p === null ? "—" : p + "%"}</b></td></tr>`).join("")}
+    ${all ? `<tr><th colspan="2">${t().total}</th><th>${Math.round(sum(rows.map(r => r[2])) / 4)}%</th></tr>` : ""}</table>
+    <p style="margin-top:12px">${all && !weak.length ? t().pass : t().goal}</p>${weak.length ? `<p>${t().more} <b>${weak.join(", ")}</b></p>` : ""}
+    <p class="muted" style="margin-top:8px">${t().note}</p><p class="muted">${new Date().toLocaleDateString()}</p><button class="btn sky" data-print style="margin-top:10px">${t().print}</button></div>`;
+}
+
+const VIEWS = [
+  () => card(`<h2>${tr(...MOCK.label)} · B1 Preliminary</h2><p style="margin:10px 0">${t().intro}</p><p class="muted">${t().note}</p>`)
+    + `<div class="grid g4">${[["📖 Reading", `${MOCK.minutes.r} min`, 1, S.done.r],["✍️ Writing", `${MOCK.minutes.w} min`, 2, S.done.w],["🎧 Listening", `${MOCK.minutes.l} min`, 3, S.done.l],["🎙️ Speaking", "10–12 min", 4, S.done.sself]]
+        .map(([n, m, k, d]) => `<button class="card" data-tab="${k}" style="text-align:center"><h3>${n}</h3><p class="muted">${m}</p>${d ? `<span class="pill" style="background:#8CE99A">✅ ${t().done}</span>` : ""}</button>`).join("")}</div>`,
+  () => objective("r", "Reading"),
+  writing,
+  () => objective("l", "Listening"),
+  speaking,
+  results
+];
+
+function render() {
+  $("nav").innerHTML = t().tabs.map((n, i) => `<button class="btn ${i === tab ? "on" : ""}" data-tab="${i}">${n}</button>`).join("");
+  $("main").innerHTML = VIEWS[tab]();
+  $("langs").innerHTML = [["ca","Català"],["es","Castellano"]].map(([k, n]) => `<button class="btn langbtn ${S.lang === k ? "on" : ""}" data-setlang="${k}">${FLAG[k]}${n}</button>`).join("");
+  $("lpill").textContent = tr(...MOCK.label).toUpperCase() + " · PET B1";
+  $("lessons").innerHTML = switcher(MOCK.id, t().lesson, S.lang);
+  document.documentElement.lang = S.lang;
+  tick();
+  save();
+}
+
+function deliver(sec) {
+  S.done[sec] = true;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  render(); window.scrollTo(0, 0);
+}
+
+/* reloj de la prueba visible; al llegar a cero se entrega */
+function tick() {
+  const now = Date.now();
+  for (const sec of ["r","w","l"]) if (S.ends[sec] && !S.done[sec] && now >= S.ends[sec]) { toast(t().timeUp); return deliver(sec); }
+  const sec = {1:"r", 2:"w", 3:"l"}[tab], el = $("clock");
+  const running = sec && S.ends[sec] && !S.done[sec];
+  el.classList.toggle("hidden", !running);
+  if (running) {
+    const left = Math.max(0, Math.round((S.ends[sec] - now) / 1000));
+    el.textContent = "⏱️ " + (left / 60 | 0) + ":" + String(left % 60).padStart(2, "0");
+    el.classList.toggle("low", left < 300);
+  }
+}
+
+const playData = key => {
+  const m = key.match(/^l(\d)(?:-(\d+))?$/), p = LISTENING[+m[1]];
+  return m[2] === undefined ? p.say : p.items[+m[2]].say;
+};
+
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("button");
+  if (!el) return;
+  const d = el.dataset;
+  if (el.id === "reset") { if (confirm(t().resetQ)) { const lang = S.lang; S = fresh(); S.lang = lang; open = {}; tab = 0; render(); } return; }
+  if (d.setlang) { S.lang = d.setlang; return render(); }
+  if (d.tab !== undefined) { tab = +d.tab; if ("speechSynthesis" in window) speechSynthesis.cancel(); return render(); }
+  if (d.start) { S.ends[d.start] = Date.now() + MOCK.minutes[d.start] * 60000; return render(); }
+  if (d.ans !== undefined) { if (!S.done[d.ans[0]]) { S.ans[d.ans] = +d.v; render(); } return; }
+  if (d.play) { if (play(playData(d.play)) && !S.done.l) { S.plays[d.play] = (S.plays[d.play] || 0) + 1; render(); } return; }
+  if (d.submit) {
+    const sec = d.submit, n = sec === "w" ? 0 : missing(sec);
+    if (confirm(t().sure + (n ? ` (${n} ${t().left})` : ""))) deliver(sec);
+    return;
+  }
+  if (d.w2 !== undefined) { S.w2 = +d.w2; return render(); }
+  if (d.saveself) { S.done[d.saveself + "self"] = true; tab = 5; render(); return window.scrollTo(0, 0); }
+  if (d.say !== undefined) return void play([["f", d.say]]);
+  if (d.mic !== undefined) return listen(el, $("sp" + d.mic));
+  if (d.model !== undefined) { open[d.model] = !open[d.model]; return render(); }
+  if (d.count) {
+    let left = +d.count;
+    clearInterval(countdown);
+    countdown = setInterval(() => { left--; const c = $("count"); if (!c || left < 0) return clearInterval(countdown); c.textContent = "0:" + String(left).padStart(2, "0"); if (!left) toast("⏱️ Time!"); }, 1000);
+    return;
+  }
+  if (d.print !== undefined) window.print();
+});
+document.addEventListener("input", ev => {
+  const d = ev.target.dataset;
+  if (d.input !== undefined) { S.ans[d.input] = ev.target.value; save(); }
+  if (d.text !== undefined) { S.text[d.text] = ev.target.value; $("wc-" + d.text).textContent = wordCount(ev.target.value); save(); }
+  if (d.self !== undefined) { S.self[d.self] = +ev.target.value; save(); }
+  if (d.name !== undefined) { S.name = ev.target.value; $("certname").textContent = S.name || "________"; save(); }
+});
+
+setInterval(tick, 1000);
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+$("logo-globe").innerHTML = `<svg viewBox="0 0 126 112">${globe(false)}</svg>`;
+render();
+</script>
+</body>
+</html>
